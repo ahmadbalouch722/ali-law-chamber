@@ -163,7 +163,23 @@ document.getElementById("case-login").onclick = async () => {
   showCases(data.user);
 };
 
-async function checkLogin() {
+async function checkLogin() {document.getElementById("case-reset").onclick = async () => {
+  const email = document.getElementById("case-email").value.trim();
+  const message = document.getElementById("case-message");
+
+  if (!email) {
+    message.textContent = "Please enter your email first.";
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+    redirectTo: "https://ahmadbalouch722.github.io/ali-law-chamber/"
+  });
+
+  message.textContent = error
+    ? error.message
+    : "Password reset link sent. Check your email.";
+};
   const { data } = await supabaseClient.auth.getSession();
   if (data.session) showCases(data.session.user);
 }
