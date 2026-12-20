@@ -219,7 +219,7 @@ document.getElementById("case-login").onclick = async () => {
   showCases(data.user);
 };
 
-async function checkLogin() {document.getElementById("case-reset").onclick = async () => {
+document.getElementById("case-reset").onclick = async () => {
   const email = document.getElementById("case-email").value.trim();
   const message = document.getElementById("case-message");
 
@@ -236,8 +236,12 @@ async function checkLogin() {document.getElementById("case-reset").onclick = asy
     ? error.message
     : "Password reset link sent. Check your email.";
 };
+
+async function checkLogin() {
   const { data } = await supabaseClient.auth.getSession();
-  if (data.session) showCases(data.session.user);
+  if (data.session) {
+    showCases(data.session.user);
+  }
 }
 
 checkLogin();
