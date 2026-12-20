@@ -76,7 +76,12 @@ document.getElementById('year').textContent=new Date().getFullYear();
 function filterCases(){const q=document.getElementById('caseSearch').value.trim().toLowerCase();document.querySelectorAll('.case').forEach(c=>{c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none';});}
 document.getElementById('caseSearch').addEventListener('input',filterCases);
 </script>
-</body></html>
+<!-- My Cases Section -->
+<section id="my-cases">
+  <h2>My Cases</h2>
+  <p>Ali Law Chamber — Personal Case Library</p>
+  <div id="cases-list">Loading cases...</div>
+</section>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const supabaseClient = window.supabase.createClient(
