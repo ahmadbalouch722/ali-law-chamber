@@ -82,10 +82,88 @@ document.getElementById('caseSearch').addEventListener('input',filterCases);
   <p>Ali Law Chamber — Personal Case Library</p>
   <div id="cases-list">Loading cases...</div>
 </section>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 const supabaseClient = window.supabase.createClient(
   "https://vbwtbfqzwazobgoczfgo.supabase.co",
   "sb_publishable_PTP_jcTTa5IhhX3DQikhnQ_oohu1qPv"
 );
+
+const area = document.getElementById("cases-list");
+
+area.innerHTML = `
+  <h3>Private Case Library Login</h3>
+  <input id="case-email" type="email" placeholder="Email">
+  <input id="case-password" type="password" placeholder="Password">
+  <button id="case-login">Login</button>
+  <p id="case-message"></p>
+`;
+
+async function showCases(user) {
+  area.innerHTML = "<p>Loading cases...</p>";
+
+  const { data, error } = await supabaseClient
+    .from("my_cases")
+    .select("case_number,title,details")
+    .eq("user_id", user.id);
+
+  if (error) {
+    area.textContent = "Error: " + error.message;
+    return;
+  }
+
+  area.innerHTML = "<h3>My Private Cases</h3>";
+
+  const logout = document.createElement("button");
+  logout.textContent = "Logout";
+  logout.onclick = async () => {
+    await supabaseClient.auth.signOut();
+    location.reload();
+  };
+  area.appendChild(logout);
+
+  if (!data.length) {
+    area.appendChild(document.createTextNode("No cases added yet."));
+    return;
+  }
+
+  data.forEach(item => {
+    const card = document.createElement("div");
+    const heading = document.createElement("h3");
+    heading.textContent = item.case_number || "";
+    const title = document.createElement("p");
+    title.textContent = item.title || "";
+    const details = document.createElement("p");
+    details.textContent = item.details || "";
+    card.append(heading, title, details);
+    area.appendChild(card);
+  });
+}
+
+document.getElementById("case-login").onclick = async () => {
+  const email = document.getElementById("case-email").value.trim();
+  const password = document.getElementById("case-password").value;
+  const message = document.getElementById("case-message");
+
+  message.textContent = "Please wait...";
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  showCases(data.user);
+};
+
+async function checkLogin() {
+  const { data } = await supabaseClient.auth.getSession();
+  if (data.session) showCases(data.session.user);
+}
+
+checkLogin();
 </script>
