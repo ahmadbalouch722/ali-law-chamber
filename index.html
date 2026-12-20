@@ -116,7 +116,41 @@ async function showCases(user) {
   }
 
   area.innerHTML = "<h3>My Private Cases</h3>";
+const logout = document.createElement("button");
+logout.textContent = "Logout";
+logout.onclick = async () => {
+  await supabaseClient.auth.signOut();
+  location.reload();
+};
+area.appendChild(logout);
 
+const searchBox = document.createElement("input");
+searchBox.placeholder = "Search Case Number or Party Name";
+area.appendChild(searchBox);
+
+const addButton = document.createElement("button");
+addButton.textContent = "Add New Case";
+addButton.onclick = async () => {
+  const caseNumber = prompt("Case Number:");
+  if (!caseNumber) return;
+  const title = prompt("Case Title:");
+  const details = prompt("Case Details:");
+
+  const { error } = await supabaseClient.from("my_cases").insert([{
+    user_id: user.id,
+    case_number: caseNumber,
+    title: title || "",
+    details: details || ""
+  }]);
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+  alert("Case saved successfully!");
+  showCases(user);
+};
+area.appendChild(addButton);
   
 area.appendChild(addButton);
 const addButton = document.createElement("button");
