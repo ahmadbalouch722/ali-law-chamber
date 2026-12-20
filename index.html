@@ -117,7 +117,6 @@ async function showCases(user) {
 
   area.innerHTML = "<h3>My Private Cases</h3>";
 
-  const logout = document.createElement("button");
   logout.textContent = "Logout";
   logout.onclick = async () => {
     await supabaseClient.auth.signOut();
