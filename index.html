@@ -3,498 +3,128 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>علی لا چیمبر | Ali Law Chamber — منچن آباد</title>
-  <meta name="description" content="علی لا چیمبر، سول کورٹ منچن آباد — محمد احمد بلوچ، ایڈووکیٹ ہائی کورٹ۔ روزانہ کاز لسٹ، کیس مینجمنٹ اور قانونی لائبریری۔" />
+  <title>علی لاء چیمبر | محمد احمد بلوچ ایڈووکیٹ ہائی کورٹ - منچن آباد</title>
+  <meta name="description" content="علی لاء چیمبر، سول کورٹ منچن آباد — محمد احمد بلوچ، ایڈووکیٹ ہائی کورٹ۔ روزمرہ کاز لسٹ، کیس مینجمنٹ اور قانونی لائبریری۔" />
   <link rel="canonical" href="https://ahmadbalouch722.github.io/ali-law-chamber/" />
 
-  <!-- Open Graph / Bilingual SEO -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="علی لا چیمبر | Ali Law Chamber" />
-  <meta property="og:description" content="Daily Cause List, Case Management & Legal Library — Civil Court Minchinabad." />
-  <meta property="og:url" content="https://ahmadbalouch722.github.io/ali-law-chamber/" />
-
-  <!-- LegalService JSON-LD -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "LegalService",
-    "name": "Ali Law Chamber (علی لا چیمبر)",
-    "founder": "Muhammad Ahmad Balouch, Advocate High Court",
+    "name": "Ali Law Chamber (علی لاء چیمبر)",
+    "url": "https://ahmadbalouch722.github.io/ali-law-chamber/",
+    "areaServed": "Minchinabad, Bahawalnagar, Punjab, Pakistan",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Civil Court",
+      "streetAddress": "Civil Court Minchinabad",
       "addressLocality": "Minchinabad",
       "addressRegion": "Punjab",
       "addressCountry": "PK"
     },
-    "url": "https://ahmadbalouch722.github.io/ali-law-chamber/"
+    "founder": {
+      "@type": "Person",
+      "name": "Muhammad Ahmad Balouch",
+      "jobTitle": "Advocate High Court"
+    }
   }
   </script>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
     :root {
       --bg: #f4f6f9;
-      --card: #ffffff;
+      --surface: #ffffff;
       --primary: #14365d;
+      --primary-dark: #0c233d;
       --accent: #b8860b;
       --text: #1f2937;
       --muted: #6b7280;
       --border: #d1d5db;
       --danger: #b91c1c;
-      --ok: #15803d;
+      --success: #15803d;
+      --warn: #b45309;
     }
+
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      font-family: 'Noto Nastaliq Urdu', 'Inter', system-ui, sans-serif;
+      line-height: 1.75;
     }
+    html[dir="ltr"] body {
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.5;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 16px; }
     header {
-      background: linear-gradient(135deg, var(--primary), #0d223b);
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: #fff;
-      padding: 18px 20px;
+      padding: 18px 0;
       border-bottom: 4px solid var(--accent);
     }
     .header-inner {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
+      padding: 0 16px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
     }
-    header h1 { margin: 0; font-size: 1.45rem; }
-    header p { margin: 4px 0 0; font-size: 0.92rem; opacity: 0.92; }
-    .nav-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    a.nav-link, button {
-      border: 1px solid rgba(255,255,255,0.25);
-      background: rgba(255,255,255,0.12);
-      color: #fff;
-      padding: 8px 13px;
-      border-radius: 8px;
-      cursor: pointer;
-      text-decoration: none;
-      font-size: 0.9rem;
-    }
-    button.primary { background: var(--accent); color: #111827; border-color: var(--accent); font-weight: 700; }
-    button.secondary { background: var(--primary); color: #fff; border-color: var(--primary); }
-    button.danger { background: var(--danger); color: #fff; border-color: var(--danger); }
-    button.ghost { background: #fff; color: var(--text); border-color: var(--border); }
+    .brand h1 { margin: 0; font-size: 1.55rem; }
+    .brand p { margin: 2px 0 0; font-size: 0.9rem; opacity: 0.92; }
 
-    main { max-width: 1180px; margin: 20px auto; padding: 0 16px 40px; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-outline { background: transparent; color: #fff; border-color: rgba(255,255,255,0.6); }
+    .btn-light { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-sm { padding: 4px 10px; font-size: 0.82rem; }
+
     .card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
+      border-radius: 8px;
+      padding: 18px;
       margin-bottom: 16px;
       box-shadow: 0 1px 3px rgba(0,0,0,0.05);
     }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    .tab-btn { background: #e5e7eb; color: var(--text); border: none; font-weight: 600; }
-    .tab-btn.active { background: var(--primary); color: #fff; }
 
-    .grid-filters {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 10px;
-      margin-bottom: 12px;
-    }
+    .auth-box { max-width: 440px; margin: 36px auto; }
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; }
     input, select, textarea {
       width: 100%;
-      padding: 9px 11px;
+      padding: 8px 10px;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.92rem;
-      background: #fff;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.95rem;
     }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-    th, td { border: 1px solid var(--border); padding: 9px 10px; vertical-align: top; }
-    th { background: #eef2f7; font-weight: 700; }
-    html[dir="rtl"] th, html[dir="rtl"] td { text-align: right; }
-    html[dir="ltr"] th, html[dir="ltr"] td { text-align: left; }
+    textarea { min-height: 70px; resize: vertical; }
 
-    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
-    .b-today { background: #fef3c7; color: #92400e; }
-    .b-overdue { background: #fee2e2; color: #991b1b; }
-    .b-upcoming { background: #dcfce7; color: var(--ok); }
-
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.55);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: #fff; border-radius: 12px; width: 100%; max-width: 560px;
-      padding: 18px; max-height: 90vh; overflow-y: auto;
-    }
-    .modal-row { margin-bottom: 10px; }
-    .modal-row label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
-    .toast {
-      position: fixed; bottom: 18px; left: 18px; background: #111827; color: #fff;
-      padding: 10px 14px; border-radius: 8px; font-size: 0.9rem; display: none; z-index: 90;
-    }
-    .toast.show { display: block; }
-
-    @media print {
-      header, .tabs, .toolbar, .no-print, .modal-backdrop, .toast { display: none !important; }
-      body { background: #fff; }
-      .card { border: none; box-shadow: none; padding: 0; }
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="header-inner">
-      <div>
-        <h1 data-i18n="title">علی لا چیمبر — سول کورٹ منچن آباد</h1>
-        <p data-i18n="subtitle">محمد احمد بلوچ، ایڈووکیٹ ہائی کورٹ | روزانہ کاز لسٹ و کیس مینجمنٹ</p>
-      </div>
-      <div class="nav-actions">
-        <a class="nav-link" href="library.html" data-i18n="library">قانونی لائبریری</a>
-        <button type="button" id="langBtn">English / اردو</button>
-        <button type="button" class="primary" id="openAuthBtn" data-i18n="login">لاگ ان</button>
-        <button type="button" id="logoutBtn" style="display:none;" data-i18n="logout">لاگ آؤٹ</button>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <section class="card" id="authStatusCard">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-        <div id="userInfo" data-i18n="signedOut">براہِ مہربانی کیسز دیکھنے یا محفوظ کرنے کے لیے لاگ ان کریں۔</div>
-        <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="primary" id="newCaseBtn" disabled data-i18n="addCase">+ نیا کیس</button>
-          <button type="button" class="ghost" id="exportCsvBtn" data-i18n="exportCsv">CSV ایکسپورٹ</button>
-          <button type="button" class="ghost" id="printBtn" data-i18n="print">پرنٹ</button>
-        </div>
-      </div>
-    </section>
-
-    <div class="tabs no-print">
-      <button type="button" class="tab-btn active" data-tab="active" data-i18n="tabActive">فعال کیسز</button>
-      <button type="button" class="tab-btn" data-tab="archive" data-i18n="tabArchive">آرکائیو</button>
-    </div>
-
-    <section class="card toolbar">
-      <div class="grid-filters">
-        <input type="search" id="searchInput" placeholder="کیس نمبر، فریقین یا عدالت تلاش کریں..." />
-        <select id="bucketFilter">
-          <option value="all" data-i18n="all">تمام</option>
-          <option value="today" data-i18n="today">آج</option>
-          <option value="upcoming" data-i18n="upcoming">آئندہ</option>
-          <option value="overdue" data-i18n="overdue">گزشتہ / بقایا</option>
-        </select>
-        <button type="button" class="secondary" id="refreshBtn" data-i18n="refresh">تازہ کریں</button>
-      </div>
-      <div id="countsBar" style="font-size:0.88rem; color:var(--muted);"></div>
-    </section>
-
-    <section class="card">
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th data-i18n="colCaseNo">کیس نمبر</th>
-              <th data-i18n="colParties">فریقین</th>
-              <th data-i18n="colCourt">عدالت</th>
-              <th data-i18n="colStage">مرحلہ</th>
-              <th data-i18n="colDate">آئندہ تاریخ</th>
-              <th data-i18n="colStatus">حالت</th>
-              <th class="no-print" data-i18n="colActions">اقدامات</th>
-            </tr>
-          </thead>
-          <tbody id="casesBody"></tbody>
-        </table>
-      </div>
-    </section>
-  </main>
-
-  <!-- Auth / Reset Modal -->
-  <div class="modal-backdrop" id="authModal">
-    <div class="modal">
-      <h3 style="margin-top:0;" data-i18n="authTitle">اکاؤنٹ لاگ ان / پاس ورڈ ری سیٹ</h3>
-      <form id="authForm">
-        <div class="modal-row">
-          <label>Email</label>
-          <input type="email" id="authEmail" required />
-        </div>
-        <div class="modal-row">
-          <label>Password</label>
-          <input type="password" id="authPassword" required />
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="submit" class="primary" data-i18n="login">لاگ ان</button>
-          <button type="button" class="ghost" id="resetPassBtn" data-i18n="resetPass">پاس ورڈ ری سیٹ لنک</button>
-          <button type="button" class="ghost" id="closeAuthModal" data-i18n="close">بند کریں</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Case Add/Edit Modal -->
-  <div class="modal-backdrop" id="caseModal">
-    <div class="modal">
-      <h3 id="caseModalTitle" style="margin-top:0;">کیس</h3>
-      <form id="caseForm">
-        <input type="hidden" id="caseId" />
-        <div class="modal-row">
-          <label data-i18n="colCaseNo">کیس نمبر</label>
-          <input type="text" id="caseNo" required />
-        </div>
-        <div class="modal-row">
-          <label data-i18n="colParties">فریقین</label>
-          <input type="text" id="parties" required />
-        </div>
-        <div class="modal-row">
-          <label data-i18n="colCourt">عدالت</label>
-          <input type="text" id="court" value="Civil Court Minchinabad" required />
-        </div>
-        <div class="modal-row">
-          <label data-i18n="colStage">مرحلہ</label>
-          <input type="text" id="stage" />
-        </div>
-        <div class="modal-row">
-          <label data-i18n="colDate">آئندہ تاریخ</label>
-          <input type="date" id="nextHearingDate" required />
-        </div>
-        <div class="modal-row">
-          <label data-i18n="conflictNote">کنفلیکٹ چیک / نوٹس</label>
-          <textarea id="notes" rows="2"></textarea>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="submit" class="primary" data-i18n="save">محفوظ کریں</button>
-          <button type="button" class="ghost" id="closeCaseModal" data-i18n="close">بند کریں</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <div class="toast" id="toast"></div>
-
-  <script>
-    const SUPABASE_URL = "https://YOUR_PROJECT.supabase.co";
-    const SUPABASE_ANON_KEY = "YOUR_ANON_KEY";
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-    const i18n = {
-      ur: {
-        title: "علی لا چیمبر — سول کورٹ منچن آباد",
-        subtitle: "محمد احمد بلوچ، ایڈووکیٹ ہائی کورٹ | روزانہ کاز لسٹ و کیس مینجمنٹ",
-        library: "قانونی لائبریری",
-        login: "لاگ ان",
-        logout: "لاگ آؤٹ",
-        signedOut: "براہِ مہربانی کیسز دیکھنے یا محفوظ کرنے کے لیے لاگ ان کریں۔",
-        addCase: "+ نیا کیس",
-        addCaseTitle: "نیا کیس شامل کریں",
-        editCaseTitle: "کیس میں ترمیم کریں",
-        exportCsv: "CSV ایکسپورٹ",
-        print: "پرنٹ",
-        tabActive: "فعال کیسز",
-        tabArchive: "آرکائیو",
-        all: "تمام",
-        today: "آج",
-        upcoming: "آئندہ",
-        overdue: "گزشتہ / بقایا",
-        refresh: "تازہ کریں",
-        colCaseNo: "کیس نمبر",
-        colParties: "فریقین",
-        colCourt: "عدالت",
-        colStage: "مرحلہ",
-        colDate: "آئندہ تاریخ",
-        colStatus: "حالت",
-        colActions: "اقدامات",
-        authTitle: "اکاؤنٹ لاگ ان / پاس ورڈ ری سیٹ",
-        resetPass: "پاس ورڈ ری سیٹ لنک",
-        close: "بند کریں",
-        save: "محفوظ کریں",
-        conflictNote: "کنفلیکٹ چیک / نوٹس",
-        edit: "ترمیم",
-        archive: "آرکائیو",
-        restore: "بحال کریں",
-        deletePerm: "مستقل حذف",
-        confirmDelete: "کیا آپ واقعی اس آرکائیو شدہ ریکارڈ کو مستقل حذف کرنا چاہتے ہیں؟",
-        noRows: "کوئی ریکارڈ نہیں ملا۔"
-      },
-      en: {
-        title: "Ali Law Chamber — Civil Court Minchinabad",
-        subtitle: "Muhammad Ahmad Balouch, Advocate High Court | Cause List & Case Manager",
-        library: "Legal Library",
-        login: "Login",
-        logout: "Logout",
-        signedOut: "Please sign in to view and manage your cases.",
-        addCase: "+ New Case",
-        addCaseTitle: "Add New Case",
-        editCaseTitle: "Edit Case",
-        exportCsv: "Export CSV",
-        print: "Print",
-        tabActive: "Active Cases",
-        tabArchive: "Archive",
-        all: "All",
-        today: "Today",
-        upcoming: "Upcoming",
-        overdue: "Overdue",
-        refresh: "Refresh",
-        colCaseNo: "Case No.",
-        colParties: "Parties",
-        colCourt: "Court",
-        colStage: "Stage",
-        colDate: "Next Hearing",
-        colStatus: "Status",
-        colActions: "Actions",
-        authTitle: "Account Login / Password Reset",
-        resetPass: "Send Reset Link",
-        close: "Close",
-        save: "Save",
-        conflictNote: "Conflict Check / Notes",
-        edit: "Edit",
-        archive: "Archive",
-        restore: "Restore",
-        deletePerm: "Delete",
-        confirmDelete: "Are you sure you want to permanently delete this archived record?",
-        noRows: "No records found."
-      }
-    };
-
-    let lang = "ur";
-    let activeTab = "active";
-    let currentUser = null;
-    let rowsCache = [];
-
-    const escapeHtml = (v) =>
-      String(v ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-
-    const toast = (msg) => {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 3000);
-    };
-
-    const todayKarachi = () =>
-      new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Karachi" }).format(new Date());
-
-    const applyLang = () => {
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === "ur" ? "rtl" : "ltr";
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const k = el.getAttribute("data-i18n");
-        if (i18n[lang][k]) el.textContent = i18n[lang][k];
-      });
-      const editId = document.getElementById("caseId").value;
-      document.getElementById("caseModalTitle").textContent =
-        editId ? i18n[lang].editCaseTitle : i18n[lang].addCaseTitle;
-      renderTable();
-    };
-
-    const classifyDate = (d) => {
-      const t = todayKarachi();
-      if (!d) return "upcoming";
-      if (d === t) return "today";
-      return d < t ? "overdue" : "upcoming";
-    };
-
-    const checkConflict = async (parties, excludeId = null) => {
-      const needle = (parties || "").trim();
-      if (!needle) return false;
-      let query = sb.from("my_cases").select("id, parties").ilike("parties", `%${needle}%`);
-      if (excludeId) query = query.neq("id", excludeId);
-      const { data, error } = await query;
-      if (error) {
-        return rowsCache.some((r) => r.id !== excludeId && (r.parties || "").toLowerCase().includes(needle.toLowerCase()));
-      }
-      return Array.isArray(data) && data.length > 0;
-    };
-
-    const loadCases = async () => {
-      if (!currentUser) {
-        rowsCache = [];
-        renderTable();
-        return;
-      }
-      const table = activeTab === "active" ? "my_cases" : "my_cases_archive";
-      const q = document.getElementById("searchInput").value.trim();
-      let query = sb.from(table).select("*").order("next_hearing_date", { ascending: true });
-      if (q) {
-        query = query.or(`case_no.ilike.%${q}%,parties.ilike.%${q}%,court.ilike.%${q}%`);
-      }
-      const { data, error } = await query;
-      if (error) {
-        toast(error.message);
-        return;
-      }
-      rowsCache = data || [];
-      renderTable();
-    };
-
-    const renderTable = () => {
-      const bucket = document.getElementById("bucketFilter").value;
-      const filtered = rowsCache.filter((r) => bucket === "all" || classifyDate(r.next_hearing_date) === bucket);
-
-      const counts = rowsCache.reduce((acc, r) => {
-        const b = classifyDate(r.next_hearing_date);
-        acc[b] = (acc[b] || 0) + 1;
-        return acc;
-      }, {});
-      document.getElementById("countsBar").textContent =
-        `${i18n[lang].all}: ${rowsCache.length} | ${i18n[lang].today}: ${counts.today || 0} | ${i18n[lang].upcoming}: ${counts.upcoming || 0} | ${i18n[lang].overdue}: ${counts.overdue || 0}`;
-
-      const tbody = document.getElementById("casesBody");
-      if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="7">${escapeHtml(i18n[lang].noRows)}</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = filtered.map((r) => {
-        const b = classifyDate(r.next_hearing_date);
-        const badgeClass = b === "today" ? "b-today" : b === "overdue" ? "b-overdue" : "b-upcoming";
-        const safeId = escapeHtml(r.id);
-        const actions = activeTab === "active"
-          ? `<button type="button" class="ghost" onclick="editCase('${safeId}')">${escapeHtml(i18n[lang].edit)}</button>
-             <button type="button" class="danger" onclick="archiveCase('${safeId}')">${escapeHtml(i18n[lang].archive)}</button>`
-          : `<button type="button" class="secondary" onclick="restoreCase('${safeId}')">${escapeHtml(i18n[lang].restore)}</button>
-             <button type="button" class="danger" onclick="deleteArchived('${safeId}')">${escapeHtml(i18n[lang].deletePerm)}</button>`;
-        return `<tr>
-          <td>${escapeHtml(r.case_no)}</td>
-          <td>${escapeHtml(r.parties)}</td>
-          <td>${escapeHtml(r.court)}</td>
-          <td>${escapeHtml(r.stage)}</td>
-          <td>${escapeHtml(r.next_hearing_date)}</td>
-          <td><span class="badge ${badgeClass}">${escapeHtml(i18n[lang][b])}</span></td>
-          <td class="no-print" style="display:flex; gap:6px; flex-wrap:wrap;">${actions}</td>
-        </tr>`;
-      }).join("");
-    };
-
-    window.editCase = (id) => {
-      const r = rowsCache.find((x) => String(x.id) === String(id));
-      if (!r) return;
-      document.getElementById("caseId").value = r.id;
-      document.getElementById("caseModalTitle").textContent = i18n[lang].editCaseTitle;
-      document.getElementById("caseNo").value = r.case_no || "";
-      document.getElementById("parties").value = r.parties || "";
-      document.getElementById("court").value = r.court || "";
-      document.getElementById("stage").value = r.stage || "";
-      document.getElementById("nextHearingDate").value = r.next_hearing_date || "";
-      document.getElementById("notes").value = r.notes || "";
-      document.getElementById("caseModal").classList.add("open");
-    };
-
-    window.archiveCase = async (id) => {
-      const { error } = await sb.rpc("archive_and_delete_case", { p_case_id: id, p_reason: "Archived from UI" });
-      if (error) { toast(error.message); return; }
-      toast("Archived");
-      loadCases();
-    };
-
-    window.restoreCase = async (id) => {
-      const { error }
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; border-bottom: 2px solid var(--border); padding-bottom: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      background: #e5e7eb;
