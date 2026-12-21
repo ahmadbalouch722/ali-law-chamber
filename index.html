@@ -122,7 +122,7 @@
     .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
     .b-today { background: #fef3c7; color: #92400e; }
     .b-overdue { background: #fee2e2; color: #991b1b; }
-    .b-upcoming { background: #dcfce7; color: #166534; }
+    .b-upcoming { background: #dcfce7; color: var(--ok); }
 
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.55);
@@ -244,8 +244,7 @@
       <form id="caseForm">
         <input type="hidden" id="caseId" />
         <div class="modal-row">
-          <label data-i18n="colCaseNo">
-            کیس نمبر</label>
+          <label data-i18n="colCaseNo">کیس نمبر</label>
           <input type="text" id="caseNo" required />
         </div>
         <div class="modal-row">
@@ -292,6 +291,8 @@
         logout: "لاگ آؤٹ",
         signedOut: "براہِ مہربانی کیسز دیکھنے یا محفوظ کرنے کے لیے لاگ ان کریں۔",
         addCase: "+ نیا کیس",
+        addCaseTitle: "نیا کیس شامل کریں",
+        editCaseTitle: "کیس میں ترمیم کریں",
         exportCsv: "CSV ایکسپورٹ",
         print: "پرنٹ",
         tabActive: "فعال کیسز",
@@ -317,6 +318,7 @@
         archive: "آرکائیو",
         restore: "بحال کریں",
         deletePerm: "مستقل حذف",
+        confirmDelete: "کیا آپ واقعی اس آرکائیو شدہ ریکارڈ کو مستقل حذف کرنا چاہتے ہیں؟",
         noRows: "کوئی ریکارڈ نہیں ملا۔"
       },
       en: {
@@ -327,6 +329,8 @@
         logout: "Logout",
         signedOut: "Please sign in to view and manage your cases.",
         addCase: "+ New Case",
+        addCaseTitle: "Add New Case",
+        editCaseTitle: "Edit Case",
         exportCsv: "Export CSV",
         print: "Print",
         tabActive: "Active Cases",
@@ -352,6 +356,7 @@
         archive: "Archive",
         restore: "Restore",
         deletePerm: "Delete",
+        confirmDelete: "Are you sure you want to permanently delete this archived record?",
         noRows: "No records found."
       }
     };
@@ -360,6 +365,14 @@
     let activeTab = "active";
     let currentUser = null;
     let rowsCache = [];
+
+    const escapeHtml = (v) =>
+      String(v ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
 
     const toast = (msg) => {
       const el = document.getElementById("toast");
@@ -378,6 +391,9 @@
         const k = el.getAttribute("data-i18n");
         if (i18n[lang][k]) el.textContent = i18n[lang][k];
       });
+      const editId = document.getElementById("caseId").value;
+      document.getElementById("caseModalTitle").textContent =
+        editId ? i18n[lang].editCaseTitle : i18n[lang].addCaseTitle;
       renderTable();
     };
 
@@ -388,10 +404,16 @@
       return d < t ? "overdue" : "upcoming";
     };
 
-    const checkConflict = (parties, excludeId = null) => {
-      const needle = (parties || "").trim().toLowerCase();
+    const checkConflict = async (parties, excludeId = null) => {
+      const needle = (parties || "").trim();
       if (!needle) return false;
-      return rowsCache.some((r) => r.id !== excludeId && (r.parties || "").toLowerCase().includes(needle));
+      let query = sb.from("my_cases").select("id, parties").ilike("parties", `%${needle}%`);
+      if (excludeId) query = query.neq("id", excludeId);
+      const { data, error } = await query;
+      if (error) {
+        return rowsCache.some((r) => r.id !== excludeId && (r.parties || "").toLowerCase().includes(needle.toLowerCase()));
+      }
+      return Array.isArray(data) && data.length > 0;
     };
 
     const loadCases = async () => {
@@ -429,33 +451,35 @@
 
       const tbody = document.getElementById("casesBody");
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="7">${i18n[lang].noRows}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7">${escapeHtml(i18n[lang].noRows)}</td></tr>`;
         return;
       }
       tbody.innerHTML = filtered.map((r) => {
         const b = classifyDate(r.next_hearing_date);
         const badgeClass = b === "today" ? "b-today" : b === "overdue" ? "b-overdue" : "b-upcoming";
+        const safeId = escapeHtml(r.id);
         const actions = activeTab === "active"
-          ? `<button type="button" class="ghost" onclick="editCase('${r.id}')">${i18n[lang].edit}</button>
-             <button type="button" class="danger" onclick="archiveCase('${r.id}')">${i18n[lang].archive}</button>`
-          : `<button type="button" class="secondary" onclick="restoreCase('${r.id}')">${i18n[lang].restore}</button>
-             <button type="button" class="danger" onclick="deleteArchived('${r.id}')">${i18n[lang].deletePerm}</button>`;
+          ? `<button type="button" class="ghost" onclick="editCase('${safeId}')">${escapeHtml(i18n[lang].edit)}</button>
+             <button type="button" class="danger" onclick="archiveCase('${safeId}')">${escapeHtml(i18n[lang].archive)}</button>`
+          : `<button type="button" class="secondary" onclick="restoreCase('${safeId}')">${escapeHtml(i18n[lang].restore)}</button>
+             <button type="button" class="danger" onclick="deleteArchived('${safeId}')">${escapeHtml(i18n[lang].deletePerm)}</button>`;
         return `<tr>
-          <td>${r.case_no || ""}</td>
-          <td>${r.parties || ""}</td>
-          <td>${r.court || ""}</td>
-          <td>${r.stage || ""}</td>
-          <td>${r.next_hearing_date || ""}</td>
-          <td><span class="badge ${badgeClass}">${i18n[lang][b]}</span></td>
+          <td>${escapeHtml(r.case_no)}</td>
+          <td>${escapeHtml(r.parties)}</td>
+          <td>${escapeHtml(r.court)}</td>
+          <td>${escapeHtml(r.stage)}</td>
+          <td>${escapeHtml(r.next_hearing_date)}</td>
+          <td><span class="badge ${badgeClass}">${escapeHtml(i18n[lang][b])}</span></td>
           <td class="no-print" style="display:flex; gap:6px; flex-wrap:wrap;">${actions}</td>
         </tr>`;
       }).join("");
     };
 
     window.editCase = (id) => {
-      const r = rowsCache.find((x) => x.id === id);
+      const r = rowsCache.find((x) => String(x.id) === String(id));
       if (!r) return;
       document.getElementById("caseId").value = r.id;
+      document.getElementById("caseModalTitle").textContent = i18n[lang].editCaseTitle;
       document.getElementById("caseNo").value = r.case_no || "";
       document.getElementById("parties").value = r.parties || "";
       document.getElementById("court").value = r.court || "";
@@ -473,115 +497,4 @@
     };
 
     window.restoreCase = async (id) => {
-      const { error } = await sb.rpc("restore_archived_case", { p_archive_id: id });
-      if (error) { toast(error.message); return; }
-      toast("Restored");
-      loadCases();
-    };
-
-    window.deleteArchived = async (id) => {
-      const { error } = await sb.from("my_cases_archive").delete().eq("id", id);
-      if (error) { toast(error.message); return; }
-      toast("Deleted");
-      loadCases();
-    };
-
-    document.getElementById("caseForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!currentUser) return;
-      const id = document.getElementById("caseId").value;
-      const parties = document.getElementById("parties").value.trim();
-      if (checkConflict(parties, id || null)) {
-        if (!confirm(lang === "ur" ? "ممکنہ کنفلیکٹ پایا گیا۔ کیا آپ جاری رکھنا چاہتے ہیں؟" : "Potential conflict detected. Continue?")) return;
-      }
-      const payload = {
-        user_id: currentUser.id,
-        case_no: document.getElementById("caseNo").value.trim(),
-        parties,
-        court: document.getElementById("court").value.trim(),
-        stage: document.getElementById("stage").value.trim(),
-        next_hearing_date: document.getElementById("nextHearingDate").value,
-        notes: document.getElementById("notes").value.trim()
-      };
-      const res = id
-        ? await sb.from("my_cases").update(payload).eq("id", id)
-        : await sb.from("my_cases").insert(payload);
-      if (res.error) { toast(res.error.message); return; }
-      document.getElementById("caseModal").classList.remove("open");
-      toast("Saved");
-      loadCases();
-    });
-
-    document.getElementById("authForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const email = document.getElementById("authEmail").value.trim();
-      const password = document.getElementById("authPassword").value;
-      const { error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) { toast(error.message); return; }
-      document.getElementById("authModal").classList.remove("open");
-    });
-
-    document.getElementById("resetPassBtn").addEventListener("click", async () => {
-      const email = document.getElementById("authEmail").value.trim();
-      if (!email) { toast("Enter email first"); return; }
-      const { error } = await sb.auth.resetPasswordForEmail(email, {
-        redirectTo: window.location.origin + window.location.pathname
-      });
-      toast(error ? error.message : "Reset link sent");
-    });
-
-    document.getElementById("exportCsvBtn").addEventListener("click", () => {
-      if (!rowsCache.length) { toast("No rows to export"); return; }
-      const headers = ["id","case_no","parties","court","stage","next_hearing_date"];
-      const csv = [headers.join(",")]
-        .concat(rowsCache.map((r) => headers.map((h) => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(",")))
-        .join("\n");
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `${activeTab}_cases_${todayKarachi()}.csv`;
-      a.click();
-    });
-
-    document.getElementById("langBtn").addEventListener("click", () => {
-      lang = lang === "ur" ? "en" : "ur";
-      applyLang();
-    });
-    document.getElementById("openAuthBtn").addEventListener("click", () => document.getElementById("authModal").classList.add("open"));
-    document.getElementById("closeAuthModal").addEventListener("click", () => document.getElementById("authModal").classList.remove("open"));
-    document.getElementById("logoutBtn").addEventListener("click", async () => { await sb.auth.signOut(); });
-    document.getElementById("newCaseBtn").addEventListener("click", () => {
-      document.getElementById("caseForm").reset();
-      document.getElementById("caseId").value = "";
-      document.getElementById("caseModal").classList.add("open");
-    });
-    document.getElementById("closeCaseModal").addEventListener("click", () => document.getElementById("caseModal").classList.remove("open"));
-    document.getElementById("printBtn").addEventListener("click", () => window.print());
-    document.getElementById("refreshBtn").addEventListener("click", loadCases);
-    document.getElementById("searchInput").addEventListener("input", loadCases);
-    document.getElementById("bucketFilter").addEventListener("change", renderTable);
-
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeTab = btn.dataset.tab;
-        loadCases();
-      });
-    });
-
-    sb.auth.onAuthStateChange((_event, session) => {
-      currentUser = session?.user || null;
-      document.getElementById("openAuthBtn").style.display = currentUser ? "none" : "inline-block";
-      document.getElementById("logoutBtn").style.display = currentUser ? "inline-block" : "none";
-      document.getElementById("newCaseBtn").disabled = !currentUser;
-      document.getElementById("userInfo").textContent = currentUser
-        ? `${currentUser.email}`
-        : i18n[lang].signedOut;
-      loadCases();
-    });
-
-    applyLang();
-  </script>
-</body>
-</html>
+      const { error }
