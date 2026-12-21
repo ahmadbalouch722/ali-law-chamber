@@ -245,3 +245,343 @@
         <input type="hidden" id="caseId" />
         <div class="modal-row">
           <label data-i18n="colCaseNo">
+            کیس نمبر</label>
+          <input type="text" id="caseNo" required />
+        </div>
+        <div class="modal-row">
+          <label data-i18n="colParties">فریقین</label>
+          <input type="text" id="parties" required />
+        </div>
+        <div class="modal-row">
+          <label data-i18n="colCourt">عدالت</label>
+          <input type="text" id="court" value="Civil Court Minchinabad" required />
+        </div>
+        <div class="modal-row">
+          <label data-i18n="colStage">مرحلہ</label>
+          <input type="text" id="stage" />
+        </div>
+        <div class="modal-row">
+          <label data-i18n="colDate">آئندہ تاریخ</label>
+          <input type="date" id="nextHearingDate" required />
+        </div>
+        <div class="modal-row">
+          <label data-i18n="conflictNote">کنفلیکٹ چیک / نوٹس</label>
+          <textarea id="notes" rows="2"></textarea>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="submit" class="primary" data-i18n="save">محفوظ کریں</button>
+          <button type="button" class="ghost" id="closeCaseModal" data-i18n="close">بند کریں</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SUPABASE_URL = "https://YOUR_PROJECT.supabase.co";
+    const SUPABASE_ANON_KEY = "YOUR_ANON_KEY";
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const i18n = {
+      ur: {
+        title: "علی لا چیمبر — سول کورٹ منچن آباد",
+        subtitle: "محمد احمد بلوچ، ایڈووکیٹ ہائی کورٹ | روزانہ کاز لسٹ و کیس مینجمنٹ",
+        library: "قانونی لائبریری",
+        login: "لاگ ان",
+        logout: "لاگ آؤٹ",
+        signedOut: "براہِ مہربانی کیسز دیکھنے یا محفوظ کرنے کے لیے لاگ ان کریں۔",
+        addCase: "+ نیا کیس",
+        exportCsv: "CSV ایکسپورٹ",
+        print: "پرنٹ",
+        tabActive: "فعال کیسز",
+        tabArchive: "آرکائیو",
+        all: "تمام",
+        today: "آج",
+        upcoming: "آئندہ",
+        overdue: "گزشتہ / بقایا",
+        refresh: "تازہ کریں",
+        colCaseNo: "کیس نمبر",
+        colParties: "فریقین",
+        colCourt: "عدالت",
+        colStage: "مرحلہ",
+        colDate: "آئندہ تاریخ",
+        colStatus: "حالت",
+        colActions: "اقدامات",
+        authTitle: "اکاؤنٹ لاگ ان / پاس ورڈ ری سیٹ",
+        resetPass: "پاس ورڈ ری سیٹ لنک",
+        close: "بند کریں",
+        save: "محفوظ کریں",
+        conflictNote: "کنفلیکٹ چیک / نوٹس",
+        edit: "ترمیم",
+        archive: "آرکائیو",
+        restore: "بحال کریں",
+        deletePerm: "مستقل حذف",
+        noRows: "کوئی ریکارڈ نہیں ملا۔"
+      },
+      en: {
+        title: "Ali Law Chamber — Civil Court Minchinabad",
+        subtitle: "Muhammad Ahmad Balouch, Advocate High Court | Cause List & Case Manager",
+        library: "Legal Library",
+        login: "Login",
+        logout: "Logout",
+        signedOut: "Please sign in to view and manage your cases.",
+        addCase: "+ New Case",
+        exportCsv: "Export CSV",
+        print: "Print",
+        tabActive: "Active Cases",
+        tabArchive: "Archive",
+        all: "All",
+        today: "Today",
+        upcoming: "Upcoming",
+        overdue: "Overdue",
+        refresh: "Refresh",
+        colCaseNo: "Case No.",
+        colParties: "Parties",
+        colCourt: "Court",
+        colStage: "Stage",
+        colDate: "Next Hearing",
+        colStatus: "Status",
+        colActions: "Actions",
+        authTitle: "Account Login / Password Reset",
+        resetPass: "Send Reset Link",
+        close: "Close",
+        save: "Save",
+        conflictNote: "Conflict Check / Notes",
+        edit: "Edit",
+        archive: "Archive",
+        restore: "Restore",
+        deletePerm: "Delete",
+        noRows: "No records found."
+      }
+    };
+
+    let lang = "ur";
+    let activeTab = "active";
+    let currentUser = null;
+    let rowsCache = [];
+
+    const toast = (msg) => {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 3000);
+    };
+
+    const todayKarachi = () =>
+      new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Karachi" }).format(new Date());
+
+    const applyLang = () => {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ur" ? "rtl" : "ltr";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (i18n[lang][k]) el.textContent = i18n[lang][k];
+      });
+      renderTable();
+    };
+
+    const classifyDate = (d) => {
+      const t = todayKarachi();
+      if (!d) return "upcoming";
+      if (d === t) return "today";
+      return d < t ? "overdue" : "upcoming";
+    };
+
+    const checkConflict = (parties, excludeId = null) => {
+      const needle = (parties || "").trim().toLowerCase();
+      if (!needle) return false;
+      return rowsCache.some((r) => r.id !== excludeId && (r.parties || "").toLowerCase().includes(needle));
+    };
+
+    const loadCases = async () => {
+      if (!currentUser) {
+        rowsCache = [];
+        renderTable();
+        return;
+      }
+      const table = activeTab === "active" ? "my_cases" : "my_cases_archive";
+      const q = document.getElementById("searchInput").value.trim();
+      let query = sb.from(table).select("*").order("next_hearing_date", { ascending: true });
+      if (q) {
+        query = query.or(`case_no.ilike.%${q}%,parties.ilike.%${q}%,court.ilike.%${q}%`);
+      }
+      const { data, error } = await query;
+      if (error) {
+        toast(error.message);
+        return;
+      }
+      rowsCache = data || [];
+      renderTable();
+    };
+
+    const renderTable = () => {
+      const bucket = document.getElementById("bucketFilter").value;
+      const filtered = rowsCache.filter((r) => bucket === "all" || classifyDate(r.next_hearing_date) === bucket);
+
+      const counts = rowsCache.reduce((acc, r) => {
+        const b = classifyDate(r.next_hearing_date);
+        acc[b] = (acc[b] || 0) + 1;
+        return acc;
+      }, {});
+      document.getElementById("countsBar").textContent =
+        `${i18n[lang].all}: ${rowsCache.length} | ${i18n[lang].today}: ${counts.today || 0} | ${i18n[lang].upcoming}: ${counts.upcoming || 0} | ${i18n[lang].overdue}: ${counts.overdue || 0}`;
+
+      const tbody = document.getElementById("casesBody");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="7">${i18n[lang].noRows}</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = filtered.map((r) => {
+        const b = classifyDate(r.next_hearing_date);
+        const badgeClass = b === "today" ? "b-today" : b === "overdue" ? "b-overdue" : "b-upcoming";
+        const actions = activeTab === "active"
+          ? `<button type="button" class="ghost" onclick="editCase('${r.id}')">${i18n[lang].edit}</button>
+             <button type="button" class="danger" onclick="archiveCase('${r.id}')">${i18n[lang].archive}</button>`
+          : `<button type="button" class="secondary" onclick="restoreCase('${r.id}')">${i18n[lang].restore}</button>
+             <button type="button" class="danger" onclick="deleteArchived('${r.id}')">${i18n[lang].deletePerm}</button>`;
+        return `<tr>
+          <td>${r.case_no || ""}</td>
+          <td>${r.parties || ""}</td>
+          <td>${r.court || ""}</td>
+          <td>${r.stage || ""}</td>
+          <td>${r.next_hearing_date || ""}</td>
+          <td><span class="badge ${badgeClass}">${i18n[lang][b]}</span></td>
+          <td class="no-print" style="display:flex; gap:6px; flex-wrap:wrap;">${actions}</td>
+        </tr>`;
+      }).join("");
+    };
+
+    window.editCase = (id) => {
+      const r = rowsCache.find((x) => x.id === id);
+      if (!r) return;
+      document.getElementById("caseId").value = r.id;
+      document.getElementById("caseNo").value = r.case_no || "";
+      document.getElementById("parties").value = r.parties || "";
+      document.getElementById("court").value = r.court || "";
+      document.getElementById("stage").value = r.stage || "";
+      document.getElementById("nextHearingDate").value = r.next_hearing_date || "";
+      document.getElementById("notes").value = r.notes || "";
+      document.getElementById("caseModal").classList.add("open");
+    };
+
+    window.archiveCase = async (id) => {
+      const { error } = await sb.rpc("archive_and_delete_case", { p_case_id: id, p_reason: "Archived from UI" });
+      if (error) { toast(error.message); return; }
+      toast("Archived");
+      loadCases();
+    };
+
+    window.restoreCase = async (id) => {
+      const { error } = await sb.rpc("restore_archived_case", { p_archive_id: id });
+      if (error) { toast(error.message); return; }
+      toast("Restored");
+      loadCases();
+    };
+
+    window.deleteArchived = async (id) => {
+      const { error } = await sb.from("my_cases_archive").delete().eq("id", id);
+      if (error) { toast(error.message); return; }
+      toast("Deleted");
+      loadCases();
+    };
+
+    document.getElementById("caseForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      const id = document.getElementById("caseId").value;
+      const parties = document.getElementById("parties").value.trim();
+      if (checkConflict(parties, id || null)) {
+        if (!confirm(lang === "ur" ? "ممکنہ کنفلیکٹ پایا گیا۔ کیا آپ جاری رکھنا چاہتے ہیں؟" : "Potential conflict detected. Continue?")) return;
+      }
+      const payload = {
+        user_id: currentUser.id,
+        case_no: document.getElementById("caseNo").value.trim(),
+        parties,
+        court: document.getElementById("court").value.trim(),
+        stage: document.getElementById("stage").value.trim(),
+        next_hearing_date: document.getElementById("nextHearingDate").value,
+        notes: document.getElementById("notes").value.trim()
+      };
+      const res = id
+        ? await sb.from("my_cases").update(payload).eq("id", id)
+        : await sb.from("my_cases").insert(payload);
+      if (res.error) { toast(res.error.message); return; }
+      document.getElementById("caseModal").classList.remove("open");
+      toast("Saved");
+      loadCases();
+    });
+
+    document.getElementById("authForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) { toast(error.message); return; }
+      document.getElementById("authModal").classList.remove("open");
+    });
+
+    document.getElementById("resetPassBtn").addEventListener("click", async () => {
+      const email = document.getElementById("authEmail").value.trim();
+      if (!email) { toast("Enter email first"); return; }
+      const { error } = await sb.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin + window.location.pathname
+      });
+      toast(error ? error.message : "Reset link sent");
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      if (!rowsCache.length) { toast("No rows to export"); return; }
+      const headers = ["id","case_no","parties","court","stage","next_hearing_date"];
+      const csv = [headers.join(",")]
+        .concat(rowsCache.map((r) => headers.map((h) => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(",")))
+        .join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${activeTab}_cases_${todayKarachi()}.csv`;
+      a.click();
+    });
+
+    document.getElementById("langBtn").addEventListener("click", () => {
+      lang = lang === "ur" ? "en" : "ur";
+      applyLang();
+    });
+    document.getElementById("openAuthBtn").addEventListener("click", () => document.getElementById("authModal").classList.add("open"));
+    document.getElementById("closeAuthModal").addEventListener("click", () => document.getElementById("authModal").classList.remove("open"));
+    document.getElementById("logoutBtn").addEventListener("click", async () => { await sb.auth.signOut(); });
+    document.getElementById("newCaseBtn").addEventListener("click", () => {
+      document.getElementById("caseForm").reset();
+      document.getElementById("caseId").value = "";
+      document.getElementById("caseModal").classList.add("open");
+    });
+    document.getElementById("closeCaseModal").addEventListener("click", () => document.getElementById("caseModal").classList.remove("open"));
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+    document.getElementById("refreshBtn").addEventListener("click", loadCases);
+    document.getElementById("searchInput").addEventListener("input", loadCases);
+    document.getElementById("bucketFilter").addEventListener("change", renderTable);
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTab = btn.dataset.tab;
+        loadCases();
+      });
+    });
+
+    sb.auth.onAuthStateChange((_event, session) => {
+      currentUser = session?.user || null;
+      document.getElementById("openAuthBtn").style.display = currentUser ? "none" : "inline-block";
+      document.getElementById("logoutBtn").style.display = currentUser ? "inline-block" : "none";
+      document.getElementById("newCaseBtn").disabled = !currentUser;
+      document.getElementById("userInfo").textContent = currentUser
+        ? `${currentUser.email}`
+        : i18n[lang].signedOut;
+      loadCases();
+    });
+
+    applyLang();
+  </script>
+</body>
+</html>
