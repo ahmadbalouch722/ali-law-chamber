@@ -3,1136 +3,245 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>علی لا چیمبر | سول کورٹ منچن آباد</title>
-  <meta name="description" content="علی لا چیمبر، سول کورٹ منچن آباد - محمد احمد بلوچ، ایڈووکیٹ ہائی کورٹ۔ روزانہ کاز لسٹ، لیگل لائبریری، آرکائیو اور کنفلکٹ چیک۔" />
+  <title>علی لا چیمبر | Ali Law Chamber — منچن آباد</title>
+  <meta name="description" content="علی لا چیمبر، سول کورٹ منچن آباد — محمد احمد بلوچ، ایڈووکیٹ ہائی کورٹ۔ روزانہ کاز لسٹ، کیس مینجمنٹ اور قانونی لائبریری۔" />
+  <link rel="canonical" href="https://ahmadbalouch722.github.io/ali-law-chamber/" />
+
+  <!-- Open Graph / Bilingual SEO -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="علی لا چیمبر | Ali Law Chamber" />
+  <meta property="og:description" content="Daily Cause List, Case Management & Legal Library — Civil Court Minchinabad." />
+  <meta property="og:url" content="https://ahmadbalouch722.github.io/ali-law-chamber/" />
+
+  <!-- LegalService JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LegalService",
+    "name": "Ali Law Chamber (علی لا چیمبر)",
+    "founder": "Muhammad Ahmad Balouch, Advocate High Court",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Civil Court",
+      "addressLocality": "Minchinabad",
+      "addressRegion": "Punjab",
+      "addressCountry": "PK"
+    },
+    "url": "https://ahmadbalouch722.github.io/ali-law-chamber/"
+  }
+  </script>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --navy: #0b1f3a;
-      --navy-light: #153156;
-      --gold: #c9a227;
-      --gold-light: #e3c45d;
       --bg: #f4f6f9;
       --card: #ffffff;
-      --text: #1c2430;
-      --muted: #5d6a7a;
-      --border: #dce2ea;
-      --danger: #b42318;
-      --danger-bg: #fef3f2;
-      --success: #067647;
-      --success-bg: #ecfdf3;
-      --warn: #b54708;
-      --warn-bg: #fffaeb;
+      --primary: #14365d;
+      --accent: #b8860b;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --danger: #b91c1c;
+      --ok: #15803d;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    * { box-sizing: border-box; }
     body {
-      font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Segoe UI", Tahoma, Arial, sans-serif;
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.7;
+      line-height: 1.6;
     }
-
-    html[dir="ltr"] body {
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-      line-height: 1.5;
-    }
-
     header {
-      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      background: linear-gradient(135deg, var(--primary), #0d223b);
       color: #fff;
-      border-bottom: 4px solid var(--gold);
       padding: 18px 20px;
+      border-bottom: 4px solid var(--accent);
     }
-
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 16px;
-    }
-
     .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
-
-    .brand h1 {
-      font-size: 1.6rem;
-      color: var(--gold-light);
-      margin-bottom: 2px;
-    }
-
-    .brand p {
-      font-size: 0.95rem;
-      color: #e6ecf5;
-    }
-
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .btn {
-      border: 1px solid transparent;
-      border-radius: 6px;
-      padding: 8px 14px;
+    header h1 { margin: 0; font-size: 1.45rem; }
+    header p { margin: 4px 0 0; font-size: 0.92rem; opacity: 0.92; }
+    .nav-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    a.nav-link, button {
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      padding: 8px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
       font-size: 0.9rem;
-      cursor: pointer;
-      font-weight: 600;
-      transition: 0.2s ease;
-      font-family: inherit;
     }
+    button.primary { background: var(--accent); color: #111827; border-color: var(--accent); font-weight: 700; }
+    button.secondary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    button.ghost { background: #fff; color: var(--text); border-color: var(--border); }
 
-    .btn-gold { background: var(--gold); color: var(--navy); }
-    .btn-gold:hover { background: var(--gold-light); }
-    .btn-navy { background: var(--navy); color: #fff; }
-    .btn-navy:hover { background: var(--navy-light); }
-    .btn-outline { background: transparent; border-color: rgba(255,255,255,0.55); color: #fff; }
-    .btn-outline:hover { background: rgba(255,255,255,0.12); }
-    .btn-light { background: #fff; border-color: var(--border); color: var(--text); }
-    .btn-light:hover { background: #eef2f6; }
-    .btn-success { background: var(--success-bg); color: var(--success); border-color: #abefc6; }
-    .btn-success:hover { background: #d1fadf; }
-    .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: #fecdca; }
-    .btn-danger:hover { background: #fee4e2; }
-
-    /* Auth Bar */
-    .auth-bar {
-      background: #eef2f7;
-      border-bottom: 1px solid var(--border);
-      padding: 10px 0;
-    }
-
-    .auth-inner {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .auth-form {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .auth-status {
-      font-size: 0.88rem;
-      color: var(--navy);
-      font-weight: 600;
-    }
-
-    nav.tabs {
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-
-    .tabs-inner {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 10px 0;
-    }
-
-    .tab-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      padding: 8px 16px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: 600;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 0.95rem;
-    }
-
-    .tab-btn.active {
-      background: var(--navy);
-      color: var(--gold-light);
-    }
-
-    main { padding: 22px 0 40px; }
-    .section { display: none; }
-    .section.active { display: block; }
-
+    main { max-width: 1180px; margin: 20px auto; padding: 0 16px 40px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px;
-      margin-bottom: 18px;
-      box-shadow: 0 2px 8px rgba(11,31,58,0.04);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
     }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab-btn { background: #e5e7eb; color: var(--text); border: none; font-weight: 600; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
 
-    .card h2 {
-      color: var(--navy);
-      font-size: 1.25rem;
-      margin-bottom: 12px;
-      border-bottom: 2px solid var(--gold);
-      display: inline-block;
-      padding-bottom: 4px;
-    }
-
-    .filters-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .pill-group { display: flex; flex-wrap: wrap; gap: 8px; }
-
-    .pill {
-      padding: 6px 12px;
-      border-radius: 20px;
-      border: 1px solid var(--border);
-      background: #fff;
-      cursor: pointer;
-      font-size: 0.88rem;
-      font-family: inherit;
-    }
-
-    .pill.active {
-      background: var(--navy);
-      color: #fff;
-      border-color: var(--navy);
-    }
-
-    .controls-bar {
-      display: flex;
-      flex-wrap: wrap;
+    .grid-filters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 10px;
-      margin-bottom: 14px;
-      align-items: center;
+      margin-bottom: 12px;
     }
-
-    input[type="text"],
-    input[type="email"],
-    input[type="password"],
-    input[type="date"],
-    select,
-    textarea {
-      padding: 8px 12px;
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
       border: 1px solid var(--border);
-      border-radius: 6px;
-      font-family: inherit;
+      border-radius: 8px;
       font-size: 0.92rem;
       background: #fff;
-      color: var(--text);
     }
-
-    .search-input { flex: 1; min-width: 200px; }
-
     .table-wrap { overflow-x: auto; }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 720px;
-    }
-
-    th, td {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-      text-align: right;
-      vertical-align: top;
-      font-size: 0.9rem;
-    }
-
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 9px 10px; vertical-align: top; }
+    th { background: #eef2f7; font-weight: 700; }
+    html[dir="rtl"] th, html[dir="rtl"] td { text-align: right; }
     html[dir="ltr"] th, html[dir="ltr"] td { text-align: left; }
 
-    th {
-      background: #eef2f7;
-      color: var(--navy);
-      font-weight: 700;
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .b-today { background: #fef3c7; color: #92400e; }
+    .b-overdue { background: #fee2e2; color: #991b1b; }
+    .b-upcoming { background: #dcfce7; color: #166534; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
     }
-
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 12px;
-      font-size: 0.8rem;
-      font-weight: 600;
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 12px; width: 100%; max-width: 560px;
+      padding: 18px; max-height: 90vh; overflow-y: auto;
     }
-
-    .badge-today { background: var(--warn-bg); color: var(--warn); border: 1px solid #fedf89; }
-    .badge-upcoming { background: var(--success-bg); color: var(--success); border: 1px solid #abefc6; }
-    .badge-overdue { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecdca; }
-
-    .actions-cell { display: flex; gap: 6px; flex-wrap: wrap; }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
+    .modal-row { margin-bottom: 10px; }
+    .modal-row label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
+    .toast {
+      position: fixed; bottom: 18px; left: 18px; background: #111827; color: #fff;
+      padding: 10px 14px; border-radius: 8px; font-size: 0.9rem; display: none; z-index: 90;
     }
-
-    .law-card {
-      border: 1px solid var(--border);
-      border-right: 4px solid var(--gold);
-      border-radius: 8px;
-      padding: 14px;
-      background: #fff;
-    }
-
-    html[dir="ltr"] .law-card {
-      border-right: 1px solid var(--border);
-      border-left: 4px solid var(--gold);
-    }
-
-    .law-card h3 { color: var(--navy); font-size: 1rem; margin-bottom: 6px; }
-    .law-card .meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; }
-
-    .alert {
-      padding: 10px 14px;
-      border-radius: 8px;
-      margin-top: 10px;
-      font-size: 0.92rem;
-    }
-    .alert-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecdca; }
-    .alert-success { background: var(--success-bg); color: var(--success); border: 1px solid #abefc6; }
-
-    dialog {
-      border: none;
-      border-radius: 10px;
-      padding: 0;
-      width: 92%;
-      max-width: 540px;
-      margin: auto;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.28);
-    }
-    dialog::backdrop { background: rgba(11,31,58,0.55); }
-    .modal-header {
-      background: var(--navy);
-      color: var(--gold-light);
-      padding: 14px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .modal-body { padding: 18px; display: grid; gap: 12px; }
-    .form-group { display: flex; flex-direction: column; gap: 4px; }
-    .form-group label { font-size: 0.88rem; font-weight: 600; color: var(--navy); }
-    .modal-footer {
-      padding: 12px 18px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-
-    footer {
-      background: var(--navy);
-      color: #dbe4f0;
-      padding: 20px 16px;
-      text-align: center;
-      border-top: 3px solid var(--gold);
-      font-size: 0.9rem;
-    }
-
-    .print-only { display: none; }
+    .toast.show { display: block; }
 
     @media print {
-      .auth-bar, nav.tabs, .header-actions, .controls-bar, .filters-row, .actions-cell, .no-print, footer {
-        display: none !important;
-      }
-      .print-only { display: block; margin-bottom: 12px; text-align: center; }
+      header, .tabs, .toolbar, .no-print, .modal-backdrop, .toast { display: none !important; }
       body { background: #fff; }
-      .card { box-shadow: none; border: none; padding: 0; }
-      table { min-width: 100%; border: 1px solid #000; }
-      th, td { border: 1px solid #000; color: #000; }
+      .card { border: none; box-shadow: none; padding: 0; }
     }
   </style>
 </head>
 <body>
-
   <header>
-    <div class="container header-inner">
-      <div class="brand">
-        <h1 data-i18n="chamberName">علی لا چیمبر</h1>
-        <p data-i18n="chamberSub">محمد احمد بلوچ، ایڈووکیٹ ہائی کورٹ | علی لا چیمبر، سول کورٹ منچن آباد</p>
+    <div class="header-inner">
+      <div>
+        <h1 data-i18n="title">علی لا چیمبر — سول کورٹ منچن آباد</h1>
+        <p data-i18n="subtitle">محمد احمد بلوچ، ایڈووکیٹ ہائی کورٹ | روزانہ کاز لسٹ و کیس مینجمنٹ</p>
       </div>
-      <div class="header-actions">
-        <button class="btn btn-gold" id="btnAddCase" data-i18n="addCase">+ نیا مقدمہ</button>
-        <button class="btn btn-outline" id="btnLangToggle">English</button>
+      <div class="nav-actions">
+        <a class="nav-link" href="library.html" data-i18n="library">قانونی لائبریری</a>
+        <button type="button" id="langBtn">English / اردو</button>
+        <button type="button" class="primary" id="openAuthBtn" data-i18n="login">لاگ ان</button>
+        <button type="button" id="logoutBtn" style="display:none;" data-i18n="logout">لاگ آؤٹ</button>
       </div>
     </div>
   </header>
 
-  <!-- Supabase Auth Bar -->
-  <div class="auth-bar no-print">
-    <div class="container auth-inner">
-      <form id="loginForm" class="auth-form">
-        <input type="email" id="authEmail" data-i18n-placeholder="emailPh" placeholder="ای میل" required />
-        <input type="password" id="authPassword" data-i18n-placeholder="passPh" placeholder="پاس ورڈ" required />
-        <button type="submit" class="btn btn-navy" data-i18n="loginBtn">لاگ ان</button>
-      </form>
-      <div id="userPanel" class="auth-form" style="display:none;">
-        <span class="auth-status" id="userEmailText"></span>
-        <button type="button" class="btn btn-light" id="btnRefresh" data-i18n="refreshBtn">ری فریش</button>
-        <button type="button" class="btn btn-danger" id="btnLogout" data-i18n="logoutBtn">لاگ آؤٹ</button>
+  <main>
+    <section class="card" id="authStatusCard">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div id="userInfo" data-i18n="signedOut">براہِ مہربانی کیسز دیکھنے یا محفوظ کرنے کے لیے لاگ ان کریں۔</div>
+        <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="primary" id="newCaseBtn" disabled data-i18n="addCase">+ نیا کیس</button>
+          <button type="button" class="ghost" id="exportCsvBtn" data-i18n="exportCsv">CSV ایکسپورٹ</button>
+          <button type="button" class="ghost" id="printBtn" data-i18n="print">پرنٹ</button>
+        </div>
       </div>
-      <div class="auth-status" id="authMessage"></div>
+    </section>
+
+    <div class="tabs no-print">
+      <button type="button" class="tab-btn active" data-tab="active" data-i18n="tabActive">فعال کیسز</button>
+      <button type="button" class="tab-btn" data-tab="archive" data-i18n="tabArchive">آرکائیو</button>
     </div>
-  </div>
 
-  <nav class="tabs no-print">
-    <div class="container tabs-inner">
-      <button class="tab-btn active" data-tab="causelist" data-i18n="tabCauseList">روزانہ کاز لسٹ</button>
-      <button class="tab-btn" data-tab="archive"><span data-i18n="tabArchive">آرکائیو</span> (<span id="countArchive">0</span>)</button>
-      <button class="tab-btn" data-tab="library" data-i18n="tabLibrary">لیگل لائبریری</button>
-      <button class="tab-btn" data-tab="conflict" data-i18n="tabConflict">کنفلکٹ چیک</button>
-    </div>
-  </nav>
-
-  <main class="container">
-    <!-- Cause List Section -->
-    <section id="tab-causelist" class="section active">
-      <div class="card">
-        <div class="print-only">
-          <h2 id="printTitle">علی لا چیمبر، سول کورٹ منچن آباد — روزانہ کاز لسٹ</h2>
-          <p id="printDate"></p>
-        </div>
-
-        <h2 data-i18n="causeListHeading">روزانہ کاز لسٹ</h2>
-
-        <div class="filters-row">
-          <div class="pill-group" id="bucketFilters">
-            <button class="pill active" data-bucket="all"><span data-i18n="filterAll">تمام</span> (<span id="countAll">0</span>)</button>
-            <button class="pill" data-bucket="today"><span data-i18n="filterToday">آج</span> (<span id="countToday">0</span>)</button>
-            <button class="pill" data-bucket="upcoming"><span data-i18n="filterUpcoming">آنے والی</span> (<span id="countUpcoming">0</span>)</button>
-            <button class="pill" data-bucket="overdue"><span data-i18n="filterOverdue">گزر چکی</span> (<span id="countOverdue">0</span>)</button>
-          </div>
-          <div class="header-actions no-print">
-            <button class="btn btn-light" id="btnExportCsv" data-i18n="exportCsv">CSV ایکسپورٹ</button>
-            <button class="btn btn-navy" id="btnPrint" data-i18n="printList">پرنٹ کاز لسٹ</button>
-          </div>
-        </div>
-
-        <div class="controls-bar">
-          <input type="text" id="caseSearch" class="search-input" data-i18n-placeholder="searchCasesPh" placeholder="مقدمہ نمبر، فریقین یا عدالت تلاش کریں..." />
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th data-i18n="colCaseNo">مقدمہ نمبر</th>
-                <th data-i18n="colTitle">عنوان / فریقین</th>
-                <th data-i18n="colCourt">عدالت</th>
-                <th data-i18n="colDate">اگلی تاریخ</th>
-                <th data-i18n="colStage">کارروائی / سٹیج</th>
-                <th data-i18n="colStatus">حیثیت</th>
-                <th class="no-print" data-i18n="colActions">عمل</th>
-              </tr>
-            </thead>
-            <tbody id="caseTableBody"></tbody>
-          </table>
-        </div>
+    <section class="card toolbar">
+      <div class="grid-filters">
+        <input type="search" id="searchInput" placeholder="کیس نمبر، فریقین یا عدالت تلاش کریں..." />
+        <select id="bucketFilter">
+          <option value="all" data-i18n="all">تمام</option>
+          <option value="today" data-i18n="today">آج</option>
+          <option value="upcoming" data-i18n="upcoming">آئندہ</option>
+          <option value="overdue" data-i18n="overdue">گزشتہ / بقایا</option>
+        </select>
+        <button type="button" class="secondary" id="refreshBtn" data-i18n="refresh">تازہ کریں</button>
       </div>
+      <div id="countsBar" style="font-size:0.88rem; color:var(--muted);"></div>
     </section>
 
-    <!-- Archive Section -->
-    <section id="tab-archive" class="section">
-      <div class="card">
-        <h2 data-i18n="archiveHeading">حذف شدہ مقدمات (آرکائیو)</h2>
-        <p style="margin-bottom: 12px; color: var(--muted);" data-i18n="archiveDesc">یہاں وہ مقدمات نظر آتے ہیں جو کاز لسٹ سے حذف کیے جا چکے ہیں۔ کسی بھی مقدمے کو ایک کلک سے واپس بحال کیا جا سکتا ہے۔</p>
-
-        <div class="controls-bar">
-          <input type="text" id="archiveSearch" class="search-input" data-i18n-placeholder="searchArchivePh" placeholder="آرکائیو میں مقدمہ نمبر، فریقین یا عدالت تلاش کریں..." />
-          <button class="btn btn-light" id="btnRefreshArchive" data-i18n="refreshBtn">ری فریش</button>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th data-i18n="colCaseNo">مقدمہ نمبر</th>
-                <th data-i18n="colTitle">عنوان / فریقین</th>
-                <th data-i18n="colCourt">عدالت</th>
-                <th data-i18n="colDate">اگلی تاریخ</th>
-                <th data-i18n="colStage">کارروائی / سٹیج</th>
-                <th data-i18n="colDeletedAt">حذف کا وقت (PKT)</th>
-                <th class="no-print" data-i18n="colActions">عمل</th>
-              </tr>
-            </thead>
-            <tbody id="archiveTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- Legal Library Section -->
-    <section id="tab-library" class="section">
-      <div class="card">
-        <h2 data-i18n="libraryHeading">لیگل لائبریری</h2>
-        <div class="controls-bar">
-          <input type="text" id="libSearch" class="search-input" data-i18n-placeholder="searchLibPh" placeholder="دفعہ، قانون یا کیس لاء تلاش کریں..." />
-          <select id="catFilter"></select>
-        </div>
-        <div id="libraryGrid" class="grid-2"></div>
-      </div>
-    </section>
-
-    <!-- Conflict Check Section -->
-    <section id="tab-conflict" class="section">
-      <div class="card">
-        <h2 data-i18n="conflictHeading">کنفلکٹ چیک (Conflict Check)</h2>
-        <p style="margin-bottom: 12px; color: var(--muted);" data-i18n="conflictDesc">نیا مقدمہ لینے سے پہلے فریق کا نام لکھ کر چیک کریں کہ آیا پہلے سے مخالف فریق کا کوئی مقدمہ کاز لسٹ میں درج ہے یا نہیں۔</p>
-        <div class="controls-bar">
-          <input type="text" id="conflictInput" class="search-input" data-i18n-placeholder="conflictPh" placeholder="فریق کا نام لکھیں..." />
-          <button class="btn btn-navy" id="btnRunConflict" data-i18n="checkBtn">چیک کریں</button>
-        </div>
-        <div id="conflictResult"></div>
+    <section class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="colCaseNo">کیس نمبر</th>
+              <th data-i18n="colParties">فریقین</th>
+              <th data-i18n="colCourt">عدالت</th>
+              <th data-i18n="colStage">مرحلہ</th>
+              <th data-i18n="colDate">آئندہ تاریخ</th>
+              <th data-i18n="colStatus">حالت</th>
+              <th class="no-print" data-i18n="colActions">اقدامات</th>
+            </tr>
+          </thead>
+          <tbody id="casesBody"></tbody>
+        </table>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container">
-      <p id="footerAddress" data-i18n="footerText">علی لا چیمبر، سول کورٹ منچن آباد | محمد احمد بلوچ، ایڈووکیٹ ہائی کورٹ</p>
+  <!-- Auth / Reset Modal -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <h3 style="margin-top:0;" data-i18n="authTitle">اکاؤنٹ لاگ ان / پاس ورڈ ری سیٹ</h3>
+      <form id="authForm">
+        <div class="modal-row">
+          <label>Email</label>
+          <input type="email" id="authEmail" required />
+        </div>
+        <div class="modal-row">
+          <label>Password</label>
+          <input type="password" id="authPassword" required />
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="submit" class="primary" data-i18n="login">لاگ ان</button>
+          <button type="button" class="ghost" id="resetPassBtn" data-i18n="resetPass">پاس ورڈ ری سیٹ لنک</button>
+          <button type="button" class="ghost" id="closeAuthModal" data-i18n="close">بند کریں</button>
+        </div>
+      </form>
     </div>
-  </footer>
+  </div>
 
-  <!-- Add / Edit Case Modal -->
-  <dialog id="caseModal">
-    <form id="caseForm" method="dialog">
-      <div class="modal-header">
-        <strong id="modalTitle">نیا مقدمہ شامل کریں</strong>
-        <button type="button" class="btn btn-outline" id="btnCloseModal" style="padding: 2px 8px;">✕</button>
-      </div>
-      <div class="modal-body">
+  <!-- Case Add/Edit Modal -->
+  <div class="modal-backdrop" id="caseModal">
+    <div class="modal">
+      <h3 id="caseModalTitle" style="margin-top:0;">کیس</h3>
+      <form id="caseForm">
         <input type="hidden" id="caseId" />
-        <div class="form-group">
-          <label for="caseNo" data-i18n="colCaseNo">مقدمہ نمبر</label>
-          <input type="text" id="caseNo" required />
-        </div>
-        <div class="form-group">
-          <label for="caseTitle" data-i18n="colTitle">عنوان / فریقین</label>
-          <input type="text" id="caseTitle" required />
-        </div>
-        <div class="form-group">
-          <label for="caseCourt" data-i18n="colCourt">عدالت</label>
-          <input type="text" id="caseCourt" required />
-        </div>
-        <div class="form-group">
-          <label for="caseDate" data-i18n="colDate">اگلی تاریخ</label>
-          <input type="date" id="caseDate" required />
-        </div>
-        <div class="form-group">
-          <label for="caseStage" data-i18n="colStage">کارروائی / سٹیج</label>
-          <input type="text" id="caseStage" />
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-light" id="btnCancelModal" data-i18n="cancelBtn">منسوخ</button>
-        <button type="submit" class="btn btn-navy" data-i18n="saveBtn">محفوظ کریں</button>
-      </div>
-    </form>
-  </dialog>
-
-  <script>
-    // ======= اپنی Supabase معلومات یہاں درج کریں =======
-    const SUPABASE_URL = "YOUR_SUPABASE_URL";
-    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
-    const TABLE_NAME = "my_cases";
-    const ARCHIVE_TABLE_NAME = "my_cases_archive";
-    // ================================================
-
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-    let currentLang = "ur";
-    let currentBucket = "all";
-    let currentUser = null;
-    let cases = [];
-    let archiveCases = [];
-
-    const todayStr = new Intl.DateTimeFormat("en-CA", {
-      timeZone: "Asia/Karachi",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit"
-    }).format(new Date());
-
-    const i18n = {
-      ur: {
-        chamberName: "علی لا چیمبر",
-        chamberSub: "محمد احمد بلوچ، ایڈووکیٹ ہائی کورٹ | علی لا چیمبر، سول کورٹ منچن آباد",
-        addCase: "+ نیا مقدمہ",
-        emailPh: "ای میل",
-        passPh: "پاس ورڈ",
-        loginBtn: "لاگ ان",
-        logoutBtn: "لاگ آؤٹ",
-        refreshBtn: "ری فریش",
-        tabCauseList: "روزانہ کاز لسٹ",
-        tabArchive: "آرکائیو",
-        tabLibrary: "لیگل لائبریری",
-        tabConflict: "کنفلکٹ چیک",
-        causeListHeading: "روزانہ کاز لسٹ",
-        archiveHeading: "حذف شدہ مقدمات (آرکائیو)",
-        archiveDesc: "یہاں وہ مقدمات نظر آتے ہیں جو کاز لسٹ سے حذف کیے جا چکے ہیں۔ کسی بھی مقدمے کو ایک کلک سے واپس بحال کیا جا سکتا ہے۔",
-        searchArchivePh: "آرکائیو میں مقدمہ نمبر، فریقین یا عدالت تلاش کریں...",
-        colDeletedAt: "حذف کا وقت (PKT)",
-        restoreBtn: "بحال کریں",
-        confirmRestore: "کیا آپ اس مقدمے کو واپس کاز لسٹ میں بحال کرنا چاہتے ہیں؟",
-        restoredMsg: "مقدمہ کامیابی سے واپس کاز لسٹ میں بحال ہو گیا۔",
-        emptyArchive: "آرکائیو میں کوئی حذف شدہ مقدمہ موجود نہیں ہے۔",
-        filterAll: "تمام",
-        filterToday: "آج",
-        filterUpcoming: "آنے والی",
-        filterOverdue: "گزر چکی",
-        exportCsv: "CSV ایکسپورٹ",
-        printList: "پرنٹ کاز لسٹ",
-        searchCasesPh: "مقدمہ نمبر، فریقین یا عدالت تلاش کریں...",
-        colCaseNo: "مقدمہ نمبر",
-        colTitle: "عنوان / فریقین",
-        colCourt: "عدالت",
-        colDate: "اگلی تاریخ",
-        colStage: "کارروائی / سٹیج",
-        colStatus: "حیثیت",
-        colActions: "عمل",
-        libraryHeading: "لیگل لائبریری",
-        searchLibPh: "دفعہ، قانون یا کیس لاء تلاش کریں...",
-        conflictHeading: "کنفلکٹ چیک (Conflict Check)",
-        conflictDesc: "نیا مقدمہ لینے سے پہلے فریق کا نام لکھ کر چیک کریں کہ آیا پہلے سے مخالف فریق کا کوئی مقدمہ کاز لسٹ میں درج ہے یا نہیں۔",
-        conflictPh: "فریق کا نام لکھیں...",
-        checkBtn: "چیک کریں",
-        footerText: "علی لا چیمبر، سول کورٹ منچن آباد | محمد احمد بلوچ، ایڈووکیٹ ہائی کورٹ",
-        cancelBtn: "منسوخ",
-        saveBtn: "محفوظ کریں",
-        addTitle: "نیا مقدمہ شامل کریں",
-        editTitle: "مقدمہ میں ترمیم کریں",
-        editBtn: "ترمیم",
-        deleteBtn: "حذف",
-        emptyCases: "کوئی مقدمہ نہیں ملا۔",
-        loginPrompt: "اپنے مقدمات اور آرکائیو دیکھنے کے لیے اوپر ای میل اور پاس ورڈ سے لاگ ان کریں۔",
-        emptyCsvAlert: "ایکسپورٹ کرنے کے لیے کوئی مقدمہ موجود نہیں ہے۔",
-        statusToday: "آج کی سماعت",
-        statusUpcoming: "آنے والی",
-        statusOverdue: "تاریخ گزر چکی",
-        allCategories: "تمام کیٹیگریز",
-        confirmDelete: "کیا آپ واقعی یہ مقدمہ حذف کرنا چاہتے ہیں؟ (یہ آرکائیو میں محفوظ ہو جائے گا)",
-        noConflict: "کوئی ممکنہ ٹکراؤ (Conflict) نہیں ملا۔",
-        conflictFound: "ممکنہ ٹکراؤ (Conflict) ملا! درج ذیل مقدمات چیک کریں:",
-        enterName: "براہ کرم فریق کا نام درج کریں۔",
-        printTitle: "علی لا چیمبر، سول کورٹ منچن آباد — روزانہ کاز لسٹ"
-      },
-      en: {
-        chamberName: "Ali Law Chamber",
-        chamberSub: "Muhammad Ahmad Balouch, Advocate High Court | Ali Law Chamber, Civil Court Minchinabad",
-        addCase: "+ Add Case",
-        emailPh: "Email",
-        passPh: "Password",
-        loginBtn: "Login",
-        logoutBtn: "Logout",
-        refreshBtn: "Refresh",
-        tabCauseList: "Daily Cause List",
-        tabArchive: "Archive",
-        tabLibrary: "Legal Library",
-        tabConflict: "Conflict Check",
-        causeListHeading: "Daily Cause List",
-        archiveHeading: "Deleted Cases (Archive)",
-        archiveDesc: "Cases deleted from the cause list appear here. You can restore any case back to the active cause list with one click.",
-        searchArchivePh: "Search archived case no, parties, or court...",
-        colDeletedAt: "Deleted At (PKT)",
-        restoreBtn: "Restore",
-        confirmRestore: "Do you want to restore this case back to the cause list?",
-        restoredMsg: "Case restored successfully to the cause list.",
-        emptyArchive: "No deleted cases in the archive.",
-        filterAll: "All",
-        filterToday: "Today",
-        filterUpcoming: "Upcoming",
-        filterOverdue: "Overdue",
-        exportCsv: "Export CSV",
-        printList: "Print Cause List",
-        searchCasesPh: "Search case no, parties, or court...",
-        colCaseNo: "Case No",
-        colTitle: "Title / Parties",
-        colCourt: "Court",
-        colDate: "Next Hearing",
-        colStage: "Stage / Proceeding",
-        colStatus: "Status",
-        colActions: "Actions",
-        libraryHeading: "Legal Library",
-        searchLibPh: "Search section, statute, or case law...",
-        conflictHeading: "Conflict Check",
-        conflictDesc: "Enter a party name before taking a brief to check if any matching case already exists in the cause list.",
-        conflictPh: "Enter party name...",
-        checkBtn: "Check",
-        footerText: "Ali Law Chamber, Civil Court Minchinabad | Muhammad Ahmad Balouch, Advocate High Court",
-        cancelBtn: "Cancel",
-        saveBtn: "Save",
-        addTitle: "Add New Case",
-        editTitle: "Edit Case",
-        editBtn: "Edit",
-        deleteBtn: "Delete",
-        emptyCases: "No cases found.",
-        loginPrompt: "Please log in with your email and password above to view and manage your cases and archive.",
-        emptyCsvAlert: "There are no cases to export.",
-        statusToday: "Today",
-        statusUpcoming: "Upcoming",
-        statusOverdue: "Overdue",
-        allCategories: "All Categories",
-        confirmDelete: "Are you sure you want to delete this case? (It will be saved in the Archive.)",
-        noConflict: "No potential conflict found.",
-        conflictFound: "Potential conflict found! Please review the following cases:",
-        enterName: "Please enter a party name.",
-        printTitle: "Ali Law Chamber, Civil Court Minchinabad — Daily Cause List"
-      }
-    };
-
-    const libraryItems = [
-      { cat: "CPC (دیوانی)", title: "Section 12(2) CPC, 1908", desc: "فراڈ، غلط بیانی یا عدم اختیار کی بنیاد پر ڈگری یا حکم کی تنسیخ کی درخواست۔" },
-      { cat: "CPC (دیوانی)", title: "Section 24 CPC, 1908", desc: "مقدمہ ایک عدالت سے دوسری عدالت میں منتقل کرنے کا اختیار۔" },
-      { cat: "CPC (دیوانی)", title: "Order 37 CPC", desc: "پرامیسری نوٹ اور چیک وغیرہ پر مبنی مختصر طریقہ کار (Summary Suit) کے مقدمات۔" },
-      { cat: "PPC (فوجداری)", title: "Section 324 PPC", desc: "اقدامِ قتل (Attempt to commit Qatl-i-Amd) سے متعلقہ دفعہ اور سزا۔" },
-      { cat: "Revenue / Land", title: "Section 36, Colonization of Government Lands Act, 1912", desc: "کالونی اراضی کے تنازعات میں سول عدالت کے دائرہ اختیار (Jurisdiction) سے متعلق اہم دفعہ۔" },
-      { cat: "Family / Cyber", title: "PECA 2016", desc: "پریوینشن آف الیکٹرانک کرائمز ایکٹ کے تحت آن لائن ہراسانی اور سائبر کرائم شکایات۔" }
-    ];
-
-    function setAuthMsg(msg, isError = false) {
-      const el = document.getElementById("authMessage");
-      el.textContent = msg;
-      el.style.color = isError ? "var(--danger)" : "var(--success)";
-    }
-
-    function updateAuthUI() {
-      const loginForm = document.getElementById("loginForm");
-      const userPanel = document.getElementById("userPanel");
-      if (currentUser) {
-        loginForm.style.display = "none";
-        userPanel.style.display = "flex";
-        document.getElementById("userEmailText").textContent = currentUser.email;
-      } else {
-        loginForm.style.display = "flex";
-        userPanel.style.display = "none";
-        document.getElementById("userEmailText").textContent = "";
-      }
-    }
-
-    function formatPKT(isoStr) {
-      if (!isoStr) return "-";
-      try {
-        return new Intl.DateTimeFormat("en-GB", {
-          timeZone: "Asia/Karachi",
-          year: "numeric",
-          month: "2-digit",
-          day: "2-digit",
-          hour: "2-digit",
-          minute: "2-digit",
-          hour12: true
-        }).format(new Date(isoStr));
-      } catch {
-        return isoStr;
-      }
-    }
-
-    async function fetchCases() {
-      if (!currentUser) {
-        cases = [];
-        renderCases();
-        return;
-      }
-      const { data, error } = await sb
-        .from(TABLE_NAME)
-        .select("*")
-        .order("next_hearing_date", { ascending: true });
-
-      if (error) {
-        setAuthMsg(error.message, true);
-        return;
-      }
-      cases = data || [];
-      renderCases();
-    }
-
-    async function fetchArchive() {
-      if (!currentUser) {
-        archiveCases = [];
-        renderArchive();
-        return;
-      }
-      const { data, error } = await sb
-        .from(ARCHIVE_TABLE_NAME)
-        .select("*")
-        .order("deleted_at", { ascending: false });
-
-      if (error) {
-        setAuthMsg(error.message, true);
-        return;
-      }
-      archiveCases = data || [];
-      renderArchive();
-    }
-
-    async function fetchAllData() {
-      await Promise.all([fetchCases(), fetchArchive()]);
-    }
-
-    function getBucket(dateStr) {
-      if (!dateStr) return "upcoming";
-      if (dateStr === todayStr) return "today";
-      if (dateStr > todayStr) return "upcoming";
-      return "overdue";
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function renderCases() {
-      const t = i18n[currentLang];
-      const q = document.getElementById("caseSearch").value.trim().toLowerCase();
-
-      const counts = { all: cases.length, today: 0, upcoming: 0, overdue: 0 };
-      cases.forEach(c => counts[getBucket(c.next_hearing_date)]++);
-
-      document.getElementById("countAll").textContent = counts.all;
-      document.getElementById("countToday").textContent = counts.today;
-      document.getElementById("countUpcoming").textContent = counts.upcoming;
-      document.getElementById("countOverdue").textContent = counts.overdue;
-
-      const tbody = document.getElementById("caseTableBody");
-      tbody.innerHTML = "";
-
-      if (!currentUser) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px;">${t.loginPrompt}</td></tr>`;
-        return;
-      }
-
-      const filtered = cases.filter(c => {
-        const bMatch = currentBucket === "all" || getBucket(c.next_hearing_date) === currentBucket;
-        const hay = [c.case_no, c.title, c.court, c.stage, c.status].join(" ").toLowerCase();
-        return bMatch && (!q || hay.includes(q));
-      });
-
-      if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted);">${t.emptyCases}</td></tr>`;
-        return;
-      }
-
-      filtered.forEach(c => {
-        const b = getBucket(c.next_hearing_date);
-        const badgeCls = b === "today" ? "badge-today" : b === "upcoming" ? "badge-upcoming" : "badge-overdue";
-        const badgeTxt = b === "today" ? t.statusToday : b === "upcoming" ? t.statusUpcoming : t.statusOverdue;
-
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td><strong>${escapeHtml(c.case_no)}</strong></td>
-          <td>${escapeHtml(c.title)}</td>
-          <td>${escapeHtml(c.court)}</td>
-          <td>${escapeHtml(c.next_hearing_date || "-")}</td>
-          <td>${escapeHtml(c.stage || c.status || "-")}</td>
-          <td><span class="badge ${badgeCls}">${badgeTxt}</span></td>
-          <td class="no-print actions-cell">
-            <button class="btn btn-light" onclick="editCase('${c.id}')">${t.editBtn}</button>
-            <button class="btn btn-danger" onclick="deleteCase('${c.id}')">${t.deleteBtn}</button>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    function renderArchive() {
-      const t = i18n[currentLang];
-      const q = document.getElementById("archiveSearch").value.trim().toLowerCase();
-      document.getElementById("countArchive").textContent = archiveCases.length;
-
-      const tbody = document.getElementById("archiveTableBody");
-      tbody.innerHTML = "";
-
-      if (!currentUser) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px;">${t.loginPrompt}</td></tr>`;
-        return;
-      }
-
-      const filtered = archiveCases.filter(a => {
-        const hay = [a.case_no, a.title, a.court, a.stage].join(" ").toLowerCase();
-        return !q || hay.includes(q);
-      });
-
-      if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted);">${t.emptyArchive}</td></tr>`;
-        return;
-      }
-
-      filtered.forEach(a => {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td><strong>${escapeHtml(a.case_no)}</strong></td>
-          <td>${escapeHtml(a.title)}</td>
-          <td>${escapeHtml(a.court)}</td>
-          <td>${escapeHtml(a.next_hearing_date || "-")}</td>
-          <td>${escapeHtml(a.stage || "-")}</td>
-          <td>${escapeHtml(formatPKT(a.deleted_at))}</td>
-          <td class="no-print actions-cell">
-            <button class="btn btn-success" onclick="restoreCase('${a.archive_id}')">${t.restoreBtn}</button>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    window.restoreCase = async function(archiveId) {
-      const t = i18n[currentLang];
-      if (!confirm(t.confirmRestore)) return;
-      const item = archiveCases.find(a => String(a.archive_id) === String(archiveId));
-      if (!item) return;
-
-      const { error } = await sb.from(TABLE_NAME).insert([{
-        id: item.case_id,
-        user_id: currentUser.id,
-        case_no: item.case_no,
-        title: item.title,
-        court: item.court,
-        next_hearing_date: item.next_hearing_date,
-        stage: item.stage || ""
-      }]);
-
-      if (error) {
-        alert(error.message);
-        return;
-      }
-
-      setAuthMsg(t.restoredMsg, false);
-      await fetchCases();
-    };
-
-    function populateLibraryCategories() {
-      const select = document.getElementById("catFilter");
-      const t = i18n[currentLang];
-      const counts = {};
-      libraryItems.forEach(item => { counts[item.cat] = (counts[item.cat] || 0) + 1; });
-      const currentVal = select.value || "all";
-      select.innerHTML = `<option value="all">${t.allCategories} (${libraryItems.length})</option>`;
-      Object.keys(counts).forEach(cat => {
-        const opt = document.createElement("option");
-        opt.value = cat;
-        opt.textContent = `${cat} (${counts[cat]})`;
-        select.appendChild(opt);
-      });
-      select.value = currentVal;
-    }
-
-    function renderLibrary() {
-      const cat = document.getElementById("catFilter").value || "all";
-      const q = document.getElementById("libSearch").value.trim().toLowerCase();
-      const grid = document.getElementById("libraryGrid");
-      grid.innerHTML = "";
-      libraryItems
-        .filter(item => (cat === "all" || item.cat === cat) && (!q || [item.title, item.desc, item.cat].join(" ").toLowerCase().includes(q)))
-        .forEach(item => {
-          const div = document.createElement("div");
-          div.className = "law-card";
-          div.innerHTML = `<div class="meta">${escapeHtml(item.cat)}</div><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.desc)}</p>`;
-          grid.appendChild(div);
-        });
-    }
-
-    function applyLanguage(lang) {
-      currentLang = lang;
-      const html = document.documentElement;
-      html.lang = lang;
-      html.dir = lang === "ur" ? "rtl" : "ltr";
-      const t = i18n[lang];
-      document.getElementById("btnLangToggle").textContent = lang === "ur" ? "English" : "اردو";
-      document.getElementById("printTitle").textContent = t.printTitle;
-      document.getElementById("printDate").textContent = new Date().toLocaleDateString();
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        if (t[el.dataset.i18n]) el.textContent = t[el.dataset.i18n];
-      });
-      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
-        if (t[el.dataset.i18nPlaceholder]) el.placeholder = t[el.dataset.i18nPlaceholder];
-      });
-      populateLibraryCategories();
-      renderCases();
-      renderArchive();
-      renderLibrary();
-    }
-
-    // Auth Events
-    document.getElementById("loginForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      setAuthMsg("");
-      const email = document.getElementById("authEmail").value.trim();
-      const password = document.getElementById("authPassword").value;
-      const { data, error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) {
-        setAuthMsg(error.message, true);
-        return;
-      }
-      currentUser = data.user;
-      updateAuthUI();
-      setAuthMsg(currentLang === "ur" ? "لاگ ان کامیاب!" : "Logged in!", false);
-      await fetchAllData();
-    });
-
-    document.getElementById("btnLogout").addEventListener("click", async () => {
-      await sb.auth.signOut();
-      currentUser = null;
-      cases = [];
-      archiveCases = [];
-      updateAuthUI();
-      setAuthMsg("");
-      renderCases();
-      renderArchive();
-    });
-
-    document.getElementById("btnRefresh").addEventListener("click", fetchAllData);
-    document.getElementById("btnRefreshArchive").addEventListener("click", fetchArchive);
-
-    // Modal CRUD
-    const modal = document.getElementById("caseModal");
-    function openModal(caseObj = null) {
-      if (!currentUser) {
-        alert(i18n[currentLang].loginPrompt);
-        return;
-      }
-      const t = i18n[currentLang];
-      document.getElementById("modalTitle").textContent = caseObj ? t.editTitle : t.addTitle;
-      document.getElementById("caseId").value = caseObj ? caseObj.id : "";
-      document.getElementById("caseNo").value = caseObj ? (caseObj.case_no || "") : "";
-      document.getElementById("caseTitle").value = caseObj ? (caseObj.title || "") : "";
-      document.getElementById("caseCourt").value = caseObj ? (caseObj.court || "") : "";
-      document.getElementById("caseDate").value = caseObj ? (caseObj.next_hearing_date || todayStr) : todayStr;
-      document.getElementById("caseStage").value = caseObj ? (caseObj.stage || caseObj.status || "") : "";
-      modal.showModal();
-    }
-
-    window.editCase = function(id) {
-      const found = cases.find(c => String(c.id) === String(id));
-      if (found) openModal(found);
-    };
-
-    window.deleteCase = async function(id) {
-      if (!confirm(i18n[currentLang].confirmDelete)) return;
-      const { error } = await sb.from(TABLE_NAME).delete().eq("id", id);
-      if (error) {
-        alert(error.message);
-        return;
-      }
-      await fetchAllData();
-    };
-
-    document.getElementById("btnAddCase").addEventListener("click", () => openModal());
-    document.getElementById("btnCloseModal").addEventListener("click", () => modal.close());
-    document.getElementById("btnCancelModal").addEventListener("click", () => modal.close());
-
-    document.getElementById("caseForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!currentUser) return;
-      const id = document.getElementById("caseId").value;
-      const payload = {
-        case_no: document.getElementById("caseNo").value.trim(),
-        title: document.getElementById("caseTitle").value.trim(),
-        court: document.getElementById("caseCourt").value.trim(),
-        next_hearing_date: document.getElementById("caseDate").value,
-        stage: document.getElementById("caseStage").value.trim()
-      };
-
-      let error;
-      if (id) {
-        ({ error } = await sb.from(TABLE_NAME).update(payload).eq("id", id));
-      } else {
-        ({ error } = await sb.from(TABLE_NAME).insert([{ ...payload, user_id: currentUser.id }]));
-      }
-
-      if (error) {
-        alert(error.message);
-        return;
-      }
-      modal.close();
-      await fetchCases();
-    });
-
-    // Tabs, Filters, Search, Language, Print, CSV, Conflict
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
-      });
-    });
-
-    document.querySelectorAll("#bucketFilters .pill").forEach(pill => {
-      pill.addEventListener("click", () => {
-        document.querySelectorAll("#bucketFilters .pill").forEach(p => p.classList.remove("active"));
-        pill.classList.add("active");
-        currentBucket = pill.dataset.bucket;
-        renderCases();
-      });
-    });
-
-    document.getElementById("caseSearch").addEventListener("input", renderCases);
-    document.getElementById("archiveSearch").addEventListener("input", renderArchive);
-    document.getElementById("libSearch").addEventListener("input", renderLibrary);
-    document.getElementById("catFilter").addEventListener("change", renderLibrary);
-    document.getElementById("btnLangToggle").addEventListener("click", () => applyLanguage(currentLang === "ur" ? "en" : "ur"));
-    document.getElementById("btnPrint").addEventListener("click", () => {
-      document.getElementById("printDate").textContent = new Date().toLocaleDateString();
-      window.print();
-    });
-
-    document.getElementById("btnExportCsv").addEventListener("click", () => {
-      if (cases.length === 0) {
-        alert(i18n[currentLang].emptyCsvAlert);
-        return;
-      }
-      const header = ["Case No", "Title", "Court", "Next Hearing", "Stage"];
-      const rows = cases.map(c => [c.case_no, c.title, c.court, c.next_hearing_date, c.stage || c.status || ""]);
-      const csv = [header, ...rows].map(r => r.map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(",")).join("\n");
-      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `ali-law-chamber-causelist-${todayStr}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    document.getElementById("btnRunConflict").addEventListener("click", () => {
-      const q = document.getElementById("conflictInput").value.trim().toLowerCase();
-      const box = document.getElementById("conflictResult");
-      const t = i18n[currentLang];
-      if (!q) {
-        box.innerHTML = `<div class="alert alert-danger">${t.enterName}</div>`;
-        return;
-      }
-      const hits = cases.filter(c => (c.title || "").toLowerCase().includes(q) || (c.case_no || "").toLowerCase().includes(q));
-      if (hits.length === 0) {
-        box.innerHTML = `<div class="alert alert-success">${t.noConflict}</div>`;
-      } else {
-        const list = hits.map(h => `<li><strong>${escapeHtml(h.case_no)}</strong> — ${escapeHtml(h.title)} (${escapeHtml(h.court)})</li>`).join("");
-        box.innerHTML = `<div class="alert alert-danger"><strong>${t.conflictFound}</strong><ul style="margin:6px 18px 0;">${list}</ul></div>`;
-      }
-    });
-
-    // Init
-    (async function init() {
-      applyLanguage("ur");
-      const { data } = await sb.auth.getSession();
-      currentUser = data?.session?.user || null;
-      updateAuthUI();
-      if (currentUser) await fetchAllData();
-    })();
-  </script>
-</body>
-</html>
+        <div class="modal-row">
+          <label data-i18n="colCaseNo">
