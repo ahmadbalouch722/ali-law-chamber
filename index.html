@@ -17,12 +17,32 @@ nav a:hover{background:#c7a45b;color:#10243a}
 .container{max-width:950px;margin:auto;padding:20px}
 .card{background:white;padding:20px;margin:18px 0;border-radius:10px;border-right:4px solid #c7a45b;box-shadow:0 2px 8px #0001}
 h2,h3{color:#10243a}
-.btn{background:#10243a;color:white;padding:10px 18px;border:0;border-radius:5px;text-decoration:none;display:inline-block;margin:5px;cursor:pointer}
+.btn{background:#10243a;color:white;padding:10px 16px;border:0;border-radius:5px;text-decoration:none;display:inline-block;margin:4px 2px;cursor:pointer;font-size:14px}
 .btn:hover{background:#c7a45b;color:#10243a}
+.btn-secondary{background:#4f6272}
+.btn-danger{background:#9b2c2c}
 input,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:5px;font-size:16px}
+label{font-size:14px;font-weight:bold;color:#10243a;display:block;margin-top:8px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:15px 0;padding-top:12px;border-top:1px solid #eee}
+.toolbar input{flex:1;min-width:200px;margin:0}
+.case-item{background:#fafafa;padding:15px;margin:12px 0;border-radius:8px;border-right:4px solid #10243a;border-left:1px solid #e5e5e5;border-top:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5}
+.case-meta{font-size:14px;color:#555;margin:4px 0}
 footer{background:#10243a;color:white;text-align:center;padding:22px}
 footer strong{color:#c7a45b}
 .small{font-size:13px;color:#777}
+.empty{color:#777;text-align:center;padding:15px}
+
+/* پرنٹنگ کے لیے خاص سیٹنگز */
+@media print {
+  header, nav, .hero, #services, #caselaw, #causelist, #about, footer,
+  .case-form, .toolbar, .case-actions, .small {
+    display: none !important;
+  }
+  body { background: white !important; }
+  .container { max-width: 100%; padding: 0; }
+  #cases.card { box-shadow: none; border: none; margin: 0; padding: 0; }
+  .case-item { break-inside: avoid; border: 1px solid #999; border-right: 4px solid #10243a; background: white; }
+}
 </style>
 </head>
 <body>
@@ -81,13 +101,27 @@ footer strong{color:#c7a45b}
 
 <section class="card" id="cases">
 <h2>میرے مقدمات</h2>
-<input id="caseNo" placeholder="مقدمہ نمبر">
-<input id="caseTitle" placeholder="مقدمہ کا عنوان">
-<input id="caseCourt" placeholder="عدالت کا نام">
-<textarea id="caseNote" placeholder="مختصر نوٹ"></textarea>
-<button type="button" class="btn" onclick="startVoiceTyping()">🎙️ وائس ٹائپنگ شروع کریں</button>
-<p id="voiceStatus">مائیک دبائیں اور بولیں۔</p>
-<button type="button" class="btn" onclick="addCase()">مقدمہ محفوظ کریں</button>
+
+<div class="case-form">
+  <input id="caseNo" placeholder="مقدمہ نمبر">
+  <input id="caseTitle" placeholder="مقدمہ کا عنوان">
+  <input id="caseCourt" placeholder="عدالت کا نام">
+  <label for="caseDate">اگلی سماعت کی تاریخ:</label>
+  <input id="caseDate" type="date">
+  <textarea id="caseNote" placeholder="مختصر نوٹ"></textarea>
+
+  <button type="button" class="btn btn-secondary" onclick="startVoiceTyping()">🎙️ وائس ٹائپنگ شروع کریں</button>
+  <p id="voiceStatus" class="small">کسی خانے پر کلک کر کے مائیک دبائیں اور بولیں۔</p>
+
+  <button type="button" id="saveBtn" class="btn" onclick="saveCase()">مقدمہ محفوظ کریں</button>
+  <button type="button" id="cancelEditBtn" class="btn btn-secondary" style="display:none" onclick="resetForm()">منسوخ کریں</button>
+</div>
+
+<div class="toolbar">
+  <input id="searchBox" type="search" placeholder="مقدمہ نمبر، عنوان یا عدالت سے تلاش کریں..." oninput="showCases()">
+  <button type="button" class="btn" onclick="window.print()">🖨️ پرنٹ کریں</button>
+</div>
+
 <div id="caseList"></div>
 <p class="small">مقدمات صرف اسی براؤزر میں محفوظ ہوں گے، کلاؤڈ بیک اپ نہیں ہوگا۔</p>
 </section>
@@ -110,6 +144,7 @@ footer strong{color:#c7a45b}
 
 <script>
 let voiceTarget = null;
+let editingIndex = -1;
 
 document.querySelectorAll('#caseNo,#caseTitle,#caseCourt,#caseNote').forEach(el => {
   el.addEventListener('focus', () => {
@@ -125,7 +160,6 @@ function startVoiceTyping() {
     status.textContent = 'Chrome براؤزر استعمال کریں۔';
     return;
   }
-
   if (!voiceTarget) {
     status.textContent = 'پہلے کسی خانے پر کلک کریں۔';
     return;
@@ -143,10 +177,19 @@ function startVoiceTyping() {
   recognition.start();
 }
 
-function addCase() {
+function getCases() {
+  return JSON.parse(localStorage.getItem('aliCases') || '[]');
+}
+
+function saveCasesToStorage(cases) {
+  localStorage.setItem('aliCases', JSON.stringify(cases));
+}
+
+function saveCase() {
   let no = document.getElementById('caseNo').value.trim();
   let title = document.getElementById('caseTitle').value.trim();
   let court = document.getElementById('caseCourt').value.trim();
+  let date = document.getElementById('caseDate').value;
   let note = document.getElementById('caseNote').value.trim();
 
   if (!no || !title) {
@@ -154,43 +197,92 @@ function addCase() {
     return;
   }
 
-  let cases = JSON.parse(localStorage.getItem('aliCases') || '[]');
-  cases.push({ no, title, court, note });
-  localStorage.setItem('aliCases', JSON.stringify(cases));
+  let cases = getCases();
+  let entry = { no, title, court, date, note };
 
-  document.getElementById('caseNo').value = '';
-  document.getElementById('caseTitle').value = '';
-  document.getElementById('caseCourt').value = '';
-  document.getElementById('caseNote').value = '';
+  if (editingIndex >= 0) {
+    cases[editingIndex] = entry;
+  } else {
+    cases.push(entry);
+  }
+
+  saveCasesToStorage(cases);
+  resetForm();
   showCases();
 }
 
+function editCase(i) {
+  let c = getCases()[i];
+  if (!c) return;
+  document.getElementById('caseNo').value = c.no || '';
+  document.getElementById('caseTitle').value = c.title || '';
+  document.getElementById('caseCourt').value = c.court || '';
+  document.getElementById('caseDate').value = c.date || '';
+  document.getElementById('caseNote').value = c.note || '';
+  editingIndex = i;
+  document.getElementById('saveBtn').textContent = 'تبدیلی محفوظ کریں';
+  document.getElementById('cancelEditBtn').style.display = 'inline-block';
+  document.getElementById('caseNo').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function resetForm() {
+  document.getElementById('caseNo').value = '';
+  document.getElementById('caseTitle').value = '';
+  document.getElementById('caseCourt').value = '';
+  document.getElementById('caseDate').value = '';
+  document.getElementById('caseNote').value = '';
+  editingIndex = -1;
+  document.getElementById('saveBtn').textContent = 'مقدمہ محفوظ کریں';
+  document.getElementById('cancelEditBtn').style.display = 'none';
+}
+
+function deleteCase(i) {
+  if (confirm('کیا آپ مقدمہ حذف کرنا چاہتے ہیں؟')) {
+    let cases = getCases();
+    cases.splice(i, 1);
+    saveCasesToStorage(cases);
+    if (editingIndex === i) resetForm();
+    showCases();
+  }
+}
+
 function escapeHTML(s) {
-  return String(s).replace(/[&<>"']/g, c => ({
+  return String(s || '').replace(/[&<>"']/g, c => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[c]));
 }
 
 function showCases() {
-  let cases = JSON.parse(localStorage.getItem('aliCases') || '[]');
-  document.getElementById('caseList').innerHTML = cases.map((c, i) =>
-    `<div class="card">
+  const q = document.getElementById('searchBox').value.trim().toLowerCase();
+  const cases = getCases();
+  const list = document.getElementById('caseList');
+
+  const filtered = cases
+    .map((c, i) => ({ ...c, originalIndex: i }))
+    .filter(c => {
+      if (!q) return true;
+      const text = `${c.no} ${c.title} ${c.court} ${c.date} ${c.note}`.toLowerCase();
+      return text.includes(q);
+    });
+
+  if (filtered.length === 0) {
+    list.innerHTML = `<p class="empty">${q ? 'اس تلاش کے مطابق کوئی مقدمہ نہیں ملا۔' : 'ابھی کوئی مقدمہ محفوظ نہیں ہے۔'}</p>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map(c =>
+    `<div class="case-item">
       <strong>مقدمہ نمبر: ${escapeHTML(c.no)}</strong>
-      <p>${escapeHTML(c.title)}</p>
-      <p>${escapeHTML(c.court)}</p>
-      <p>${escapeHTML(c.note)}</p>
-      <button type="button" class="btn" onclick="deleteCase(${i})">حذف کریں</button>
+      <p><b>عنوان:</b> ${escapeHTML(c.title)}</p>
+      ${c.court ? `<p class="case-meta"><b>عدالت:</b> ${escapeHTML(c.court)}</p>` : ''}
+      ${c.date ? `<p class="case-meta"><b>اگلی سماعت:</b> ${escapeHTML(c.date)}</p>` : ''}
+      ${c.note ? `<p class="case-meta"><b>نوٹ:</b> ${escapeHTML(c.note)}</p>` : ''}
+      <div class="case-actions">
+        <button type="button" class="btn btn-secondary" onclick="editCase(${c.originalIndex})">✏️ ایڈٹ کریں</button>
+        <button type="button" class="btn btn-danger" onclick="deleteCase(${c.originalIndex})">🗑️ حذف کریں</button>
+      </div>
     </div>`
   ).join('');
-}
-
-function deleteCase(i) {
-  if (confirm('کیا آپ مقدمہ حذف کرنا چاہتے ہیں؟')) {
-    let cases = JSON.parse(localStorage.getItem('aliCases') || '[]');
-    cases.splice(i, 1);
-    localStorage.setItem('aliCases', JSON.stringify(cases));
-    showCases();
-  }
 }
 
 showCases();
