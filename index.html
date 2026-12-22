@@ -114,7 +114,13 @@ footer strong{color:#c7a45b}
 document.querySelectorAll('#caseNo,#caseTitle,#caseCourt,#caseNote').forEach(el=>{
   el.addEventListener('focus',()=>{voiceTarget=el;});
 });
+let voiceTarget = null;
 
+document.querySelectorAll('#caseNo,#caseTitle,#caseCourt,#caseNote').forEach(el=>{
+  el.addEventListener('focus',()=>{
+    voiceTarget = el;
+  });
+});
 function startVoiceTyping(){
   const status=document.getElementById('voiceStatus');
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
