@@ -109,6 +109,36 @@ footer strong{color:#c7a45b}
 </footer>
 
 <script>
+  let voiceTarget = null;
+
+document.querySelectorAll('#caseNo,#caseTitle,#caseCourt,#caseNote').forEach(el=>{
+  el.addEventListener('focus',()=>{voiceTarget=el;});
+});
+
+function startVoiceTyping(){
+  const status=document.getElementById('voiceStatus');
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+  if(!SR){
+    status.textContent='Chrome براؤزر استعمال کریں۔';
+    return;
+  }
+
+  if(!voiceTarget){
+    status.textContent='پہلے کسی خانے پر کلک کریں۔';
+    return;
+  }
+
+  const recognition=new SR();
+  recognition.lang='ur-PK';
+  recognition.onstart=()=>status.textContent='اب بولیں۔۔۔';
+  recognition.onresult=(event)=>{
+    voiceTarget.value += event.results[0][0].transcript;
+    status.textContent='آواز تحریر ہوگئی۔';
+  };
+  recognition.onerror=()=>status.textContent='دوبارہ کوشش کریں۔';
+  recognition.start();
+}
 function addCase(){
 let no=document.getElementById('caseNo').value.trim();
 let title=document.getElementById('caseTitle').value.trim();
