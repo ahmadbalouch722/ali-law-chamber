@@ -1,53 +1,46 @@
+
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>علی لاء چیمبر | محمد احمد بلوچ</title>
-<meta name="description" content="علی لاء چیمبر، منچن آباد، قانونی معلومات اور عدالتی فیصلے">
+<title>علی لاء چیمبر — محمد احمد بلوچ</title>
 <style>
+:root{--navy:#10243a;--gold:#c7a45b;--cream:#f6f3ec}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f6f3ec;color:#263443;line-height:1.8}
-header{background:#10243a;color:white;text-align:center;padding:30px 12px;border-bottom:4px solid #c7a45b}
-header h1{color:#c7a45b;margin:0;font-size:30px}
-nav{background:#18334e;display:flex;justify-content:center;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;padding:12px}
-nav a:hover{background:#c7a45b;color:#10243a}
-.hero{text-align:center;background:white;padding:40px 15px}
-.container{max-width:950px;margin:auto;padding:20px}
-.card{background:white;padding:20px;margin:18px 0;border-radius:10px;border-right:4px solid #c7a45b;box-shadow:0 2px 8px #0001}
-h2,h3{color:#10243a}
-.btn{background:#10243a;color:white;padding:10px 16px;border:0;border-radius:5px;text-decoration:none;display:inline-block;margin:4px 2px;cursor:pointer;font-size:14px}
-.btn:hover{background:#c7a45b;color:#10243a}
-.btn-secondary{background:#4f6272}
-.btn-danger{background:#9b2c2c}
-input,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:5px;font-size:16px}
-label{font-size:14px;font-weight:bold;color:#10243a;display:block;margin-top:8px}
-.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:15px 0;padding-top:12px;border-top:1px solid #eee}
-.toolbar input{flex:1;min-width:200px;margin:0}
-.case-item{background:#fafafa;padding:15px;margin:12px 0;border-radius:8px;border-right:4px solid #10243a;border-left:1px solid #e5e5e5;border-top:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5}
-.case-meta{font-size:14px;color:#555;margin:4px 0}
-footer{background:#10243a;color:white;text-align:center;padding:22px}
-footer strong{color:#c7a45b}
-.small{font-size:13px;color:#777}
-.empty{color:#777;text-align:center;padding:15px}
-
-@media print {
-  header, nav, .hero, #services, #caselaw, #causelist, #about, footer,
-  .case-form, .toolbar, .case-actions, .small {
-    display: none !important;
-  }
-  body { background: white !important; }
-  .container { max-width: 100%; padding: 0; }
-  #cases.card { box-shadow: none; border: none; margin: 0; padding: 0; }
-  .case-item { break-inside: avoid; border: 1px solid #999; border-right: 4px solid #10243a; background: white; }
-}
+body{margin:0;background:var(--cream);color:#203044;font-family:Arial,sans-serif;line-height:1.8}
+header{background:var(--navy);color:white;text-align:center;padding:25px 12px;border-bottom:5px solid var(--gold)}
+header h1{color:var(--gold);margin:0;font-size:30px}
+header h2{margin:5px;font-size:23px}
+nav{background:#183650;padding:10px;text-align:center;position:sticky;top:0;z-index:10}
+nav a{color:white;text-decoration:none;display:inline-block;margin:4px 8px;font-size:14px}
+main{max-width:1000px;margin:auto;padding:12px}
+section{background:white;padding:18px;margin:15px 0;border-radius:12px;box-shadow:0 2px 12px #0001}
+h2{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:6px}
+input,textarea,button{font:inherit;width:100%;padding:11px;margin:5px 0;border:1px solid #ccc;border-radius:7px}
+textarea{min-height:85px}
+button{background:var(--navy);color:white;border:0;cursor:pointer}
+button.gold{background:#98722e}
+button.red{background:#a83232}
+button.green{background:#26704b}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.case{border:1px solid #ddd;border-right:4px solid var(--gold);padding:12px;margin:10px 0;border-radius:8px;background:#fff}
+.case strong{color:#183650}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.actions button{flex:1;min-width:90px}
+.small{font-size:13px;color:#666}
+.notice{background:#fff8e8;padding:10px;border-radius:8px}
+footer{text-align:center;background:var(--navy);color:white;padding:20px}
+a{color:#98722e}
+@media(max-width:600px){.grid{grid-template-columns:1fr}nav a{font-size:12px;margin:3px}section{padding:12px}}
+@media print{nav,button,.no-print{display:none!important}body{background:white}section{box-shadow:none;break-inside:avoid}}
 </style>
 </head>
 <body>
-<header>
+
+<header id="home">
 <h1>علی لاء چیمبر</h1>
-<h2 style="color:white">محمد احمد بلوچ</h2>
+<h2>محمد احمد بلوچ</h2>
 <p>ایڈووکیٹ ہائی کورٹ — منچن آباد</p>
 <p>قانونی معلومات • ذمہ دارانہ رہنمائی</p>
 </header>
@@ -55,21 +48,19 @@ footer strong{color:#c7a45b}
 <nav>
 <a href="#home">ہوم</a>
 <a href="#services">قانونی خدمات</a>
+<a href="#cases">میرے مقدمات</a>
 <a href="#caselaw">عدالتی فیصلے</a>
 <a href="#causelist">کاز لسٹ</a>
-<a href="#cases">میرے مقدمات</a>
 <a href="#about">تعارف</a>
 </nav>
 
-<section class="hero" id="home">
+<main>
+<section>
 <h2>آپ کے قانونی معاملات میں واضح اور باوقار رہنمائی</h2>
-<p>پاکستانی قوانین، عدالتی فیصلوں اور قانونی آگاہی کے لیے معلوماتی پلیٹ فارم۔</p>
-<a class="btn" href="#services">قانونی خدمات</a>
-<a class="btn" href="#caselaw">عدالتی فیصلے</a>
+<p>پاکستانی قوانین، عدالتی فیصلوں اور قانونی آگاہی کے لیے معلوماتی پلیٹ فارم۔ قانون کو آسان زبان میں سمجھیں۔</p>
 </section>
 
-<main class="container">
-<section class="card" id="services">
+<section id="services">
 <h2>قانونی خدمات</h2>
 <ul>
 <li>سول مقدمات</li>
@@ -81,7 +72,49 @@ footer strong{color:#c7a45b}
 </ul>
 </section>
 
-<section class="card" id="caselaw">
+<section id="cases">
+<h2>میرے مقدمات — ذاتی ریکارڈ</h2>
+<p class="notice small">یہ ریکارڈ اسی موبائل کے براؤزر میں محفوظ ہوگا۔ وقتاً فوقتاً بیک اپ ضرور ڈاؤن لوڈ کریں۔</p>
+
+<h3 id="formHeading">نیا مقدمہ درج کریں</h3>
+<div class="grid">
+<input id="caseNo" placeholder="مقدمہ نمبر">
+<input id="title" placeholder="عنوان / فریقین کے نام">
+<input id="court" placeholder="عدالت کا نام">
+<div>
+<label>اگلی سماعت کی تاریخ</label>
+<input id="date" type="date">
+</div>
+</div>
+<textarea id="note" placeholder="مختصر نوٹ / مقدمہ کی کیفیت"></textarea>
+
+<div class="grid no-print">
+<button class="gold" onclick="startVoice()">🎙 وائس ٹائپنگ</button>
+<button onclick="saveCase()">مقدمہ محفوظ کریں</button>
+</div>
+<p id="voiceStatus" class="small"></p>
+<button class="red no-print" id="cancelEdit" style="display:none" onclick="cancelEdit()">ترمیم منسوخ کریں</button>
+
+<hr>
+<h3>مقدمات کی فہرست</h3>
+<input id="search" placeholder="مقدمہ نمبر، فریق یا عدالت سے تلاش کریں" oninput="renderCases()">
+
+<div class="grid no-print">
+<button onclick="sortCases()">تاریخ کے مطابق ترتیب</button>
+<button onclick="window.print()">🖨️ پرنٹ / PDF</button>
+</div>
+<p id="count" class="small"></p>
+<div id="caseList"></div>
+
+<hr>
+<h3>بیک اپ اور بحالی</h3>
+<button class="green no-print" onclick="backup()">بیک اپ ڈاؤن لوڈ کریں</button>
+<button class="no-print" onclick="document.getElementById('restoreFile').click()">بیک اپ واپس بحال کریں</button>
+<input type="file" id="restoreFile" accept=".json" style="display:none" onchange="restoreBackup(event)">
+<p class="small">بیک اپ فائل اپنے موبائل یا محفوظ جگہ پر رکھیں۔</p>
+</section>
+
+<section id="caselaw">
 <h2>اہم عدالتی فیصلے</h2>
 <p>پاکستانی عدالتوں کے اہم فیصلوں کے خلاصے اور قانونی اصول۔</p>
 <ul>
@@ -90,42 +123,17 @@ footer strong{color:#c7a45b}
 <li>PLD اور CLC حوالہ جات</li>
 <li>قانونی مضامین اور تشریحات</li>
 </ul>
+<p class="small">ہر فیصلے کا اصل حوالہ اور متن متعلقہ عدالتی ریکارڈ سے تصدیق کریں۔</p>
 </section>
 
-<section class="card" id="causelist">
+<section id="causelist">
 <h2>روزانہ کاز لسٹ</h2>
 <p>ضلع بہاولنگر کی عدالتی کاز لسٹ دیکھیں۔</p>
-<a class="btn" href="https://dsjbahawalnagar.punjab.gov.pk/" target="_blank" rel="noopener">سرکاری کاز لسٹ کھولیں</a>
+<a href="https://dsjbahawalnagar.punjab.gov.pk/" target="_blank">سرکاری کاز لسٹ کھولیں</a>
+<p class="small">متعلقہ ضلع، منچن آباد کی عدالت اور تاریخ منتخب کریں۔</p>
 </section>
 
-<section class="card" id="cases">
-<h2>میرے مقدمات</h2>
-
-<div class="case-form">
-  <input id="caseNo" placeholder="مقدمہ نمبر">
-  <input id="caseTitle" placeholder="مقدمہ کا عنوان">
-  <input id="caseCourt" placeholder="عدالت کا نام">
-  <label for="caseDate">اگلی سماعت کی تاریخ:</label>
-  <input id="caseDate" type="date">
-  <textarea id="caseNote" placeholder="مختصر نوٹ"></textarea>
-
-  <button type="button" class="btn btn-secondary" onclick="startVoiceTyping()">🎙️ وائس ٹائپنگ شروع کریں</button>
-  <p id="voiceStatus" class="small">کسی خانے پر کلک کر کے مائیک دبائیں اور بولیں۔</p>
-
-  <button type="button" id="saveBtn" class="btn" onclick="saveCase()">مقدمہ محفوظ کریں</button>
-  <button type="button" id="cancelEditBtn" class="btn btn-secondary" style="display:none" onclick="resetForm()">منسوخ کریں</button>
-</div>
-
-<div class="toolbar">
-  <input id="searchBox" type="search" placeholder="مقدمہ نمبر، عنوان یا عدالت سے تلاش کریں..." oninput="showCases()">
-  <button type="button" class="btn" onclick="window.print()">🖨️ پرنٹ کریں</button>
-</div>
-
-<div id="caseList"></div>
-<p class="small">مقدمات صرف اسی براؤزر میں محفوظ ہوں گے، کلاؤڈ بیک اپ نہیں ہوگا۔</p>
-</section>
-
-<section class="card" id="about">
+<section id="about">
 <h2>تعارف</h2>
 <h3>محمد احمد بلوچ</h3>
 <p>ایڈووکیٹ ہائی کورٹ، منچن آباد</p>
@@ -142,149 +150,225 @@ footer strong{color:#c7a45b}
 </footer>
 
 <script>
-let voiceTarget = null;
-let editingIndex = -1;
+const STORAGE_KEY="aliCases";
 
-document.querySelectorAll('#caseNo,#caseTitle,#caseCourt,#caseNote').forEach(el => {
-  el.addEventListener('focus', () => {
-    voiceTarget = el;
-  });
+const initialCases=[
+{no:"1/2026",title:"مسجد شریف بنام آصف فاروق",court:"منصور وقار ایڈیشنل سیشن",date:"",note:"بحث"},
+{no:"2/2026",title:"Tariq vs khalid",court:"Mansoor Waqar adj",date:"2026-12-23",note:"Argument"},
+{no:"3/2026",title:"Jabar vs atawan",court:"Mansoor Waqar adj",date:"2026-12-23",note:"Amendment apeal"},
+{no:"4",title:"Yasin vs noran",court:"طیب اسحاق سول جج منچن آباد",date:"2026-12-23",note:"شہادت"},
+{no:"5",title:"اقبال بنام مقبول",court:"طیب اسحاق سول جج منچن آباد",date:"2026-12-23",note:""},
+{no:"6",title:"احسان بنام غلام رسول",court:"طیب اسحاق سول جج منچن آباد",date:"2026-12-23",note:""},
+{no:"7",title:"غلام رسول بنام اکرم",court:"طیب اسحاق سول جج منچن آباد",date:"2026-12-23",note:"شہادت"},
+{no:"8",title:"اقراء بنام محمدحسین",court:"جاوید اقبال سول جج منچن آباد",date:"2026-12-23",note:"بحث"},
+{no:"9",title:"اختر بنام سکینہ",court:"طیب اسحاق سول جج منچن آباد",date:"2026-12-23",note:"شہادت"},
+{no:"10",title:"اعظم بنام سکینہ",court:"طیب اسحاق سول جج منچن آباد",date:"2026-12-23",note:"شہادت"},
+{no:"11",title:"اختر بنام عمران",court:"طیب اسحاق سول جج منچن آباد",date:"2026-12-23",note:"بحث"},
+{no:"12",title:"اشرف بنام اقبال",court:"طیب اسحاق سول جج منچن آباد",date:"2026-12-23",note:"رپورٹ"},
+{no:"13",title:"سرفراز بنام نور حسین",court:"طیب اسحاق سول جج منچن آباد",date:"2026-12-23",note:"انتظار"},
+{no:"14",title:"سرفراز بنام صدیق",court:"طیب اسحاق سول جج منچن آباد",date:"2026-12-23",note:"انتظار"},
+{no:"15",title:"اسلم بنام رحمت",court:"طیب اسحاق سول جج منچن آباد",date:"2026-12-23",note:"شہادت"},
+{no:"16",title:"زینب بنام یوسف",court:"طیب اسحاق سول جج منچن آباد",date:"2026-12-23",note:"بحث"},
+{no:"17",title:"عرفان بنام مقصود",court:"طیب اسحاق سول جج منچن آباد",date:"2026-12-23",note:"رپورٹ"},
+{no:"18",title:"اشفاق بنام گلزار",court:"طیب اسحاق سول جج منچن آباد",date:"2026-12-23",note:"شہادت"},
+{no:"19",title:"احمد لیاقت بنام محمداحمد",court:"طیب اسحاق سول جج منچن آباد",date:"2026-12-24",note:"شہادت"},
+{no:"20",title:"محمداحمد بنام احمد لیاقت",court:"طیب اسحاق سول جج منچن آباد",date:"2026-12-24",note:"بحث"},
+{no:"21",title:"حاکم بنام امیراں",court:"طیب اسحاق سول جج منچن آباد",date:"2026-12-24",note:"بحث"},
+{no:"22",title:"تاج محمد بنام مظہر",court:"طیب اسحاق سول جج منچن آباد",date:"2026-12-24",note:"شہادت"},
+{no:"23",title:"طارق بنام خالد",court:"طیب اسحاق سول جج منچن آباد",date:"2026-12-24",note:"شہادت"},
+{no:"24",title:"خورشید بنام طالب",court:"طیب اسحاق سول جج منچن آباد",date:"2026-12-24",note:"بحث"},
+{no:"25",title:"وزیر بنام شیر باز",court:"طیب اسحاق سول جج منچن آباد",date:"2026-12-24",note:"بحث"},
+{no:"26",title:"منشا بنام خورشید",court:"طیب اسحاق سول جج منچن",date:"2026-12-24",note:"طلبی"},
+{no:"27",title:"یوسف جمیل بنام فاروق",court:"طیب اسحاق سول جج منچن آباد",date:"2026-12-24",note:"بحث"},
+{no:"28",title:"گلزار بی بنام احمد علی",court:"طیب اسحاق سول جج منچن آباد",date:"2026-12-24",note:"بحث"},
+{no:"29",title:"نیاز بنام طفیل",court:"یاسر خان سول جج منچن آباد",date:"2026-12-24",note:"بحث"},
+{no:"30",title:"اللہ یار بنام رمضان",court:"یاسر خان سول جج منچن آباد",date:"2026-12-24",note:"بحث"},
+{no:"31",title:"تصور بنام زاہدہ پرین",court:"یاسر خان سول جج منچن آباد",date:"2026-12-24",note:"بحث"},
+{no:"32",title:"سرکار بنام قیوم",court:"یاسر خان سول جج منچن آباد",date:"2026-12-24",note:"بیان"},
+{no:"33",title:"طیب بنام کلثوم",court:"یاسر خان سول جج منچن آباد",date:"2026-12-24",note:"بحث"},
+{no:"34",title:"اصغر بنام عبداللہ",court:"قاسم رسول سول جج منچن آباد",date:"2026-12-24",note:"مرمعہ"},
+{no:"35",title:"زرینہ بنام خادم حسین",court:"جاوید اقبال سول جج منچن آباد",date:"2026-12-24",note:"طلبی"}
+];
+
+let cases=[];
+let editing=-1;
+let newestFirst=false;
+
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function normalize(c){
+return {
+no:c.no??c.caseNo??c.number??"",
+title:c.title??c.party??c.caseTitle??c.name??"",
+court:c.court??c.courtName??"",
+date:c.date??c.hearing??c.nextDate??"",
+note:c.note??c.details??c.caseNote??""
+};
+}
+
+function loadCases(){
+try{
+let raw=localStorage.getItem(STORAGE_KEY);
+if(raw!==null){
+let old=JSON.parse(raw);
+if(Array.isArray(old)){
+cases=old.map(normalize);
+return;
+}
+}
+}catch(e){
+alert("پرانا ریکارڈ پڑھنے میں مسئلہ ہے۔ براہ کرم بیک اپ یا پرانے ریکارڈ کی جانچ کریں۔");
+cases=[];
+return;
+}
+cases=initialCases.map(x=>({...x}));
+store();
+}
+
+function store(){
+localStorage.setItem(STORAGE_KEY,JSON.stringify(cases));
+}
+
+function clearForm(){
+["caseNo","title","court","date","note"].forEach(id=>document.getElementById(id).value="");
+}
+
+function saveCase(){
+let c={
+no:document.getElementById("caseNo").value.trim(),
+title:document.getElementById("title").value.trim(),
+court:document.getElementById("court").value.trim(),
+date:document.getElementById("date").value,
+note:document.getElementById("note").value.trim()
+};
+if(!c.no&&!c.title){
+alert("مقدمہ نمبر یا عنوان درج کریں");
+return;
+}
+if(editing>=0){
+cases[editing]=c;
+editing=-1;
+}else{
+cases.push(c);
+}
+store();
+clearForm();
+document.getElementById("formHeading").innerText="نیا مقدمہ درج کریں";
+document.getElementById("cancelEdit").style.display="none";
+renderCases();
+alert("مقدمہ محفوظ ہوگیا");
+}
+
+function editCase(i){
+let c=cases[i];
+document.getElementById("caseNo").value=c.no;
+document.getElementById("title").value=c.title;
+document.getElementById("court").value=c.court;
+document.getElementById("date").value=c.date;
+document.getElementById("note").value=c.note;
+editing=i;
+document.getElementById("formHeading").innerText="مقدمہ میں ترمیم";
+document.getElementById("cancelEdit").style.display="block";
+document.getElementById("cases").scrollIntoView();
+}
+
+function cancelEdit(){
+editing=-1;
+clearForm();
+document.getElementById("formHeading").innerText="نیا مقدمہ درج کریں";
+document.getElementById("cancelEdit").style.display="none";
+}
+
+function deleteCase(i){
+if(!confirm("کیا آپ یہ مقدمہ حذف کرنا چاہتے ہیں؟"))return;
+cases.splice(i,1);
+store();
+renderCases();
+}
+
+function renderCases(){
+let q=document.getElementById("search").value.toLowerCase();
+let list=cases.map((c,i)=>({...c,index:i}));
+if(newestFirst)list.sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+let html="";
+let count=0;
+list.forEach(c=>{
+let all=(c.no+" "+c.title+" "+c.court+" "+c.note).toLowerCase();
+if(!all.includes(q))return;
+count++;
+html+=`<div class="case">
+<strong>مقدمہ نمبر:</strong> ${escapeHTML(c.no)}<br>
+<strong>عنوان:</strong> ${escapeHTML(c.title)}<br>
+<strong>عدالت:</strong> ${escapeHTML(c.court)}<br>
+<strong>اگلی سماعت:</strong> ${escapeHTML(c.date)}<br>
+<strong>نوٹ:</strong> ${escapeHTML(c.note)}
+<div class="actions no-print">
+<button onclick="editCase(${c.index})">✏️ ایڈٹ</button>
+<button class="red" onclick="deleteCase(${c.index})">🗑️ حذف</button>
+</div></div>`;
 });
-
-function startVoiceTyping() {
-  const status = document.getElementById('voiceStatus');
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-
-  if (!SR) {
-    status.textContent = 'Chrome براؤزر استعمال کریں۔';
-    return;
-  }
-  if (!voiceTarget) {
-    status.textContent = 'پہلے کسی خانے پر کلک کریں۔';
-    return;
-  }
-
-  const recognition = new SR();
-  recognition.lang = 'ur-PK';
-  recognition.onstart = () => status.textContent = 'اب بولیں۔۔۔';
-  recognition.onresult = (event) => {
-    const text = event.results[0][0].transcript;
-    voiceTarget.value += (voiceTarget.value ? ' ' : '') + text;
-    status.textContent = 'آواز تحریر ہوگئی۔';
-  };
-  recognition.onerror = () => status.textContent = 'دوبارہ کوشش کریں۔';
-  recognition.start();
+document.getElementById("caseList").innerHTML=html||"کوئی مقدمہ نہیں ملا۔";
+document.getElementById("count").innerText="کل مقدمات: "+cases.length+" | دکھائے گئے: "+count;
 }
 
-function getCases() {
-  return JSON.parse(localStorage.getItem('aliCases') || '[]');
+function sortCases(){
+newestFirst=!newestFirst;
+renderCases();
 }
 
-function saveCasesToStorage(cases) {
-  localStorage.setItem('aliCases', JSON.stringify(cases));
+function backup(){
+let blob=new Blob([JSON.stringify(cases,null,2)],{type:"application/json"});
+let url=URL.createObjectURL(blob);
+let a=document.createElement("a");
+a.href=url;
+a.download="Ali-Law-Chamber-Backup.json";
+a.click();
+URL.revokeObjectURL(url);
 }
 
-function saveCase() {
-  let no = document.getElementById('caseNo').value.trim();
-  let title = document.getElementById('caseTitle').value.trim();
-  let court = document.getElementById('caseCourt').value.trim();
-  let date = document.getElementById('caseDate').value;
-  let note = document.getElementById('caseNote').value.trim();
-
-  if (!no || !title) {
-    alert('مقدمہ نمبر اور عنوان درج کریں');
-    return;
-  }
-
-  let cases = getCases();
-  let entry = { no, title, court, date, note };
-
-  if (editingIndex >= 0) {
-    cases[editingIndex] = entry;
-  } else {
-    cases.push(entry);
-  }
-
-  saveCasesToStorage(cases);
-  resetForm();
-  showCases();
+function restoreBackup(event){
+let file=event.target.files[0];
+if(!file)return;
+let reader=new FileReader();
+reader.onload=()=>{
+try{
+let data=JSON.parse(reader.result);
+if(!Array.isArray(data))throw Error();
+if(!confirm("موجودہ مقدمات کی جگہ بیک اپ کے مقدمات بحال ہوں گے۔ کیا جاری رکھیں؟"))return;
+cases=data.map(normalize);
+store();
+renderCases();
+alert("بیک اپ بحال ہوگیا");
+}catch(e){alert("یہ درست بیک اپ فائل نہیں ہے");}
+};
+reader.readAsText(file);
+event.target.value="";
 }
 
-function editCase(i) {
-  let c = getCases()[i];
-  if (!c) return;
-  document.getElementById('caseNo').value = c.no || '';
-  document.getElementById('caseTitle').value = c.title || '';
-  document.getElementById('caseCourt').value = c.court || '';
-  document.getElementById('caseDate').value = c.date || '';
-  document.getElementById('caseNote').value = c.note || '';
-  editingIndex = i;
-  document.getElementById('saveBtn').textContent = 'تبدیلی محفوظ کریں';
-  document.getElementById('cancelEditBtn').style.display = 'inline-block';
-  document.getElementById('caseNo').scrollIntoView({ behavior: 'smooth', block: 'center' });
+function startVoice(){
+let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){
+alert("وائس ٹائپنگ کے لیے Chrome براؤزر استعمال کریں۔");
+return;
+}
+let r=new SR();
+r.lang="ur-PK";
+r.interimResults=false;
+r.onstart=()=>document.getElementById("voiceStatus").innerText="اب بولیں...";
+r.onresult=e=>{
+document.getElementById("note").value+=" "+e.results[0][0].transcript;
+document.getElementById("voiceStatus").innerText="آواز تحریر میں تبدیل ہوگئی";
+};
+r.onerror=()=>document.getElementById("voiceStatus").innerText="مائیکروفون کی اجازت چیک کریں۔";
+r.start();
 }
 
-function resetForm() {
-  document.getElementById('caseNo').value = '';
-  document.getElementById('caseTitle').value = '';
-  document.getElementById('caseCourt').value = '';
-  document.getElementById('caseDate').value = '';
-  document.getElementById('caseNote').value = '';
-  editingIndex = -1;
-  document.getElementById('saveBtn').textContent = 'مقدمہ محفوظ کریں';
-  document.getElementById('cancelEditBtn').style.display = 'none';
-}
-
-function deleteCase(i) {
-  if (confirm('کیا آپ مقدمہ حذف کرنا چاہتے ہیں؟')) {
-    let cases = getCases();
-    cases.splice(i, 1);
-    saveCasesToStorage(cases);
-    if (editingIndex === i) resetForm();
-    showCases();
-  }
-}
-
-function escapeHTML(s) {
-  return String(s || '').replace(/[&<>"']/g, c => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[c]));
-}
-
-function showCases() {
-  const q = document.getElementById('searchBox').value.trim().toLowerCase();
-  const cases = getCases();
-  const list = document.getElementById('caseList');
-
-  const filtered = cases
-    .map((c, i) => ({ ...c, originalIndex: i }))
-    .filter(c => {
-      if (!q) return true;
-      const text = `${c.no} ${c.title} ${c.court} ${c.date} ${c.note}`.toLowerCase();
-      return text.includes(q);
-    });
-
-  if (filtered.length === 0) {
-    list.innerHTML = `<p class="empty">${q ? 'اس تلاش کے مطابق کوئی مقدمہ نہیں ملا۔' : 'ابھی کوئی مقدمہ محفوظ نہیں ہے۔'}</p>`;
-    return;
-  }
-
-  list.innerHTML = filtered.map(c =>
-    `<div class="case-item">
-      <strong>مقدمہ نمبر: ${escapeHTML(c.no)}</strong>
-      <p><b>عنوان:</b> ${escapeHTML(c.title)}</p>
-      ${c.court ? `<p class="case-meta"><b>عدالت:</b> ${escapeHTML(c.court)}</p>` : ''}
-      ${c.date ? `<p class="case-meta"><b>اگلی سماعت:</b> ${escapeHTML(c.date)}</p>` : ''}
-      ${c.note ? `<p class="case-meta"><b>نوٹ:</b> ${escapeHTML(c.note)}</p>` : ''}
-      <div class="case-actions">
-        <button type="button" class="btn btn-secondary" onclick="editCase(${c.originalIndex})">✏️ ایڈٹ کریں</button>
-        <button type="button" class="btn btn-danger" onclick="deleteCase(${c.originalIndex})">🗑️ حذف کریں</button>
-      </div>
-    </div>`
-  ).join('');
-}
-
-showCases();
+loadCases();
+renderCases();
 </script>
 </body>
 </html>
