@@ -5,318 +5,441 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>علی لاء چیمبر | محمد احمد بلوچ</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f6f3ec;color:#17283b;font-family:Arial,sans-serif}
-header{background:#10243a;color:white;padding:25px 15px;text-align:center;border-bottom:4px solid #c7a45b}
-header h1{margin:0;font-size:29px}
-header p{color:#e2c887}
-nav{background:#172f49;padding:13px;text-align:center}
-nav a{color:white;text-decoration:none;margin:8px;display:inline-block}
-main{max-width:900px;margin:22px auto;padding:15px}
-.card{background:white;padding:20px;margin:15px 0;border-radius:10px;box-shadow:0 2px 12px #00000012}
-h2{color:#9b7937}
-input,textarea,select{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #ccc;border-radius:6px;font-size:16px}
-button{background:#10243a;color:white;border:0;padding:12px 18px;border-radius:6px;margin:5px;cursor:pointer;font-size:15px}
-button.gold{background:#a17c35}
-button.red{background:#a52e2e}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f6f3ec;
+ color:#172b40;
+}
+header{
+ background:#10243a;
+ color:white;
+ text-align:center;
+ padding:25px 12px;
+ border-bottom:4px solid #c7a45b;
+}
+header h1{margin:0 0 8px;font-size:27px}
+header p{margin:5px}
+.container{max-width:850px;margin:20px auto;padding:12px}
+.card{
+ background:white;
+ padding:18px;
+ margin-bottom:16px;
+ border-radius:12px;
+ box-shadow:0 2px 9px #00000012;
+}
+h2{font-size:20px;color:#10243a}
+input,select,textarea{
+ width:100%;
+ padding:12px;
+ margin:7px 0 12px;
+ border:1px solid #ccd2d8;
+ border-radius:7px;
+ font-size:16px;
+ background:white;
+}
+textarea{min-height:85px}
+button{
+ border:0;
+ border-radius:7px;
+ padding:11px 16px;
+ margin:4px;
+ background:#10243a;
+ color:white;
+ font-size:15px;
+ cursor:pointer;
+}
+.gold{background:#b28b43}
+.red{background:#a52e2e}
+.green{background:#24734c}
+button:disabled{opacity:.5}
+.case{
+ border:1px solid #ddd;
+ border-right:4px solid #c7a45b;
+ padding:13px;
+ margin:12px 0;
+ border-radius:8px;
+ overflow-wrap:anywhere;
+}
+.case h3{margin-top:0}
+.small{color:#666;font-size:13px}
 .hidden{display:none}
-.case{border:1px solid #ddd;padding:14px;border-radius:8px;margin:12px 0;background:#fff}
-.case h3{color:#9b7937}
-small{color:#666}
-footer{text-align:center;background:#10243a;color:white;padding:20px;margin-top:35px}
+#message{padding:10px;border-radius:7px;margin:8px 0}
 </style>
 </head>
+
 <body>
 
 <header>
 <h1>علی لاء چیمبر</h1>
 <p>محمد احمد بلوچ — ایڈووکیٹ ہائی کورٹ</p>
-<p>منچن آباد، پنجاب</p>
+<p>منچن آباد</p>
+<p class="small" style="color:#e5d4ad">
+ذاتی مقدمات کا محفوظ ریکارڈ
+</p>
 </header>
 
-<nav>
-<a href="#home">صفحہ اول</a>
-<a href="#services">خدمات</a>
-<a href="#my-cases">میرے مقدمات</a>
-<a href="#about">تعارف</a>
-</nav>
+<div class="container">
 
-<main>
-<section id="home" class="card">
-<h2>قانونی معلومات • ذمہ دارانہ رہنمائی</h2>
-<p>آپ کے قانونی معاملات میں واضح اور باوقار رہنمائی۔</p>
-</section>
+<div id="message" class="hidden"></div>
 
-<section id="services" class="card">
-<h2>قانونی خدمات</h2>
-<ul>
-<li>سول و جائیداد کے مقدمات</li>
-<li>فوجداری مقدمات</li>
-<li>فیملی مقدمات</li>
-<li>کرایہ داری کے معاملات</li>
-<li>ریونیو اور اراضی کے معاملات</li>
-<li>قانونی نوٹس اور دستاویزات</li>
-</ul>
-</section>
+<!-- LOGIN -->
+<div class="card" id="loginBox">
+<h2>اکاؤنٹ لاگ اِن</h2>
 
-<section id="my-cases" class="card">
-<h2>میرے نجی مقدمات</h2>
-
-<div id="login-area">
-<p>اپنے نجی مقدمات تک رسائی کے لیے لاگ اِن کریں۔</p>
 <label>ای میل</label>
-<input id="email" type="email" placeholder="Email address">
+<input type="email" id="email" placeholder="اپنی ای میل درج کریں">
+
 <label>پاس ورڈ</label>
-<input id="password" type="password" placeholder="Password">
-<button onclick="login()">Login</button>
+<input type="password" id="password" placeholder="پاس ورڈ">
+
+<button onclick="login()">لاگ اِن</button>
 <button class="gold" onclick="signup()">نیا اکاؤنٹ بنائیں</button>
-<p id="auth-message"></p>
+<p class="small">اپنے ذاتی اکاؤنٹ سے لاگ اِن کریں۔</p>
 </div>
 
-<div id="dashboard" class="hidden">
-<p>آپ لاگ اِن ہیں۔</p>
-<button class="red" onclick="logout()">Logout</button>
+<!-- MAIN APP -->
+<div id="app" class="hidden">
 
-<hr>
-<h2>نیا مقدمہ شامل کریں</h2>
+<div class="card">
+<h2>مقدمہ درج کریں</h2>
 
-<label>مقدمے کا عنوان</label>
-<input id="title" placeholder="مثلاً دعویٰ برائے ڈیکلریشن">
+<input id="case_number" placeholder="مقدمہ نمبر مثلاً 123/2006">
 
-<label>مقدمہ نمبر</label>
-<input id="case_number" placeholder="123/2006">
+<input id="parties" placeholder="عنوان مقدمہ / فریقین کے نام">
 
-<label>فریقین کے نام</label>
-<input id="parties" placeholder="گُلزاراں بی بی بنام احمد علی">
+<input id="title" placeholder="مقدمے کا عنوان">
 
-<label>عدالت</label>
 <input id="court" placeholder="عدالت کا نام">
 
-<label>اگلی تاریخ پیشی</label>
-<input id="next_date" type="date">
+<label>اگلی تاریخِ پیشی</label>
+<input type="date" id="next_hearing_date">
 
 <label>مقدمے کی کیفیت</label>
 <select id="status">
 <option value="زیر سماعت">زیر سماعت</option>
 <option value="فیصلہ شدہ">فیصلہ شدہ</option>
-<option value="زیر اپیل">زیر اپیل</option>
+<option value="داخل دفتر">داخل دفتر</option>
+<option value="اپیل میں">اپیل میں</option>
 <option value="دیگر">دیگر</option>
 </select>
 
-<label>PDF لنک</label>
-<input id="pdf_url" type="url" placeholder="PDF URL">
+<input id="pdf_url" placeholder="PDF کا لنک (اگر موجود ہو)">
 
-<label>تفصیلات</label>
-<textarea id="details" rows="4" placeholder="مقدمے کی ضروری تفصیلات"></textarea>
+<textarea id="details" placeholder="مقدمے کی تفصیلات / اہم نوٹس"></textarea>
 
-<button class="gold" onclick="addCase()">مقدمہ محفوظ کریں</button>
-<button onclick="clearForm()">فارم صاف کریں</button>
+<button class="gold" onclick="startVoice()">🎙 اردو وائس ٹائپنگ</button>
+<p class="small" id="voiceStatus"></p>
 
-<hr>
-<h2>میرے تمام مقدمات</h2>
-<input id="search" placeholder="مقدمہ تلاش کریں..." oninput="showCases()">
-<div id="case-list">مقدمات لوڈ ہو رہے ہیں...</div>
+<button class="green" onclick="saveCase()" id="saveBtn">
+مقدمہ محفوظ کریں
+</button>
+<button onclick="clearForm()">نیا اندراج</button>
 </div>
-</section>
 
-<section id="about" class="card">
-<h2>تعارف</h2>
-<p>محمد احمد بلوچ، ایڈووکیٹ ہائی کورٹ</p>
-<p>علی لاء چیمبر، منچن آباد</p>
-</section>
-</main>
+<div class="card">
+<h2>میرے مقدمات</h2>
+<input id="search" placeholder="مقدمہ نمبر یا فریقین تلاش کریں"
+oninput="renderCases()">
 
-<footer>
-<p>© علی لاء چیمبر</p>
-<p>قانونی معلومات اور رہنمائی</p>
-</footer>
+<button onclick="loadCases()">ریکارڈ تازہ کریں</button>
+<p id="count" class="small"></p>
+<div id="caseList">ریکارڈ لوڈ ہو رہا ہے...</div>
+</div>
+
+<div class="card">
+<button class="red" onclick="logout()">لاگ آؤٹ</button>
+</div>
+
+</div>
+</div>
 
 <script>
-const SUPABASE_URL = "https://vbwtbfqzwazobgoczfgo.supabase.co";
-const SUPABASE_KEY = "sb_publishable_PTP_jcTTa5IhhX3DQikhnQ_oohu1qPv";
+const SUPABASE_URL =
+"https://vbwtbfqzwazobgoczfgo.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_PTP_jcTTa5IhhX3DQikhnQ_oohu1qPv";
 
 const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
+SUPABASE_URL,
+SUPABASE_KEY
 );
 
 let cases = [];
+let editingId = null;
 
-function message(text) {
-  document.getElementById("auth-message").textContent = text;
+function message(text, error=false){
+ const box=document.getElementById("message");
+ box.textContent=text;
+ box.style.background=error?"#fce5e5":"#e0f2e6";
+ box.style.color=error?"#922":"#185c37";
+ box.classList.remove("hidden");
 }
 
-async function login() {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  if (!email || !password) return message("ای میل اور پاس ورڈ درج کریں۔");
-
-  const {error} = await db.auth.signInWithPassword({email,password});
-  if (error) message(error.message);
+function showApp(user){
+ document.getElementById("loginBox").classList.add("hidden");
+ document.getElementById("app").classList.remove("hidden");
+ loadCases();
 }
 
-async function signup() {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
+async function signup(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
 
-  if (!email || !password) return message("ای میل اور پاس ورڈ درج کریں۔");
-  if (password.length < 6) return message("پاس ورڈ کم از کم 6 حروف کا ہو۔");
+ if(!email || password.length<6){
+  message("درست ای میل اور کم از کم 6 حروف کا پاس ورڈ درج کریں۔",true);
+  return;
+ }
 
-  const {error} = await db.auth.signUp({email,password});
+ const {data,error}=await db.auth.signUp({email,password});
 
-  if (error) message(error.message);
-  else message("اکاؤنٹ بنانے کی درخواست مکمل۔ اگر ای میل تصدیق فعال ہے تو اپنے Inbox میں تصدیقی ای میل دیکھیں۔");
+ if(error) return message(error.message,true);
+
+ message("اکاؤنٹ بنانے کی درخواست بھیج دی گئی۔ اگر ای میل تصدیق مانگی جائے تو اپنا Inbox چیک کریں۔");
 }
 
-async function logout() {
-  const {error} = await db.auth.signOut();
-  if (error) alert(error.message);
+async function login(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+
+ const {data,error}=await db.auth.signInWithPassword({
+  email,password
+ });
+
+ if(error) return message(error.message,true);
+
+ message("لاگ اِن کامیاب ہوگیا۔");
+ showApp(data.user);
 }
 
-function clearForm() {
-  ["title","case_number","parties","court","next_date","pdf_url","details"].forEach(id=>{
-    document.getElementById(id).value="";
-  });
-  document.getElementById("status").value="زیر سماعت";
+async function logout(){
+ await db.auth.signOut();
+ cases=[];
+ document.getElementById("app").classList.add("hidden");
+ document.getElementById("loginBox").classList.remove("hidden");
+ message("آپ لاگ آؤٹ ہوگئے ہیں۔");
 }
 
-async function addCase() {
-  const {data:{user}} = await db.auth.getUser();
-  if (!user) return alert("پہلے Login کریں۔");
+async function loadCases(){
+ const {data,error}=await db
+ .from("my_cases")
+ .select("*")
+ .order("created_at",{ascending:false});
 
-  const record = {
-    user_id:user.id,
-    title:document.getElementById("title").value.trim(),
-    case_number:document.getElementById("case_number").value.trim(),
-    parties:document.getElementById("parties").value.trim(),
-    court:document.getElementById("court").value.trim(),
-    next_hearing_date:document.getElementById("next_date").value || null,
-    status:document.getElementById("status").value,
-    pdf_url:document.getElementById("pdf_url").value.trim(),
-    details:document.getElementById("details").value.trim()
-  };
+ if(error){
+  message("ریکارڈ لوڈ نہیں ہوا: "+error.message,true);
+  return;
+ }
 
-  if (!record.case_number || !record.parties) {
-    return alert("مقدمہ نمبر اور فریقین کے نام درج کریں۔");
+ cases=data||[];
+ renderCases();
+}
+
+function clearForm(){
+ editingId=null;
+ ["case_number","parties","title","court",
+ "next_hearing_date","pdf_url","details"].forEach(id=>{
+  document.getElementById(id).value="";
+ });
+ document.getElementById("status").value="زیر سماعت";
+ document.getElementById("saveBtn").textContent="مقدمہ محفوظ کریں";
+}
+
+async function saveCase(){
+ const btn=document.getElementById("saveBtn");
+ const {data:{user}}=await db.auth.getUser();
+
+ if(!user){
+  message("براہ کرم دوبارہ لاگ اِن کریں۔",true);
+  return;
+ }
+
+ const record={
+  user_id:user.id,
+  case_number:document.getElementById("case_number").value.trim(),
+  parties:document.getElementById("parties").value.trim(),
+  title:document.getElementById("title").value.trim(),
+  court:document.getElementById("court").value.trim(),
+  next_hearing_date:document.getElementById("next_hearing_date").value||null,
+  status:document.getElementById("status").value,
+  pdf_url:document.getElementById("pdf_url").value.trim(),
+  details:document.getElementById("details").value.trim()
+ };
+
+ if(!record.case_number || !record.parties){
+  return message("مقدمہ نمبر اور فریقین کے نام ضروری ہیں۔",true);
+ }
+
+ btn.disabled=true;
+
+ let result;
+
+ if(editingId){
+  result=await db.from("my_cases")
+   .update(record)
+   .eq("id",editingId);
+ }else{
+  result=await db.from("my_cases").insert(record);
+ }
+
+ btn.disabled=false;
+
+ if(result.error){
+  message("محفوظ نہیں ہوا: "+result.error.message,true);
+  return;
+ }
+
+ message(editingId?"مقدمے میں ترمیم محفوظ ہوگئی۔":"نیا مقدمہ محفوظ ہوگیا۔");
+ clearForm();
+ await loadCases();
+}
+
+function renderCases(){
+ const query=document.getElementById("search").value.toLowerCase();
+
+ const filtered=cases.filter(c=>
+  [c.case_number,c.parties,c.title,c.court]
+  .some(v=>(v||"").toLowerCase().includes(query))
+ );
+
+ document.getElementById("count").textContent=
+ "کل مقدمات: "+filtered.length;
+
+ const list=document.getElementById("caseList");
+ list.innerHTML="";
+
+ if(!filtered.length){
+  list.textContent="کوئی مقدمہ موجود نہیں۔";
+  return;
+ }
+
+ filtered.forEach(c=>{
+  const div=document.createElement("div");
+  div.className="case";
+
+  const heading=document.createElement("h3");
+  heading.textContent=c.case_number||"بغیر نمبر مقدمہ";
+  div.appendChild(heading);
+
+  function addLine(label,value){
+   if(value){
+    const p=document.createElement("p");
+    p.textContent=label+": "+value;
+    div.appendChild(p);
+   }
   }
 
-  const {error} = await db.from("my_cases").insert(record);
+  addLine("فریقین",c.parties);
+  addLine("عنوان",c.title);
+  addLine("عدالت",c.court);
+  addLine("اگلی تاریخ",c.next_hearing_date);
+  addLine("کیفیت",c.status);
+  addLine("تفصیلات",c.details);
 
-  if (error) {
-    alert("محفوظ نہیں ہوا: " + error.message);
-    return;
+  if(c.pdf_url){
+   const a=document.createElement("a");
+   a.href=c.pdf_url;
+   a.target="_blank";
+   a.rel="noopener noreferrer";
+   a.textContent="PDF کھولیں";
+   div.appendChild(a);
   }
 
-  alert("مقدمہ محفوظ ہو گیا۔");
-  clearForm();
-  await showCases();
+  const edit=document.createElement("button");
+  edit.textContent="ترمیم";
+  edit.onclick=()=>editCase(c.id);
+  div.appendChild(edit);
+
+  const del=document.createElement("button");
+  del.textContent="حذف کریں";
+  del.className="red";
+  del.onclick=()=>deleteCase(c.id);
+  div.appendChild(del);
+
+  list.appendChild(div);
+ });
 }
 
-async function showCases() {
-  const list = document.getElementById("case-list");
-  const {data:{user}} = await db.auth.getUser();
+function editCase(id){
+ const c=cases.find(x=>String(x.id)===String(id));
+ if(!c)return;
 
-  if (!user) return;
+ editingId=c.id;
 
-  const {data,error} = await db.from("my_cases")
-    .select("*")
-    .order("created_at",{ascending:false});
+ ["case_number","parties","title","court",
+ "next_hearing_date","pdf_url","details"].forEach(id=>{
+  document.getElementById(id).value=c[id]||"";
+ });
 
-  if (error) {
-    list.textContent = "مقدمات لوڈ نہیں ہوئے: " + error.message;
-    return;
-  }
+ document.getElementById("status").value=c.status||"زیر سماعت";
+ document.getElementById("saveBtn").textContent="ترمیم محفوظ کریں";
 
-  cases = data || [];
-  const term = document.getElementById("search").value.toLowerCase();
-
-  list.replaceChildren();
-
-  const filtered = cases.filter(c =>
-    [c.title,c.case_number,c.parties,c.court,c.status]
-      .some(v => String(v || "").toLowerCase().includes(term))
-  );
-
-  if (!filtered.length) {
-    list.textContent = "کوئی مقدمہ موجود نہیں۔";
-    return;
-  }
-
-  filtered.forEach(c => {
-    const box = document.createElement("div");
-    box.className = "case";
-
-    const heading = document.createElement("h3");
-    heading.textContent = c.title || "مقدمہ";
-    box.appendChild(heading);
-
-    const fields = [
-      ["مقدمہ نمبر",c.case_number],
-      ["فریقین",c.parties],
-      ["عدالت",c.court],
-      ["اگلی تاریخ",c.next_hearing_date],
-      ["کیفیت",c.status],
-      ["تفصیلات",c.details]
-    ];
-
-    fields.forEach(([label,value]) => {
-      const p = document.createElement("p");
-      p.textContent = label + ": " + (value || "درج نہیں");
-      box.appendChild(p);
-    });
-
-    if (c.pdf_url) {
-      try {
-        const url = new URL(c.pdf_url);
-        if (url.protocol === "https:" || url.protocol === "http:") {
-          const a = document.createElement("a");
-          a.href = url.href;
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          a.textContent = "PDF دیکھیں";
-          box.appendChild(a);
-        }
-      } catch(e) {}
-    }
-
-    const del = document.createElement("button");
-    del.className = "red";
-    del.textContent = "مقدمہ حذف کریں";
-    del.onclick = () => deleteCase(c.id);
-    box.appendChild(del);
-
-    list.appendChild(box);
-  });
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
-async function deleteCase(id) {
-  if (!confirm("کیا آپ واقعی یہ مقدمہ حذف کرنا چاہتے ہیں؟")) return;
+async function deleteCase(id){
+ if(!confirm("کیا آپ واقعی یہ مقدمہ حذف کرنا چاہتے ہیں؟"))return;
 
-  const {error} = await db.from("my_cases").delete().eq("id",id);
+ const {error}=await db.from("my_cases").delete().eq("id",id);
 
-  if (error) alert(error.message);
-  else await showCases();
+ if(error){
+  message("حذف نہیں ہوا: "+error.message,true);
+  return;
+ }
+
+ message("مقدمہ حذف ہوگیا۔");
+ await loadCases();
 }
 
-async function updateScreen(session) {
-  const loggedIn = !!session;
+function startVoice(){
+ const SpeechRecognition=
+ window.SpeechRecognition||window.webkitSpeechRecognition;
 
-  document.getElementById("login-area").classList.toggle("hidden",loggedIn);
-  document.getElementById("dashboard").classList.toggle("hidden",!loggedIn);
+ if(!SpeechRecognition){
+  message("اس براؤزر میں وائس ٹائپنگ دستیاب نہیں۔",true);
+  return;
+ }
 
-  if (loggedIn) await showCases();
+ const recognition=new SpeechRecognition();
+ recognition.lang="ur-PK";
+ recognition.interimResults=false;
+
+ document.getElementById("voiceStatus").textContent=
+ "بولنا شروع کریں...";
+
+ recognition.onresult=e=>{
+  const text=e.results[0][0].transcript;
+  document.getElementById("details").value+=
+   (document.getElementById("details").value?" ":"")+text;
+  document.getElementById("voiceStatus").textContent=
+   "آواز تحریر میں تبدیل ہوگئی۔";
+ };
+
+ recognition.onerror=()=>{
+  document.getElementById("voiceStatus").textContent=
+   "وائس ٹائپنگ مکمل نہ ہوسکی۔";
+ };
+
+ recognition.start();
 }
 
 db.auth.onAuthStateChange((event,session)=>{
-  setTimeout(()=>updateScreen(session),0);
+ if(session){
+  showApp(session.user);
+ }
 });
 
-db.auth.getSession().then(({data})=>{
-  updateScreen(data.session);
-});
+(async()=>{
+ const {data}=await db.auth.getSession();
+ if(data.session) showApp(data.session.user);
+})();
 </script>
+
 </body>
 </html>
