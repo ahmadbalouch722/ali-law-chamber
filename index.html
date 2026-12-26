@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
@@ -5,61 +6,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>علی لاء چیمبر | محمد احمد بلوچ</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#f6f3ec;color:#172b40;
- font-family:Arial,sans-serif;line-height:1.7
-}
-header{
- background:#10243a;color:white;text-align:center;
- padding:24px 10px;border-bottom:4px solid #c7a45b
-}
+body{margin:0;background:#f6f3ec;color:#172b40;font-family:Arial,sans-serif;line-height:1.7}
+header{background:#10243a;color:white;text-align:center;padding:24px 10px;border-bottom:4px solid #c7a45b}
 header h1{margin:0;font-size:27px}
 header p{margin:4px}
 .container{max-width:850px;margin:20px auto;padding:12px}
-.card{
- background:white;padding:18px;margin-bottom:16px;
- border-radius:12px;box-shadow:0 2px 9px #00000012
-}
+.card{background:white;padding:18px;margin-bottom:16px;border-radius:12px;box-shadow:0 2px 9px #00000012}
 h2{font-size:20px;color:#10243a;margin-top:0}
-input,select,textarea{
- width:100%;padding:12px;margin:7px 0 12px;
- border:1px solid #ccd2d8;border-radius:7px;
- font-size:16px;background:white
-}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 12px;border:1px solid #ccd2d8;border-radius:7px;font-size:16px;background:white}
 textarea{min-height:90px}
-button{
- border:0;border-radius:7px;padding:11px 16px;
- margin:4px;background:#10243a;color:white;
- font-size:15px;cursor:pointer
-}
-button:disabled{opacity:.5}
+button{border:0;border-radius:7px;padding:11px 16px;margin:4px;background:#10243a;color:white;font-size:15px;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
 .gold{background:#b28b43}
 .red{background:#a52e2e}
 .green{background:#24734c}
-.case{
- border:1px solid #ddd;border-right:4px solid #c7a45b;
- padding:13px;margin:12px 0;border-radius:8px;
- overflow-wrap:anywhere
-}
+.case{border:1px solid #ddd;border-right:4px solid #c7a45b;padding:13px;margin:12px 0;border-radius:8px;overflow-wrap:anywhere}
 .case h3{margin-top:0}
 .small{color:#666;font-size:13px}
 .hidden{display:none!important}
-#message{
- padding:10px;border-radius:7px;margin:8px 0;
- overflow-wrap:anywhere
-}
-.stats{
- background:#f6f3ec;padding:12px;border-radius:8px;
- margin:10px 0;font-weight:bold
-}
+#message{padding:10px;border-radius:7px;margin:8px 0;overflow-wrap:anywhere}
+.stats{background:#f6f3ec;padding:12px;border-radius:8px;margin:10px 0;font-weight:bold}
 a{color:#145a87}
 label{font-weight:bold}
+.actions{display:flex;flex-wrap:wrap;gap:5px}
 </style>
 </head>
-
 <body>
 
 <header>
@@ -70,26 +43,19 @@ label{font-weight:bold}
 </header>
 
 <div class="container">
-
 <div id="message" class="hidden"></div>
 
-<!-- LOGIN -->
 <div class="card" id="loginBox">
 <h2>اکاؤنٹ لاگ اِن</h2>
-
 <label>ای میل</label>
 <input type="email" id="email" placeholder="اپنی ای میل درج کریں">
-
 <label>پاس ورڈ</label>
 <input type="password" id="password" placeholder="پاس ورڈ">
-
 <button onclick="login()">لاگ اِن</button>
 <button class="gold" onclick="signup()">نیا اکاؤنٹ بنائیں</button>
-
 <p class="small">اپنے ذاتی اکاؤنٹ سے لاگ اِن کریں۔</p>
 </div>
 
-<!-- MAIN APP -->
 <div id="app" class="hidden">
 
 <div class="card">
@@ -128,44 +94,27 @@ label{font-weight:bold}
 <button class="gold" onclick="startVoice()">🎙 اردو وائس ٹائپنگ</button>
 <p id="voiceStatus" class="small"></p>
 
-<button class="green" onclick="saveCase()" id="saveBtn">
-مقدمہ محفوظ کریں
-</button>
+<button class="green" onclick="saveCase()" id="saveBtn">مقدمہ محفوظ کریں</button>
 <button onclick="clearForm()">نیا اندراج</button>
 </div>
 
-<!-- MY CASES -->
 <div class="card">
 <h2>میرے مقدمات</h2>
-
-<input id="search" placeholder="مقدمہ نمبر، فریقین یا عدالت تلاش کریں"
-oninput="renderCases()">
-
+<input id="search" placeholder="مقدمہ نمبر، فریقین یا عدالت تلاش کریں" oninput="renderCases()">
 <button onclick="loadCases()">ریکارڈ تازہ کریں</button>
-
 <div class="stats" id="count">کل مقدمات: 0</div>
-
 <div id="caseList">ریکارڈ لوڈ ہو رہا ہے...</div>
 </div>
 
-<!-- BACKUP RESTORE -->
 <div class="card">
 <h2>پرانے مقدمات کی بحالی</h2>
-
 <p>اپنی پرانی JSON بیک اَپ فائل منتخب کریں اور بحالی کا بٹن دبائیں۔</p>
-
 <input type="file" id="backupFile" accept=".json,application/json">
-
-<button class="gold" onclick="restoreBackup()" id="restoreBtn">
-پرانے مقدمات بحال کریں
-</button>
-
-<p class="small">
-موجودہ مقدمات حذف نہیں ہوں گے۔ پہلے سے موجود یکساں ریکارڈ دوبارہ شامل نہیں ہوگا۔
-</p>
+<button class="gold" onclick="restoreBackup()" id="restoreBtn">پرانے مقدمات بحال کریں</button>
+<p id="restoreProgress" class="small"></p>
+<p class="small">موجودہ مقدمات حذف نہیں ہوں گے۔ پہلے سے موجود یکساں ریکارڈ دوبارہ شامل نہیں ہوگا۔</p>
 </div>
 
-<!-- EXPORT -->
 <div class="card">
 <h2>ریکارڈ کا بیک اَپ</h2>
 <button class="green" onclick="exportBackup()">تمام مقدمات کا بیک اَپ ڈاؤن لوڈ کریں</button>
@@ -183,17 +132,10 @@ oninput="renderCases()">
 "use strict";
 
 /* SUPABASE SETTINGS */
+const SUPABASE_URL="https://vbwtbfqzwazobgoczfgo.supabase.co";
+const SUPABASE_KEY="sb_publishable_PTP_jcTTa5IhhX3DQikhnQ_oohu1qPv";
 
-const SUPABASE_URL =
-"https://vbwtbfqzwazobgoczfgo.supabase.co";
-
-const SUPABASE_KEY =
-"sb_publishable_PTP_jcTTa5IhhX3DQikhnQ_oohu1qPv";
-
-const db=window.supabase.createClient(
- SUPABASE_URL,
- SUPABASE_KEY
-);
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let cases=[];
 let editingId=null;
@@ -201,7 +143,6 @@ let currentUser=null;
 let loading=false;
 
 /* MESSAGE */
-
 function message(text,error=false){
  const box=document.getElementById("message");
  box.textContent=text;
@@ -212,7 +153,6 @@ function message(text,error=false){
 }
 
 /* LOGIN */
-
 async function signup(){
  const email=document.getElementById("email").value.trim();
  const password=document.getElementById("password").value;
@@ -223,11 +163,7 @@ async function signup(){
  }
 
  const {error}=await db.auth.signUp({email,password});
-
- if(error){
-  message(error.message,true);
-  return;
- }
+ if(error){message(error.message,true);return;}
 
  message("اکاؤنٹ بنانے کی درخواست مکمل ہوگئی۔ اگر ای میل تصدیق مانگی جائے تو Inbox چیک کریں۔");
 }
@@ -241,14 +177,8 @@ async function login(){
   return;
  }
 
- const {data,error}=await db.auth.signInWithPassword({
-  email,password
- });
-
- if(error){
-  message(error.message,true);
-  return;
- }
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error){message(error.message,true);return;}
 
  currentUser=data.user;
  showApp();
@@ -265,23 +195,19 @@ async function logout(){
  cases=[];
  currentUser=null;
  editingId=null;
-
  document.getElementById("app").classList.add("hidden");
  document.getElementById("loginBox").classList.remove("hidden");
-
  message("آپ لاگ آؤٹ ہوگئے ہیں۔");
 }
 
 /* LOAD CASES */
-
 async function loadCases(){
  if(!currentUser)return;
 
  const list=document.getElementById("caseList");
  list.textContent="ریکارڈ لوڈ ہو رہا ہے...";
 
- const {data,error}=await db
-  .from("my_cases")
+ const {data,error}=await db.from("my_cases")
   .select("*")
   .order("created_at",{ascending:false});
 
@@ -296,16 +222,11 @@ async function loadCases(){
 }
 
 /* CLEAR FORM */
-
 function clearForm(){
  editingId=null;
 
- [
-  "case_number","parties","title","court",
-  "next_hearing_date","pdf_url","details"
- ].forEach(id=>{
-  document.getElementById(id).value="";
- });
+ ["case_number","parties","title","court","next_hearing_date","pdf_url","details"]
+ .forEach(id=>document.getElementById(id).value="");
 
  document.getElementById("status").value="زیر سماعت";
  document.getElementById("saveBtn").textContent="مقدمہ محفوظ کریں";
@@ -313,13 +234,8 @@ function clearForm(){
 }
 
 /* SAVE CASE */
-
 async function saveCase(){
- if(!currentUser){
-  message("براہ کرم لاگ اِن کریں۔",true);
-  return;
- }
-
+ if(!currentUser){message("براہ کرم لاگ اِن کریں۔",true);return;}
  if(loading)return;
 
  const record={
@@ -328,8 +244,7 @@ async function saveCase(){
   parties:document.getElementById("parties").value.trim(),
   title:document.getElementById("title").value.trim(),
   court:document.getElementById("court").value.trim(),
-  next_hearing_date:
-   document.getElementById("next_hearing_date").value||null,
+  next_hearing_date:document.getElementById("next_hearing_date").value||null,
   status:document.getElementById("status").value,
   pdf_url:document.getElementById("pdf_url").value.trim(),
   details:document.getElementById("details").value.trim()
@@ -345,12 +260,9 @@ async function saveCase(){
  btn.disabled=true;
 
  let result;
-
  if(editingId){
-  result=await db.from("my_cases")
-   .update(record)
-   .eq("id",editingId)
-   .eq("user_id",currentUser.id);
+  result=await db.from("my_cases").update(record)
+   .eq("id",editingId).eq("user_id",currentUser.id);
  }else{
   result=await db.from("my_cases").insert(record);
  }
@@ -364,22 +276,17 @@ async function saveCase(){
  }
 
  message(editingId?"مقدمے میں ترمیم محفوظ ہوگئی۔":"نیا مقدمہ محفوظ ہوگیا۔");
-
  clearForm();
  await loadCases();
 }
 
 /* DISPLAY CASES */
-
 function renderCases(){
- const query=(document.getElementById("search").value||"")
-  .toLowerCase().trim();
+ const query=(document.getElementById("search").value||"").toLowerCase().trim();
 
  const filtered=cases.filter(c=>
-  [
-   c.case_number,c.parties,c.title,c.court,
-   c.status,c.details
-  ].some(v=>(v||"").toLowerCase().includes(query))
+  [c.case_number,c.parties,c.title,c.court,c.status,c.details]
+  .some(v=>(v||"").toLowerCase().includes(query))
  );
 
  document.getElementById("count").textContent=
@@ -446,110 +353,80 @@ function renderCases(){
 }
 
 /* EDIT */
-
 function editCase(id){
  const c=cases.find(x=>String(x.id)===String(id));
  if(!c)return;
 
  editingId=c.id;
 
- [
-  "case_number","parties","title","court",
-  "next_hearing_date","pdf_url","details"
- ].forEach(id=>{
-  document.getElementById(id).value=c[id]||"";
- });
+ ["case_number","parties","title","court","next_hearing_date","pdf_url","details"]
+ .forEach(id=>document.getElementById(id).value=c[id]||"");
 
  document.getElementById("status").value=c.status||"زیر سماعت";
  document.getElementById("saveBtn").textContent="ترمیم محفوظ کریں";
  document.getElementById("formHeading").textContent="مقدمے میں ترمیم";
-
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 /* DELETE */
-
 async function deleteCase(id){
  if(!confirm("کیا آپ واقعی یہ مقدمہ حذف کرنا چاہتے ہیں؟"))return;
 
- const {error}=await db.from("my_cases")
-  .delete()
-  .eq("id",id)
-  .eq("user_id",currentUser.id);
+ const {error}=await db.from("my_cases").delete()
+  .eq("id",id).eq("user_id",currentUser.id);
 
- if(error){
-  message("حذف نہیں ہوا: "+error.message,true);
-  return;
- }
+ if(error){message("حذف نہیں ہوا: "+error.message,true);return;}
 
  message("مقدمہ حذف ہوگیا۔");
  await loadCases();
 }
 
-/* BACKUP RESTORE */
-
+/* DUPLICATE CHECK */
 function normalize(value){
- return String(value||"")
-  .trim()
-  .toLowerCase()
-  .replace(/\s+/g," ");
+ return String(value||"").trim().toLowerCase().replace(/\s+/g," ");
 }
 
 function caseKey(c){
  return [
   normalize(c.case_number),
   normalize(c.parties),
-  normalize(c.court),
-  normalize(c.next_hearing_date)
+  normalize(c.court)
  ].join("|");
 }
 
+/* RESTORE OLD JSON BACKUP */
 async function restoreBackup(){
-
- if(!currentUser){
-  message("پہلے لاگ اِن کریں۔",true);
-  return;
- }
+ if(!currentUser){message("پہلے لاگ اِن کریں۔",true);return;}
+ if(loading)return;
 
  const file=document.getElementById("backupFile").files[0];
-
- if(!file){
-  message("پہلے JSON بیک اَپ فائل منتخب کریں۔",true);
-  return;
- }
+ if(!file){message("پہلے JSON بیک اَپ فائل منتخب کریں۔",true);return;}
 
  const btn=document.getElementById("restoreBtn");
+ const progress=document.getElementById("restoreProgress");
+
  btn.disabled=true;
  btn.textContent="بحالی جاری ہے...";
+ progress.textContent="فائل پڑھی جا رہی ہے...";
 
  try{
-
   const oldCases=JSON.parse(await file.text());
 
-  if(!Array.isArray(oldCases)){
-   throw new Error("JSON فائل میں مقدمات کی فہرست موجود نہیں۔");
-  }
+  if(!Array.isArray(oldCases))throw new Error("JSON فائل میں مقدمات کی فہرست موجود نہیں۔");
+  if(!oldCases.length)throw new Error("بیک اَپ فائل خالی ہے۔");
 
-  if(!oldCases.length){
-   throw new Error("بیک اَپ فائل خالی ہے۔");
-  }
-
-  const {data:existing,error}=await db
-   .from("my_cases")
-   .select("case_number,parties,court,next_hearing_date")
+  const {data:existing,error}=await db.from("my_cases")
+   .select("case_number,parties,court")
    .eq("user_id",currentUser.id);
 
   if(error)throw error;
 
-  const existingKeys=new Set(
-   (existing||[]).map(c=>caseKey(c))
-  );
-
+  const existingKeys=new Set((existing||[]).map(c=>caseKey(c)));
   const records=[];
+  let skipped=0;
 
   for(const c of oldCases){
-
-   if(!c.no||!c.title)continue;
+   if(!c||!c.no||!c.title){skipped++;continue;}
 
    const record={
     user_id:currentUser.id,
@@ -557,8 +434,7 @@ async function restoreBackup(){
     parties:String(c.title).trim(),
     title:String(c.title).trim(),
     court:String(c.court||"").trim(),
-    next_hearing_date:
-     /^\d{4}-\d{2}-\d{2}$/.test(c.date||"")?c.date:null,
+    next_hearing_date:/^\d{4}-\d{2}-\d{2}$/.test(c.date||"")?c.date:null,
     status:"زیر سماعت",
     pdf_url:"",
     details:String(c.note||"").trim()
@@ -566,29 +442,40 @@ async function restoreBackup(){
 
    const key=caseKey(record);
 
-   if(existingKeys.has(key))continue;
+   if(existingKeys.has(key)){skipped++;continue;}
 
    existingKeys.add(key);
    records.push(record);
   }
 
   if(!records.length){
-   message("کوئی نیا مقدمہ نہیں ملا۔ ممکن ہے تمام ریکارڈ پہلے سے موجود ہوں۔");
+   progress.textContent="نئے مقدمات: 0 | پہلے سے موجود یا نامکمل: "+skipped;
+   message("کوئی نیا مقدمہ شامل نہیں ہوا۔ ممکن ہے یہ ریکارڈ پہلے سے موجود ہو۔");
    return;
   }
 
-  const {error:insertError}=await db
-   .from("my_cases")
-   .insert(records);
+  progress.textContent=records.length+" مقدمات Supabase میں محفوظ کیے جا رہے ہیں...";
 
-  if(insertError)throw insertError;
-
-  message(records.length+" پرانے مقدمات کامیابی سے بحال ہوگئے۔");
+  /* INSERT IN SMALL BATCHES */
+  let inserted=0;
+  for(let i=0;i<records.length;i+=20){
+   const batch=records.slice(i,i+20);
+   const {error:insertError}=await db.from("my_cases").insert(batch);
+   if(insertError){
+    throw new Error("کچھ ریکارڈ محفوظ نہیں ہو سکے۔ "+insertError.message+
+     " پہلے سے محفوظ ہونے والے ریکارڈ دوبارہ شامل نہیں کیے جائیں گے۔");
+   }
+   inserted+=batch.length;
+  }
 
   document.getElementById("backupFile").value="";
   await loadCases();
 
+  progress.textContent="بحالی مکمل۔ شامل کیے گئے: "+inserted+" | چھوڑے گئے: "+skipped;
+  message(inserted+" پرانے مقدمات کامیابی سے بحال ہوگئے۔");
+
  }catch(e){
+  progress.textContent="بحالی مکمل نہ ہوسکی۔";
   message("بحالی میں مسئلہ: "+e.message,true);
  }finally{
   btn.disabled=false;
@@ -597,31 +484,25 @@ async function restoreBackup(){
 }
 
 /* EXPORT BACKUP */
-
 function exportBackup(){
- if(!cases.length){
-  message("بیک اَپ بنانے کے لیے کوئی مقدمہ موجود نہیں۔",true);
-  return;
- }
+ if(!cases.length){message("بیک اَپ بنانے کے لیے کوئی مقدمہ موجود نہیں۔",true);return;}
 
  const data=JSON.stringify(cases,null,2);
  const blob=new Blob([data],{type:"application/json"});
  const url=URL.createObjectURL(blob);
-
  const a=document.createElement("a");
+
  a.href=url;
  a.download="Ali-Law-Chamber-Backup.json";
  a.click();
 
- URL.revokeObjectURL(url);
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
  message("بیک اَپ ڈاؤن لوڈ کی درخواست مکمل ہوگئی۔");
 }
 
 /* URDU VOICE TYPING */
-
 function startVoice(){
- const SpeechRecognition=
-  window.SpeechRecognition||window.webkitSpeechRecognition;
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 
  if(!SpeechRecognition){
   message("اس براؤزر میں وائس ٹائپنگ دستیاب نہیں۔",true);
@@ -633,22 +514,17 @@ function startVoice(){
  recognition.interimResults=false;
  recognition.continuous=false;
 
- document.getElementById("voiceStatus").textContent=
- "بولنا شروع کریں...";
+ document.getElementById("voiceStatus").textContent="بولنا شروع کریں...";
 
  recognition.onresult=e=>{
-  const text=e.results[0][0].transcript;
+  const spoken=e.results[0][0].transcript;
   const details=document.getElementById("details");
-
-  details.value+=(details.value?" ":"")+text;
-
-  document.getElementById("voiceStatus").textContent=
-   "آواز تحریر میں تبدیل ہوگئی۔";
+  details.value+=(details.value?" ":"")+spoken;
+  document.getElementById("voiceStatus").textContent="آواز تحریر میں تبدیل ہوگئی۔";
  };
 
  recognition.onerror=()=>{
-  document.getElementById("voiceStatus").textContent=
-   "وائس ٹائپنگ مکمل نہ ہوسکی۔";
+  document.getElementById("voiceStatus").textContent="وائس ٹائپنگ مکمل نہ ہوسکی۔";
  };
 
  recognition.onend=()=>{
@@ -661,9 +537,7 @@ function startVoice(){
 }
 
 /* SESSION CHECK */
-
 (async function init(){
-
  const {data,error}=await db.auth.getSession();
 
  if(error){
@@ -675,11 +549,9 @@ function startVoice(){
   currentUser=data.session.user;
   showApp();
  }
-
 })();
 
 db.auth.onAuthStateChange((event,session)=>{
-
  if(event==="SIGNED_IN"&&session){
   currentUser=session.user;
   showApp();
@@ -691,9 +563,7 @@ db.auth.onAuthStateChange((event,session)=>{
   document.getElementById("app").classList.add("hidden");
   document.getElementById("loginBox").classList.remove("hidden");
  }
-
 });
 </script>
-
 </body>
 </html>
