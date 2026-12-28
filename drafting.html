@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legal Drafting | Ali Law Chamber</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3ec;color:#172b40;font-family:Arial,sans-serif;line-height:1.8}
+header{background:#10243a;color:white;text-align:center;padding:22px 12px;border-bottom:4px solid #c7a45b}
+.wrap{max-width:1000px;margin:18px auto;padding:12px}.card{background:white;border-radius:12px;padding:17px;margin-bottom:15px;box-shadow:0 2px 9px #0001}
+h1,h2{margin:0 0 8px}label{display:block;font-weight:bold;margin-top:10px}
+input,select,textarea{width:100%;padding:12px;margin:5px 0;border:1px solid #ccd2d8;border-radius:7px;font-size:16px;font-family:inherit}
+textarea{min-height:100px}button,a.btn{display:inline-block;border:0;border-radius:7px;padding:11px 16px;margin:5px 3px;background:#10243a;color:white;text-decoration:none;font-size:15px;cursor:pointer}
+.gold{background:#b28b43}.green{background:#24734c}.muted{color:#666;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.notice{background:#fff5dc;padding:12px;border-right:4px solid #c7a45b;border-radius:7px}
+#output{min-height:520px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header>
+<h1>ALI LAW CHAMBER</h1>
+<h2>علی لاء چیمبر — قانونی ڈرافٹنگ</h2>
+<div>محمد احمد بلوچ — ایڈووکیٹ ہائی کورٹ | منچن آباد</div>
+</header>
+<main class="wrap">
+<div class="card">
+<a class="btn" href="./index.html">واپس ذاتی مقدمات</a>
+<h2>قانونی مسودہ تیار کریں</h2>
+<p class="muted">فارم پُر کریں، مسودہ تیار کریں، پھر اس میں ترمیم، کاپی یا پرنٹ کریں۔</p>
+</div>
+<div class="card">
+<div class="grid">
+<div><label>ڈرافٹنگ کی قسم</label><select id="kind">
+<option value="civil">سول دعویٰ / دعویٰ برائے ڈیکلریشن</option>
+<option value="injunction">درخواست عارضی حکمِ امتناعی</option>
+<option value="written">جوابِ دعویٰ</option>
+<option value="bail">درخواست ضمانت</option>
+<option value="family">فیملی دعویٰ</option>
+<option value="notice">قانونی نوٹس</option>
+<option value="appeal">اپیل / نظرثانی</option>
+<option value="general">عمومی درخواست</option>
+</select></div>
+<div><label>زبان</label><select id="lang"><option value="ur">اردو</option><option value="en">English</option></select></div>
+<div><label>عدالت / فورم</label><input id="court" placeholder="مثلاً عدالت جناب سول جج، منچن آباد"></div>
+<div><label>مقدمہ نمبر</label><input id="number" placeholder="مثلاً 123/2026"></div>
+<div><label>مدعی / درخواست گزار</label><input id="applicant" placeholder="پورا نام و ولدیت"></div>
+<div><label>مدعا علیہ / فریق مخالف</label><input id="opponent" placeholder="پورا نام و ولدیت"></div>
+<div><label>عنوان / نوعیتِ تنازع</label><input id="subject" placeholder="مثلاً دعویٰ برائے ڈیکلریشن"></div>
+<div><label>متعلقہ قانون / دفعات (تصدیق شدہ)</label><input id="law" placeholder="قانون اور دفعات درج کریں یا خالی چھوڑ دیں"></div>
+</div>
+<label>اہم حقائق — تاریخ وار اور مکمل</label>
+<textarea id="facts" placeholder="واقعات، تاریخیں، دستاویزات اور ہر فریق کا کردار درج کریں۔"></textarea>
+<label>وجوہات / قانونی گراؤنڈز</label>
+<textarea id="grounds" placeholder="ہر گراؤنڈ الگ سطر میں درج کریں۔"></textarea>
+<label>استدعا / مطلوبہ ریلیف</label>
+<textarea id="relief" placeholder="عدالت سے مطلوبہ حکم واضح الفاظ میں درج کریں۔"></textarea>
+<label>دستاویزات / منسلکات</label>
+<textarea id="docs" placeholder="مثلاً رجسٹری، انتقال، نوٹس، ایف آئی آر یا دیگر دستاویزات"></textarea>
+<label>وکیل / دستخط</label>
+<input id="signature" placeholder="وکیل کا نام">
+<button class="gold" onclick="makeDraft()">مسودہ تیار کریں</button>
+<button onclick="clearForm()">فارم صاف کریں</button>
+</div>
+<div class="card">
+<h2>تیار شدہ مسودہ — قابلِ ترمیم</h2>
+<textarea id="output" placeholder="آپ کا مسودہ یہاں ظاہر ہوگا۔"></textarea>
+<button class="green" onclick="copyDraft()">مسودہ کاپی کریں</button>
+<button onclick="printDraft()">پرنٹ / PDF محفوظ کریں</button>
+<button class="gold" onclick="downloadDraft()">TXT فائل ڈاؤن لوڈ کریں</button>
+</div>
+<div class="notice">
+<strong>اہم قانونی نوٹ:</strong> یہ ٹول ابتدائی مسودہ تیار کرتا ہے، حتمی قانونی رائے یا مستند قانون ڈیٹابیس نہیں۔ کوئی فرضی دفعہ، عدالتی نظیر یا حقیقت شامل نہیں کی جاتی۔ عدالت میں پیش کرنے سے پہلے حقائق، قابلِ اطلاق قانون، تازہ ترامیم، نظائر، دائرۂ اختیار اور عدالتی تقاضوں کی تصدیق کریں۔ حساس موکل معلومات غیر محفوظ یا عوامی ڈیوائس پر درج نہ کریں۔
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const val=id=>$(id).value.trim();
+function makeDraft(){
+ const en=val('lang')==='en', kind=val('kind');
+ const court=val('court')||(en?'The Court of Competent Jurisdiction':'جناب عدالت مجاز');
+ const applicant=val('applicant')||(en?'[Applicant/Plaintiff name]':'[نام مدعی/درخواست گزار]');
+ const opponent=val('opponent')||(en?'[Respondent/Defendant name]':'[نام مدعا علیہ/فریق مخالف]');
+ const number=val('number'), law=val('law'), facts=val('facts'), grounds=val('grounds'), relief=val('relief'), docs=val('docs');
+ const sig=val('signature')||(en?'Counsel for the Applicant':'وکیل درخواست گزار');
+ const urTitles={civil:'دعویٰ برائے ڈیکلریشن و دیگر مناسب داد رسی',injunction:'درخواست برائے عارضی حکمِ امتناعی',written:'جوابِ دعویٰ از جانب مدعا علیہ',bail:'درخواست ضمانت',family:'دعویٰ فیملی',notice:'قانونی نوٹس',appeal:'اپیل / نظرثانی',general:'درخواست'};
+ const enTitles={civil:'Suit for Declaration / Consequential Relief',injunction:'Application for Temporary Injunction',written:'Written Statement on behalf of Defendant',bail:'Bail Application',family:'Family Suit',notice:'Legal Notice',appeal:'Appeal / Revision',general:'Application'};
+ const heading=en?enTitles[kind]:urTitles[kind];
+ let draft='';
+ if(en){
+ draft=court+'\n\n'+(number?'Case No. '+number+'\n':'')+applicant+'\nVersus\n'+opponent+'\n\n'+heading+'\n\nRespectfully Sheweth:\n\n1. Facts:\n'+(facts||'[Insert complete facts in chronological order.]')+'\n\n2. Grounds:\n'+(grounds||'[Set out each legally sustainable ground separately.]')+'\n\nApplicable law (verify before use): '+(law||'[Insert verified provisions, if applicable.]')+'\n\nDocuments relied upon:\n'+(docs||'[List documents and annexures.]')+'\n\nPRAYER\nIt is respectfully prayed that this Honourable Court may be pleased to:\n'+(relief||'[Specify the exact relief sought.]')+'\n\nAny other relief deemed just and proper may also be granted.\n\n'+sig+'\nDate: [          ]';
+ }else{
+ draft=court+'\n\n'+(number?'مقدمہ نمبر: '+number+'\n':'')+applicant+'\nبنام\n'+opponent+'\n\n'+heading+'\n\nباادب عرض ہے کہ:\n\n1۔ حقائقِ مقدمہ:\n'+(facts||'[تمام حقائق تاریخ وار، واضح اور مکمل درج کریں۔]')+'\n\n2۔ وجوہات / قانونی گراؤنڈز:\n'+(grounds||'[ہر قانونی گراؤنڈ الگ نمبر کے ساتھ درج کریں۔]')+'\n\nمتعلقہ قانون / دفعات (تصدیق طلب): '+(law||'[صرف مستند اور قابلِ اطلاق قانونی دفعات درج کریں۔]')+'\n\nمنسلکہ دستاویزات:\n'+(docs||'[تمام متعلقہ دستاویزات کی فہرست درج کریں۔]')+'\n\nاستدعا:\nلہٰذا مؤدبانہ استدعا ہے کہ معزز عدالت سے گزارش ہے کہ:\n'+(relief||'[مطلوبہ ریلیف واضح اور قانونی انداز میں درج کریں۔]')+'\n\nنیز کوئی دیگر مناسب داد رسی بھی عطا فرمائی جائے۔\n\n'+sig+'\nتاریخ: [          ]';
+ }
+ $('output').value=draft;
+}
+function clearForm(){['court','number','applicant','opponent','subject','law','facts','grounds','relief','docs','signature','output'].forEach(id=>$(id).value='');}
+async function copyDraft(){
+ if(!val('output')){alert('پہلے مسودہ تیار کریں۔');return;}
+ try{await navigator.clipboard.writeText($('output').value);alert('مسودہ کاپی ہوگیا۔')}
+ catch(e){$('output').select();document.execCommand('copy');alert('مسودہ کاپی ہوگیا۔')}
+}
+function printDraft(){
+ if(!val('output')){alert('پہلے مسودہ تیار کریں۔');return;}
+ const w=window.open('','_blank');if(!w){alert('براہ کرم پاپ اَپ کی اجازت دیں۔');return;}
+ const safe=$('output').value.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+ w.document.write('<html lang="ur" dir="rtl"><meta charset="utf-8"><title>Legal Draft</title><style>body{font-family:serif;white-space:pre-wrap;line-height:2;padding:30px;font-size:17px}</style><body>'+safe+'</body></html>');
+ w.document.close();w.focus();w.print();
+}
+function downloadDraft(){
+ if(!val('output')){alert('پہلے مسودہ تیار کریں۔');return;}
+ const a=document.createElement('a'),u=URL.createObjectURL(new Blob(['\ufeff'+$('output').value],{type:'text/plain;charset=utf-8'}));
+ a.href=u;a.download='Ali-Law-Chamber-Draft.txt';a.click();URL.revokeObjectURL(u);
+}
+</script>
+</body>
+</html>
