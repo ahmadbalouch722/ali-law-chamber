@@ -1,150 +1,167 @@
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Muhammad Ahmad Balouch | Advocate High Court | Ali Law Chamber</title>
-  <meta name="description" content="Ali Law Chamber, Minchinabad — قانونی رہنمائی اور خدمات: سول مقدمات، جائیداد کے تنازعات، اراضی و ریونیو معاملات اور قانونی دستاویزات۔">
-  <meta name="keywords" content="Ali Law Chamber, Muhammad Ahmad Balouch, Advocate High Court, Property Lawyer Minchinabad, Civil Lawyer Minchinabad, Revenue Law Minchinabad">
-  <meta name="author" content="Ali Law Chamber">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://ahmadbalouch722.github.io/ali-law-chamber/">
-  <meta name="theme-color" content="#10243a">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root{--navy:#10243a;--gold:#c7a45b;--cream:#f6f3ec;--ink:#172536;--muted:#617080;--white:#fff;--line:#e6e0d5}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"Noto Nastaliq Urdu",serif;line-height:2}
-    body.en{font-family:Inter,Arial,sans-serif;line-height:1.75;direction:ltr}
-    a{color:inherit;text-decoration:none}.wrap{width:min(1100px,92%);margin:auto}
-    header{background:var(--navy);color:white;border-bottom:4px solid var(--gold);position:sticky;top:0;z-index:10}
-    .top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0}
-    .brand{font-family:Inter,Arial,sans-serif;font-weight:800;letter-spacing:.4px;line-height:1.35}
-    .brand small{display:block;color:#e5d2a5;font-size:12px;font-weight:500}
-    nav{display:flex;flex-wrap:wrap;gap:14px;font-size:13px}
-    nav a{color:#f6f3ec}.navtools{display:flex;align-items:center;gap:8px}
-    button,.btn{border:1px solid var(--gold);background:var(--gold);color:#15283c;padding:8px 13px;border-radius:7px;font:600 13px Inter,Arial,sans-serif;cursor:pointer}
-    .hero{background:linear-gradient(120deg,#10243a,#1c3b57);color:white;padding:68px 0 58px;text-align:center}
-    .eyebrow{color:#e6ce98;font-family:Inter,Arial,sans-serif;font-size:12px;letter-spacing:1.5px}
-    h1{font-size:clamp(27px,5vw,44px);line-height:1.5;margin:10px 0;color:white}
-    .hero p{max-width:760px;margin:12px auto 22px;color:#e7edf3;font-size:16px}
-    .hero .btn{display:inline-block;margin:5px}
-    .btn.outline{background:transparent;color:white}
-    section{padding:52px 0;scroll-margin-top:90px}
-    .section-head{text-align:center;margin-bottom:26px}
-    .section-head h2{color:var(--navy);font-size:clamp(23px,3vw,31px);margin:0 0 8px}
-    .section-head p{color:var(--muted);margin:0}
-    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-    .card{background:white;border:1px solid var(--line);border-radius:13px;padding:22px;box-shadow:0 7px 22px #10243a0b}
-    .card h3{color:var(--navy);margin:0 0 8px;font-size:20px}
-    .card p{margin:0;color:#4d5b68;font-size:15px}
-    .tag{display:inline-block;color:#765b25;background:#f5eddb;border-radius:20px;padding:2px 10px;font:600 11px Inter,Arial,sans-serif;margin-bottom:10px}
-    .about{background:#fff}
-    .aboutbox{max-width:850px;margin:auto;text-align:center}
-    .aboutbox h2{color:var(--navy)}
-    .notice{background:#fff9ed;border-right:4px solid var(--gold);padding:15px 18px;border-radius:8px;color:#5c4a27;margin-top:20px;font-size:14px}
-    body.en .notice{border-right:0;border-left:4px solid var(--gold)}
-    .contact{background:var(--navy);color:white;text-align:center}
-    .contact h2{color:white}.contact p{color:#e0e7ee}
-    footer{background:#0b1a2a;color:#cbd4de;text-align:center;padding:18px;font:12px Inter,Arial,sans-serif}
-    .small{font-size:12px;color:var(--muted)}
-    @media(max-width:760px){.top{align-items:flex-start;flex-wrap:wrap}.top nav{order:3;width:100%;gap:8px 12px}.grid{grid-template-columns:1fr}.hero{padding:48px 0}.brand{font-size:14px}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALI LAW CHAMBER | علی لاء چیمبر</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3ec;color:#172b40;font-family:Arial,sans-serif;line-height:1.7}
+header{background:#10243a;color:#fff;text-align:center;padding:25px 12px;border-bottom:4px solid #c7a45b}
+header h1{margin:0;font-size:28px}header h2{margin:3px;font-size:21px;color:#e5d4ad}header p{margin:3px}
+.container{max-width:950px;margin:20px auto;padding:12px}.card{background:#fff;padding:18px;margin-bottom:16px;border-radius:12px;box-shadow:0 2px 9px #00000012}
+h2{font-size:20px;color:#10243a;margin-top:0}.brandline{color:#c7a45b;font-weight:bold}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 12px;border:1px solid #ccd2d8;border-radius:7px;font-size:16px;background:#fff}
+textarea{min-height:90px}button{border:0;border-radius:7px;padding:11px 16px;margin:4px;background:#10243a;color:#fff;font-size:15px;cursor:pointer}
+button:disabled{opacity:.5}.gold{background:#b28b43}.red{background:#a52e2e}.green{background:#24734c}
+.case,.library-item{border:1px solid #ddd;border-right:4px solid #c7a45b;padding:13px;margin:12px 0;border-radius:8px;overflow-wrap:anywhere}
+.small{color:#666;font-size:13px}.hidden{display:none!important}#message{padding:10px;border-radius:7px;margin:8px 0;overflow-wrap:anywhere}
+.stats{background:#f6f3ec;padding:12px;border-radius:8px;margin:10px 0;font-weight:bold}label{font-weight:bold}
+.nav{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}.nav button{flex:1;min-width:130px}
+.section{display:none}.section.active{display:block}.actions{display:flex;flex-wrap:wrap;gap:5px}
+a{color:#145a87}
+</style>
 </head>
 <body>
 <header>
-  <div class="wrap top">
-    <div class="brand">ALI LAW CHAMBER<small>MUHAMMAD AHMAD BALOUCH · ADVOCATE HIGH COURT</small></div>
-    <nav aria-label="Main navigation">
-      <a href="#home" data-ur="ہوم" data-en="Home">ہوم</a>
-      <a href="#property" data-ur="جائیداد" data-en="Property">جائیداد</a>
-      <a href="#civil" data-ur="سول مقدمات" data-en="Civil">سول مقدمات</a>
-      <a href="#revenue" data-ur="ریونیو" data-en="Revenue">ریونیو</a>
-      <a href="#profile" data-ur="تعارف" data-en="Profile">تعارف</a>
-    </nav>
-    <div class="navtools"><button id="langBtn" type="button">English</button></div>
-  </div>
+  <h1>ALI LAW CHAMBER</h1><h2>علی لاء چیمبر</h2>
+  <p><b>MUHAMMAD AHMAD BALOUCH</b></p><p>محمد احمد بلوچ — ایڈووکیٹ ہائی کورٹ</p>
+  <p>MINCHINABAD, PUNJAB | منچن آباد، پنجاب</p>
+  <p class="brandline">ALI LEGAL RESEARCH &amp; LAW LIBRARY</p>
+  <p>علی قانونی تحقیق و لاء لائبریری</p>
+  <p>ذاتی و نجی قانونی ریکارڈ — صرف ذاتی استعمال کے لیے</p>
 </header>
+<div class="container">
+<div class="card" id="homePublic"><div class="brandline">MINCHINABAD · DISTRICT BAHAWALNAGAR · PUNJAB</div><h1>علی لاء چیمبر</h1><h2>محمد احمد بلوچ — ایڈووکیٹ ہائی کورٹ</h2><p>سول، جائیداد اور اراضی و ریونیو معاملات میں قانونی رہنمائی اور پیشہ ورانہ خدمات۔</p><div class="nav"><a href="#homePublic">ہوم</a><a href="#servicesPublic">قانونی خدمات</a><a href="#profilePublic">تعارف</a><a href="#loginBox">ذاتی پورٹل</a></div></div>
+<div class="card" id="servicesPublic"><h2>قانونی خدمات</h2><p><b>جائیداد کے تنازعات:</b> ملکیت، قبضہ، معاہدہ بیع، مخصوص تکمیل، اعلانِ حق اور حکمِ امتناعی۔</p><p><b>سول مقدمات:</b> دعویٰ، جوابِ دعویٰ، شہادت، عبوری ریلیف، ڈگری پر عمل درآمد، اپیل اور نظرِ ثانی۔</p><p><b>اراضی و ریونیو:</b> انتقال، فرد، جمع بندی، تقسیمِ اراضی، حدبراری اور ریکارڈِ حقوق۔</p><p><b>قانونی ڈرافٹنگ:</b> قانونی نوٹس، درخواستیں، معاہدات، جوابات اور عدالتی دستاویزات۔</p></div>
+<div class="card" id="profilePublic"><h2>وکیل کا تعارف</h2><p><b>Muhammad Ahmad Balouch — Advocate High Court</b></p><p>علی لاء چیمبر، منچن آباد میں قانونی تحقیق، ذمہ دارانہ رہنمائی اور متعلقہ قانونی امور میں معاونت فراہم کرنے کا مقصد رکھتا ہے۔ ہر معاملے کا جائزہ دستیاب حقائق، دستاویزات اور قابلِ اطلاق قانون کی روشنی میں لیا جاتا ہے۔</p><p class="small">اہم وضاحت: ویب سائٹ کی معلومات عمومی قانونی آگاہی کے لیے ہیں، حتمی قانونی رائے یا کامیابی کی ضمانت نہیں۔</p></div>
+<div id="message" class="hidden"></div>
+<div class="card" id="loginBox">
+<h2>ذاتی اکاؤنٹ لاگ اِن</h2>
+<label>ای میل</label><input type="email" id="email" placeholder="اپنی ای میل درج کریں">
+<label>پاس ورڈ</label><input type="password" id="password" placeholder="پاس ورڈ">
+<button onclick="login()">لاگ اِن</button><button class="gold" onclick="signup()">نیا اکاؤنٹ بنائیں</button>
+<p class="small">اپنے ذاتی اکاؤنٹ سے لاگ اِن کریں۔</p>
+</div>
+<div id="app" class="hidden">
+<div class="nav">
+<button onclick="showSection('casesSection')">میرے مقدمات</button>
+<button class="gold" onclick="showSection('librarySection')">ذاتی لاء لائبریری</button>
+<button onclick="showSection('backupSection')">بیک اَپ / بحالی</button>
+<button onclick="showSection('draftSection')">قانونی ڈرافٹنگ</button>
+<button onclick="showSection('causeSection')">کاز لسٹ</button>
+</div>
 
-<main>
-  <div class="hero" id="home">
-    <div class="wrap">
-      <div class="eyebrow">MINCHINABAD · DISTRICT BAHAWALNAGAR · PUNJAB</div>
-      <h1 data-ur="علی لاء چیمبر" data-en="Ali Law Chamber">علی لاء چیمبر</h1>
-      <p data-ur="محمد احمد بلوچ — ایڈووکیٹ ہائی کورٹ۔ سول، جائیداد اور اراضی و ریونیو معاملات میں قانونی رہنمائی اور پیشہ ورانہ خدمات۔" data-en="Muhammad Ahmad Balouch — Advocate High Court. Legal guidance and professional services in civil, property, land and revenue matters.">محمد احمد بلوچ — ایڈووکیٹ ہائی کورٹ۔ سول، جائیداد اور اراضی و ریونیو معاملات میں قانونی رہنمائی اور پیشہ ورانہ خدمات۔</p>
-      <a class="btn" href="#services" data-ur="قانونی خدمات دیکھیں" data-en="Explore Legal Services">قانونی خدمات دیکھیں</a>
-      <a class="btn outline" href="#profile" data-ur="چیمبر کا تعارف" data-en="About the Chamber">چیمبر کا تعارف</a>
-    </div>
-  </div>
+<section id="casesSection" class="section active">
+<div class="card">
+<h2 id="formHeading">مقدمہ درج کریں</h2>
+<label>مقدمہ نمبر</label><input id="case_number" placeholder="مثلاً 123/2006">
+<label>فریقین کے نام</label><input id="parties" placeholder="مثلاً احمد بنام محمد">
+<label>مقدمے کا عنوان</label><input id="title" placeholder="مقدمے کا عنوان">
+<label>عدالت کا نام</label><input id="court" placeholder="عدالت کا نام">
+<label>اگلی تاریخِ پیشی</label><input type="date" id="next_hearing_date">
+<label>مقدمے کی کیفیت</label><select id="status"><option>زیر سماعت</option><option>فیصلہ شدہ</option><option>داخل دفتر</option><option>اپیل میں</option><option>دیگر</option></select>
+<label>PDF کا لنک</label><input id="pdf_url" placeholder="PDF لنک اگر موجود ہو">
+<label>تفصیلات / اہم نوٹس</label><textarea id="details" placeholder="مقدمے کی تفصیلات درج کریں"></textarea>
+<button class="gold" onclick="startVoice()">🎙 اردو وائس ٹائپنگ</button><p id="voiceStatus" class="small"></p>
+<button class="green" onclick="saveCase()" id="saveBtn">مقدمہ محفوظ کریں</button><button onclick="clearForm()">نیا اندراج</button>
+</div>
+<div class="card"><h2>میرے مقدمات</h2>
+<input id="search" placeholder="مقدمہ نمبر، فریقین یا عدالت تلاش کریں" oninput="renderCases()">
+<button onclick="loadCases()">ریکارڈ تازہ کریں</button><div class="stats" id="count">کل مقدمات: 0</div><label>تاریخ کے مطابق فلٹر</label><select id="dateFilter" onchange="renderCases()"><option value="all">تمام مقدمات</option><option value="today">آج کی پیشی</option><option value="upcoming">آئندہ تاریخیں</option><option value="overdue">گزری ہوئی تاریخیں</option></select><label>کیفیت کے مطابق فلٹر</label><select id="statusFilter" onchange="renderCases()"><option value="all">تمام کیفیات</option><option>زیر سماعت</option><option>فیصلہ شدہ</option><option>داخل دفتر</option><option>اپیل میں</option><option>دیگر</option></select><button class="gold" onclick="exportCSV()">CSV ایکسپورٹ</button><button onclick="window.print()">پرنٹ</button><div id="caseList">ریکارڈ لوڈ ہو رہا ہے...</div>
+</div>
+</section>
 
-  <section id="services">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 data-ur="قانونی خدمات" data-en="Legal Services">قانونی خدمات</h2>
-        <p data-ur="قانونی معاملات کی نوعیت کے مطابق رہنمائی اور دستاویزی معاونت۔" data-en="Guidance and documentation support according to the nature of the legal matter.">قانونی معاملات کی نوعیت کے مطابق رہنمائی اور دستاویزی معاونت۔</p>
-      </div>
-      <div class="grid">
-        <article class="card" id="property">
-          <span class="tag">PROPERTY LAW</span>
-          <h3 data-ur="جائیداد کے تنازعات" data-en="Property Law & Disputes">جائیداد کے تنازعات</h3>
-          <p data-ur="ملکیت، قبضہ، معاہدہ بیع، مخصوص تکمیل، اعلانِ حق، مستقل و عارضی حکمِ امتناعی اور جائیداد سے متعلق دیگر سول تنازعات میں قانونی رہنمائی۔" data-en="Legal guidance in ownership, possession, sale agreements, specific performance, declaration, permanent and temporary injunctions, and related civil property disputes.">ملکیت، قبضہ، معاہدہ بیع، مخصوص تکمیل، اعلانِ حق، مستقل و عارضی حکمِ امتناعی اور جائیداد سے متعلق دیگر سول تنازعات میں قانونی رہنمائی۔</p>
-        </article>
-        <article class="card" id="civil">
-          <span class="tag">CIVIL LITIGATION</span>
-          <h3 data-ur="سول مقدمات" data-en="Civil Litigation">سول مقدمات</h3>
-          <p data-ur="دعویٰ، جوابِ دعویٰ، درخواستیں، شہادت، عبوری ریلیف، ڈگری پر عمل درآمد، اپیل اور نظرِ ثانی سے متعلق قانونی معاونت۔" data-en="Assistance with plaints, written statements, applications, evidence, interim relief, execution of decrees, appeals and reviews.">دعویٰ، جوابِ دعویٰ، درخواستیں، شہادت، عبوری ریلیف، ڈگری پر عمل درآمد، اپیل اور نظرِ ثانی سے متعلق قانونی معاونت۔</p>
-        </article>
-        <article class="card" id="revenue">
-          <span class="tag">LAND & REVENUE</span>
-          <h3 data-ur="اراضی و ریونیو معاملات" data-en="Land & Revenue Matters">اراضی و ریونیو معاملات</h3>
-          <p data-ur="انتقال، فرد، جمع بندی، تقسیمِ اراضی، حدبراری، ریکارڈِ حقوق اور ریونیو کارروائیوں سے متعلق قانونی رہنمائی۔" data-en="Guidance regarding mutations, fards, jamabandi, partition, demarcation, record of rights and revenue proceedings.">انتقال، فرد، جمع بندی، تقسیمِ اراضی، حدبراری، ریکارڈِ حقوق اور ریونیو کارروائیوں سے متعلق قانونی رہنمائی۔</p>
-        </article>
-        <article class="card">
-          <span class="tag">LEGAL DOCUMENTATION</span>
-          <h3 data-ur="قانونی ڈرافٹنگ و دستاویزات" data-en="Legal Drafting & Documentation">قانونی ڈرافٹنگ و دستاویزات</h3>
-          <p data-ur="قانونی نوٹس، درخواستیں، معاہدات، جوابات اور عدالتی کارروائی کے لیے متعلقہ قانونی دستاویزات کی تیاری۔" data-en="Preparation of legal notices, applications, agreements, replies and relevant documents for legal proceedings.">قانونی نوٹس، درخواستیں، معاہدات، جوابات اور عدالتی کارروائی کے لیے متعلقہ قانونی دستاویزات کی تیاری۔</p>
-        </article>
-      </div>
-    </div>
-  </section>
+<section id="librarySection" class="section">
+<div class="card">
+<h2>ALI LEGAL RESEARCH &amp; LAW LIBRARY</h2>
+<h2>علی قانونی تحقیق و لاء لائبریری</h2>
+<p class="small">یہ لائبریری اس براؤزر/ڈیوائس میں ذاتی طور پر محفوظ ہوگی۔ مقدمات کے Supabase ریکارڈ سے الگ ہے۔</p>
+<label>قانونی مواد کی قسم</label>
+<select id="libCategory"><option>قانون / ایکٹ</option><option>عدالتی فیصلہ</option><option>قانونی نوٹ</option><option>درخواست / ڈرافٹ</option><option>دیگر</option></select>
+<label>قانون / کیس کا نام</label><input id="libTitle" placeholder="مثلاً Code of Civil Procedure, 1908">
+<label>دفعہ / آرٹیکل / حوالہ</label><input id="libRef" placeholder="مثلاً Order VII Rule 11 CPC / PLD 2025 SC 1">
+<label>PDF لنک</label><input id="libPdf" placeholder="محفوظ PDF کا لنک (اختیاری)">
+<label>خلاصہ / ذاتی نوٹس</label><textarea id="libNotes" placeholder="اپنے قانونی نوٹس درج کریں"></textarea>
+<button class="green" onclick="saveLibraryItem()">لائبریری میں محفوظ کریں</button>
+<button class="gold" onclick="exportLibrary()">لائبریری بیک اَپ ڈاؤن لوڈ</button>
+<label>لائبریری میں تلاش</label><input id="libSearch" oninput="renderLibrary()" placeholder="قانون، دفعہ، کیس حوالہ یا نوٹ تلاش کریں">
+<div id="libraryList"></div>
+<label>پرانا لائبریری بیک اَپ بحال کریں</label><input type="file" id="libBackupFile" accept=".json,application/json">
+<button onclick="restoreLibrary()">لائبریری بیک اَپ بحال کریں</button>
+</div>
+<div class="card"><b>تجویز کردہ قانونی مجموعہ</b><p>CPC، CrPC، PPC، Qanun-e-Shahadat Order، آئینِ پاکستان، PLD، SCMR، YLR، CLC اور MLD۔</p><p class="small">قانونی متن یا عدالتی فیصلے کی اصل اور تازہ نقل شامل کرتے وقت سرکاری/مستند ماخذ سے تصدیق کریں۔</p></div>
+</section>
 
-  <section class="about" id="profile">
-    <div class="wrap aboutbox">
-      <div class="section-head">
-        <h2 data-ur="وکیل کا تعارف" data-en="Advocate Profile">وکیل کا تعارف</h2>
-      </div>
-      <h2>Muhammad Ahmad Balouch</h2>
-      <p data-ur="ایڈووکیٹ ہائی کورٹ" data-en="Advocate High Court">ایڈووکیٹ ہائی کورٹ</p>
-      <p data-ur="علی لاء چیمبر، منچن آباد میں قانونی تحقیق، ذمہ دارانہ رہنمائی اور متعلقہ قانونی امور میں معاونت فراہم کرنے کا مقصد رکھتا ہے۔ ہر معاملے کا جائزہ دستیاب حقائق، دستاویزات اور قابلِ اطلاق قانون کی روشنی میں لیا جاتا ہے۔" data-en="Ali Law Chamber, Minchinabad aims to provide legal research, responsible guidance and assistance in relevant legal matters. Each matter is considered in light of the available facts, documents and applicable law.">علی لاء چیمبر، منچن آباد میں قانونی تحقیق، ذمہ دارانہ رہنمائی اور متعلقہ قانونی امور میں معاونت فراہم کرنے کا مقصد رکھتا ہے۔ ہر معاملے کا جائزہ دستیاب حقائق، دستاویزات اور قابلِ اطلاق قانون کی روشنی میں لیا جاتا ہے۔</p>
-      <div class="notice" data-ur="اہم وضاحت: اس ویب سائٹ پر دی گئی معلومات عمومی قانونی آگاہی کے لیے ہیں۔ یہ کسی مخصوص معاملے میں حتمی قانونی رائے یا کامیابی کی ضمانت نہیں۔ باقاعدہ مشورے کے لیے متعلقہ حقائق اور دستاویزات کا جائزہ ضروری ہے۔" data-en="Notice: Information on this website is for general legal awareness. It is not a final legal opinion on a specific matter and does not guarantee an outcome. A proper consultation requires review of the relevant facts and documents.">اہم وضاحت: اس ویب سائٹ پر دی گئی معلومات عمومی قانونی آگاہی کے لیے ہیں۔ یہ کسی مخصوص معاملے میں حتمی قانونی رائے یا کامیابی کی ضمانت نہیں۔ باقاعدہ مشورے کے لیے متعلقہ حقائق اور دستاویزات کا جائزہ ضروری ہے۔</div>
-    </div>
-  </section>
+<section id="draftSection" class="section">
+<div class="card"><h2>قانونی ڈرافٹنگ ورک اسپیس</h2><p class="small">یہ ابتدائی مسودہ سازی کا ٹول ہے۔ حتمی استعمال سے پہلے حقائق، قانون اور حوالہ جات کی جانچ ضروری ہے۔</p>
+<label>دستاویز کی قسم</label><select id="draftType"><option>دعویٰ برائے اعلانِ حق</option><option>دعویٰ برائے مستقل حکمِ امتناعی</option><option>دعویٰ برائے مخصوص تکمیل</option><option>جوابِ دعویٰ</option><option>درخواست برائے عارضی حکمِ امتناعی</option><option>درخواست / متفرق درخواست</option><option>قانونی نوٹس</option><option>اپیل / نظرِ ثانی</option><option>خاندانی مقدمہ</option><option>دیگر</option></select>
+<label>عدالت / متعلقہ فورم</label><input id="draftCourt" placeholder="عدالت کا نام">
+<label>فریقین / عنوان</label><input id="draftParties" placeholder="مثلاً احمد بنام محمد">
+<label>اہم حقائق اور مطلوبہ ریلیف</label><textarea id="draftFacts" rows="7" placeholder="حقائق، تاریخیں، دستاویزات اور مطلوبہ ریلیف درج کریں"></textarea>
+<label>تیار شدہ مسودہ</label><textarea id="draftOutput" rows="12" placeholder="یہاں اپنا مسودہ لکھیں یا تیار شدہ متن محفوظ کریں"></textarea>
+<button class="gold" onclick="makeDraftTemplate()">ابتدائی خاکہ بنائیں</button><button class="green" onclick="saveDraft()">مسودہ محفوظ کریں</button><button onclick="copyDraft()">متن کاپی کریں</button><button onclick="downloadDraft()">TXT ڈاؤن لوڈ</button><div id="draftSavedList"></div></div></section>
+<section id="causeSection" class="section">
+<div class="card"><h2>منچن آباد کاز لسٹ — ذاتی ریکارڈ</h2><p class="small">یہاں عدالت کی جاری کردہ کاز لسٹ سے اندراج دستی طور پر کریں یا متن پیسٹ کریں۔ یہ سرکاری پورٹل سے خودکار/براہِ راست فیڈ نہیں ہے؛ تاریخ اور عدالت اصل سرکاری فہرست سے لازماً تصدیق کریں۔</p>
+<label>تاریخ</label><input type="date" id="causeDate"><label>عدالت</label><input id="causeCourt" placeholder="مثلاً سول جج منچن آباد"><label>مقدمہ نمبر / فریقین</label><input id="causeCase" placeholder="مقدمہ نمبر اور فریقین"><label>وقت / کمرہ / نوٹس</label><input id="causeNote" placeholder="اختیاری تفصیل"><button class="green" onclick="saveCause()">کاز لسٹ میں شامل کریں</button><label>تلاش</label><input id="causeSearch" oninput="renderCauses()" placeholder="مقدمہ، عدالت یا تاریخ تلاش کریں"><div id="causeList"></div><button class="gold" onclick="exportCauses()">کاز لسٹ بیک اَپ</button></div></section>
+<section id="backupSection" class="section">
+<div class="card"><h2>پرانے مقدمات کی بحالی</h2>
+<p>اپنی پرانی JSON بیک اَپ فائل منتخب کریں اور بحالی کا بٹن دبائیں۔ موجودہ مقدمات حذف نہیں ہوں گے۔</p>
+<input type="file" id="backupFile" accept=".json,application/json">
+<button class="gold" onclick="restoreBackup()" id="restoreBtn">پرانے مقدمات بحال کریں</button><p id="restoreProgress" class="small"></p>
+</div>
+<div class="card"><h2>مقدمات کا بیک اَپ</h2><button class="green" onclick="exportBackup()">تمام مقدمات کا بیک اَپ ڈاؤن لوڈ کریں</button><p class="small">اپنے ریکارڈ کی JSON فائل محفوظ رکھیں۔</p></div>
+<div class="card"><button class="red" onclick="logout()">لاگ آؤٹ</button></div>
+</section>
+<div class="card"><button class="red" onclick="logout()">لاگ آؤٹ</button></div>
+</div>
+</div>
 
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <h2 data-ur="علی لاء چیمبر" data-en="Ali Law Chamber">علی لاء چیمبر</h2>
-      <p data-ur="منچن آباد، ضلع بہاولنگر، پنجاب، پاکستان" data-en="Minchinabad, District Bahawalnagar, Punjab, Pakistan">منچن آباد، ضلع بہاولنگر، پنجاب، پاکستان</p>
-      <p data-ur="قانونی معلومات • ذمہ دارانہ رہنمائی" data-en="Legal Information • Responsible Guidance">قانونی معلومات • ذمہ دارانہ رہنمائی</p>
-    </div>
-  </section>
-</main>
-
-<footer>© <span id="year"></span> ALI LAW CHAMBER · MINCHINABAD. All rights reserved.</footer>
 <script>
-  const langBtn=document.getElementById('langBtn');
-  let currentLang='ur';
-  function setLanguage(lang){
-    currentLang=lang;
-    document.documentElement.lang=lang;
-    document.documentElement.dir=lang==='ur'?'rtl':'ltr';
-    document.body.classList.toggle('en',lang==='en');
-    document.querySelectorAll('[data-ur][data-en]').forEach(el=>{el.textContent=el.dataset[lang];});
-    document.querySelectorAll('nav a').forEach(el=>{el.textContent=el.dataset[lang];});
-    langBtn.textContent=lang==='ur'?'English':'اردو';
-  }
-  langBtn.addEventListener('click',()=>setLanguage(currentLang==='ur'?'en':'ur'));
-  document.getElementById('year').textContent=new Date().getFullYear();
+"use strict";
+/* Existing Supabase project settings — do not replace with a secret key */
+const SUPABASE_URL="https://vbwtbfqzwazobgoczfgo.supabase.co";
+const SUPABASE_KEY="sb_publishable_PTP_jcTTa5IhhX3DQikhnQ_oohu1qPv";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let cases=[],editingId=null,currentUser=null,loading=false;
+const LIB_KEY="ali_law_chamber_private_library_v1";
+function message(text,error=false){const b=document.getElementById("message");b.textContent=text;b.style.background=error?"#fce5e5":"#e0f2e6";b.style.color=error?"#922":"#185c37";b.classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}
+function showSection(id){document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active");if(id==="librarySection")renderLibrary();if(id==="draftSection")renderDrafts();if(id==="causeSection")renderCauses();}
+async function signup(){const email=document.getElementById("email").value.trim(),password=document.getElementById("password").value;if(!email||password.length<6){message("درست ای میل اور کم از کم 6 حروف کا پاس ورڈ درج کریں۔",true);return;}const {error}=await db.auth.signUp({email,password});if(error)message(error.message,true);else message("اکاؤنٹ بنانے کی درخواست مکمل ہوگئی۔ ای میل تصدیق درکار ہو تو Inbox چیک کریں۔");}
+async function login(){const email=document.getElementById("email").value.trim(),password=document.getElementById("password").value;if(!email||!password){message("ای میل اور پاس ورڈ درج کریں۔",true);return;}const {data,error}=await db.auth.signInWithPassword({email,password});if(error){message(error.message,true);return;}currentUser=data.user;showApp();}
+function showApp(){document.getElementById("loginBox").classList.add("hidden");document.getElementById("app").classList.remove("hidden");loadCases();}
+async function logout(){await db.auth.signOut();currentUser=null;cases=[];editingId=null;document.getElementById("app").classList.add("hidden");document.getElementById("loginBox").classList.remove("hidden");message("آپ لاگ آؤٹ ہوگئے ہیں۔");}
+async function loadCases(){if(!currentUser)return;document.getElementById("caseList").textContent="ریکارڈ لوڈ ہو رہا ہے...";const {data,error}=await db.from("my_cases").select("*").order("created_at",{ascending:false});if(error){message("ریکارڈ لوڈ نہیں ہوا: "+error.message,true);return;}cases=data||[];renderCases();}
+function clearForm(){editingId=null;["case_number","parties","title","court","next_hearing_date","pdf_url","details"].forEach(id=>document.getElementById(id).value="");document.getElementById("status").value="زیر سماعت";document.getElementById("saveBtn").textContent="مقدمہ محفوظ کریں";document.getElementById("formHeading").textContent="مقدمہ درج کریں";}
+async function saveCase(){if(!currentUser){message("براہ کرم لاگ اِن کریں۔",true);return;}if(loading)return;const r={user_id:currentUser.id,case_number:case_number.value.trim(),parties:parties.value.trim(),title:title.value.trim(),court:court.value.trim(),next_hearing_date:next_hearing_date.value||null,status:status.value,pdf_url:pdf_url.value.trim(),details:details.value.trim()};if(!r.case_number||!r.parties){message("مقدمہ نمبر اور فریقین کے نام ضروری ہیں۔",true);return;}loading=true;saveBtn.disabled=true;let result=editingId?await db.from("my_cases").update(r).eq("id",editingId).eq("user_id",currentUser.id):await db.from("my_cases").insert(r);loading=false;saveBtn.disabled=false;if(result.error){message("محفوظ نہیں ہوا: "+result.error.message,true);return;}message(editingId?"مقدمے میں ترمیم محفوظ ہوگئی۔":"نیا مقدمہ محفوظ ہوگیا۔");clearForm();loadCases();}
+function renderCases(){const q=(document.getElementById("search").value||"").toLowerCase().trim(),df=document.getElementById("dateFilter")?.value||"all",sf=document.getElementById("statusFilter")?.value||"all",today=new Date().toISOString().slice(0,10),filtered=cases.filter(c=>[c.case_number,c.parties,c.title,c.court,c.status,c.details].some(v=>(v||"").toLowerCase().includes(q))&&(sf==="all"||c.status===sf)&& (df==="all"||(df==="today"&&c.next_hearing_date===today)||(df==="upcoming"&&c.next_hearing_date>today)||(df==="overdue"&&c.next_hearing_date&&c.next_hearing_date<today&&c.status!=="فیصلہ شدہ")));document.getElementById("count").textContent="کل مقدمات: "+cases.length+" | تلاش کے نتائج: "+filtered.length;const list=document.getElementById("caseList");list.innerHTML="";if(!filtered.length){list.textContent="کوئی مقدمہ موجود نہیں۔";return;}filtered.forEach(c=>{const d=document.createElement("div");d.className="case";const h=document.createElement("h3");h.textContent=c.case_number||"بغیر نمبر مقدمہ";d.appendChild(h);function line(k,v){if(v){const p=document.createElement("p");p.textContent=k+": "+v;d.appendChild(p);}}line("فریقین",c.parties);line("عنوان",c.title);line("عدالت",c.court);line("اگلی تاریخ",c.next_hearing_date);line("کیفیت",c.status);line("تفصیلات",c.details);if(c.pdf_url){try{const u=new URL(c.pdf_url);if(["https:","http:"].includes(u.protocol)){const a=document.createElement("a");a.href=u.href;a.target="_blank";a.rel="noopener";a.textContent="PDF کھولیں";d.appendChild(a);}}catch(e){}}const e=document.createElement("button");e.textContent="ترمیم";e.onclick=()=>editCase(c.id);d.appendChild(e);const x=document.createElement("button");x.className="red";x.textContent="حذف کریں";x.onclick=()=>deleteCase(c.id);d.appendChild(x);list.appendChild(d);});}
+function editCase(id){const c=cases.find(x=>String(x.id)===String(id));if(!c)return;editingId=c.id;["case_number","parties","title","court","next_hearing_date","pdf_url","details"].forEach(k=>document.getElementById(k).value=c[k]||"");status.value=c.status||"زیر سماعت";saveBtn.textContent="ترمیم محفوظ کریں";formHeading.textContent="مقدمے میں ترمیم";window.scrollTo({top:0,behavior:"smooth"});}
+async function deleteCase(id){if(!confirm("کیا آپ واقعی یہ مقدمہ حذف کرنا چاہتے ہیں؟"))return;const {error}=await db.from("my_cases").delete().eq("id",id).eq("user_id",currentUser.id);if(error){message("حذف نہیں ہوا: "+error.message,true);return;}message("مقدمہ حذف ہوگیا۔");loadCases();}
+function normalize(v){return String(v||"").trim().toLowerCase().replace(/\s+/g," ");}
+function caseKey(c){return [normalize(c.case_number),normalize(c.parties),normalize(c.court)].join("|");}
+async function restoreBackup(){if(!currentUser)return;const file=backupFile.files[0];if(!file){message("پہلے JSON بیک اَپ فائل منتخب کریں۔",true);return;}restoreBtn.disabled=true;try{const old=JSON.parse(await file.text());if(!Array.isArray(old))throw Error("JSON فائل میں مقدمات کی فہرست نہیں۔");const {data:existing,error}=await db.from("my_cases").select("case_number,parties,court").eq("user_id",currentUser.id);if(error)throw error;const keys=new Set((existing||[]).map(caseKey)),records=[];let skipped=0;for(const c of old){if(!c||!(c.no||c.case_number)||!(c.title||c.parties)){skipped++;continue;}const r={user_id:currentUser.id,case_number:String(c.no||c.case_number),parties:String(c.title||c.parties),title:String(c.title||c.parties),court:String(c.court||""),next_hearing_date:/^\d{4}-\d{2}-\d{2}$/.test(c.date||c.next_hearing_date||"")?(c.date||c.next_hearing_date):null,status:c.status||"زیر سماعت",pdf_url:c.pdf_url||"",details:c.note||c.details||""};const k=caseKey(r);if(keys.has(k)){skipped++;continue;}keys.add(k);records.push(r);}let inserted=0;for(let i=0;i<records.length;i+=20){const {error:e}=await db.from("my_cases").insert(records.slice(i,i+20));if(e)throw e;inserted+=Math.min(20,records.length-i);}await loadCases();restoreProgress.textContent="بحالی مکمل۔ شامل: "+inserted+" | چھوڑے گئے: "+skipped;message(inserted+" مقدمات بحال ہوگئے۔");}catch(e){message("بحالی میں مسئلہ: "+e.message,true);}finally{restoreBtn.disabled=false;}}
+function downloadJSON(data,name){const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function exportBackup(){if(!cases.length){message("بیک اَپ کے لیے کوئی مقدمہ موجود نہیں۔",true);return;}downloadJSON(cases,"Ali-Law-Chamber-Cases-Backup.json");message("مقدمات کا بیک اَپ تیار ہوگیا۔");}
+function readLibrary(){try{const x=JSON.parse(localStorage.getItem(LIB_KEY)||"[]");return Array.isArray(x)?x:[];}catch(e){return [];}}
+function writeLibrary(items){localStorage.setItem(LIB_KEY,JSON.stringify(items));}
+function saveLibraryItem(){const t=libTitle.value.trim();if(!t){message("قانون یا کیس کا نام درج کریں۔",true);return;}const items=readLibrary();items.unshift({id:Date.now(),category:libCategory.value,title:t,reference:libRef.value.trim(),pdf:libPdf.value.trim(),notes:libNotes.value.trim(),savedAt:new Date().toISOString()});writeLibrary(items);libTitle.value="";libRef.value="";libPdf.value="";libNotes.value="";renderLibrary();message("مواد ذاتی لاء لائبریری میں محفوظ ہوگیا۔");}
+function renderLibrary(){const q=(libSearch.value||"").toLowerCase().trim(),items=readLibrary().filter(x=>[x.category,x.title,x.reference,x.notes].some(v=>(v||"").toLowerCase().includes(q))),list=libraryList;list.innerHTML="";if(!items.length){list.textContent="ابھی لائبریری میں کوئی اندراج نہیں۔";return;}items.forEach(x=>{const d=document.createElement("div");d.className="library-item";const h=document.createElement("h3");h.textContent=x.title;d.appendChild(h);function p(s){const a=document.createElement("p");a.textContent=s;d.appendChild(a);}p("قسم: "+(x.category||""));if(x.reference)p("حوالہ: "+x.reference);if(x.notes)p("نوٹس: "+x.notes);if(x.pdf){try{const u=new URL(x.pdf);if(["https:","http:"].includes(u.protocol)){const a=document.createElement("a");a.href=u.href;a.target="_blank";a.rel="noopener";a.textContent="PDF کھولیں";d.appendChild(a);}}catch(e){}}const b=document.createElement("button");b.className="red";b.textContent="حذف کریں";b.onclick=()=>{if(confirm("یہ لائبریری اندراج حذف کریں؟")){writeLibrary(readLibrary().filter(y=>y.id!==x.id));renderLibrary();}};d.appendChild(b);list.appendChild(d);});}
+function exportLibrary(){downloadJSON(readLibrary(),"Ali-Legal-Research-Library-Backup.json");message("لائبریری بیک اَپ تیار ہوگیا۔");}
+async function restoreLibrary(){const f=libBackupFile.files[0];if(!f){message("پہلے لائبریری JSON فائل منتخب کریں۔",true);return;}try{const data=JSON.parse(await f.text());if(!Array.isArray(data))throw Error("فائل کا فارمیٹ درست نہیں۔");const old=readLibrary(),ids=new Set(old.map(x=>String(x.id))),add=data.filter(x=>x&&x.title&&!ids.has(String(x.id)));writeLibrary([...add,...old]);renderLibrary();libBackupFile.value="";message(add.length+" لائبریری اندراج بحال ہوگئے۔");}catch(e){message("لائبریری بحال نہیں ہوئی: "+e.message,true);}}
+function startVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){message("اس براؤزر میں وائس ٹائپنگ دستیاب نہیں۔",true);return;}const r=new SR();r.lang="ur-PK";r.interimResults=false;r.onstart=()=>voiceStatus.textContent="بولنا شروع کریں...";r.onresult=e=>{details.value+=(details.value?" ":"")+e.results[0][0].transcript;voiceStatus.textContent="آواز تحریر میں تبدیل ہوگئی۔";};r.onerror=()=>voiceStatus.textContent="وائس ٹائپنگ مکمل نہ ہوسکی۔";r.start();}
+const DRAFT_KEY="ali_law_chamber_drafts_v1",CAUSE_KEY="ali_law_chamber_causes_v1";
+function readStore(k){try{const v=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(v)?v:[];}catch(e){return [];}}
+function makeDraftTemplate(){const type=draftType.value,court=draftCourt.value||"متعلقہ عدالت",parties=draftParties.value||"[فریقین کے نام]",facts=draftFacts.value||"[حقائق، تاریخیں اور دستاویزات درج کریں]";draftOutput.value=`بخدمت جناب ${court}\n\nعنوان: ${type}\nفریقین: ${parties}\n\nباادب گزارش ہے کہ: \n1۔ ${facts}\n\nاستدعا: لہٰذا معزز عدالت سے استدعا ہے کہ قانون کے مطابق مناسب حکم صادر فرمایا جائے۔\n\nدرخواست گزار / وکیل\n[نام، دستخط اور تاریخ]`; }
+function saveDraft(){if(!draftOutput.value.trim()){message("پہلے مسودہ لکھیں یا خاکہ بنائیں۔",true);return;}const a=readStore(DRAFT_KEY);a.unshift({id:Date.now(),type:draftType.value,court:draftCourt.value,parties:draftParties.value,text:draftOutput.value,date:new Date().toISOString()});localStorage.setItem(DRAFT_KEY,JSON.stringify(a));renderDrafts();message("مسودہ اس ڈیوائس میں محفوظ ہوگیا۔");}
+function renderDrafts(){const el=document.getElementById("draftSavedList");if(!el)return;el.innerHTML="<h3>محفوظ مسودے</h3>";readStore(DRAFT_KEY).forEach(x=>{const d=document.createElement("div");d.className="library-item";const p=document.createElement("p");p.textContent=x.type+" — "+(x.parties||"")+" — "+new Date(x.date).toLocaleDateString();d.appendChild(p);const b=document.createElement("button");b.textContent="کھولیں";b.onclick=()=>{draftType.value=x.type;draftCourt.value=x.court||"";draftParties.value=x.parties||"";draftOutput.value=x.text;};d.appendChild(b);const z=document.createElement("button");z.className="red";z.textContent="حذف";z.onclick=()=>{if(confirm("مسودہ حذف کریں؟")){localStorage.setItem(DRAFT_KEY,JSON.stringify(readStore(DRAFT_KEY).filter(y=>y.id!==x.id)));renderDrafts();}};d.appendChild(z);el.appendChild(d);});}
+function copyDraft(){if(!draftOutput.value.trim())return message("کاپی کرنے کے لیے متن موجود نہیں۔",true);navigator.clipboard?.writeText(draftOutput.value).then(()=>message("مسودہ کاپی ہوگیا۔")).catch(()=>message("کاپی دستیاب نہیں؛ متن منتخب کرکے کاپی کریں۔",true));}
+function downloadDraft(){const b=new Blob([draftOutput.value],{type:"text/plain;charset=utf-8"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="Ali-Law-Chamber-Draft.txt";a.click();URL.revokeObjectURL(u);}
+function saveCause(){if(!causeDate.value||!causeCase.value.trim()){message("کاز لسٹ کی تاریخ اور مقدمہ نمبر درج کریں۔",true);return;}const a=readStore(CAUSE_KEY);a.unshift({id:Date.now(),date:causeDate.value,court:causeCourt.value,case:causeCase.value,note:causeNote.value});localStorage.setItem(CAUSE_KEY,JSON.stringify(a));causeCase.value="";causeNote.value="";renderCauses();message("کاز لسٹ کا اندراج محفوظ ہوگیا۔");}
+function renderCauses(){const el=document.getElementById("causeList");if(!el)return;const q=(causeSearch.value||"").toLowerCase();el.innerHTML="";const a=readStore(CAUSE_KEY).filter(x=>[x.date,x.court,x.case,x.note].join(" ").toLowerCase().includes(q));if(!a.length){el.textContent="کوئی اندراج موجود نہیں۔";return;}a.forEach(x=>{const d=document.createElement("div");d.className="library-item";const p=document.createElement("p");p.textContent=x.date+" | "+x.court+" | "+x.case+" | "+(x.note||"");d.appendChild(p);const b=document.createElement("button");b.className="red";b.textContent="حذف";b.onclick=()=>{localStorage.setItem(CAUSE_KEY,JSON.stringify(readStore(CAUSE_KEY).filter(y=>y.id!==x.id)));renderCauses();};d.appendChild(b);el.appendChild(d);});}
+function exportCauses(){downloadJSON(readStore(CAUSE_KEY),"Minchinabad-Cause-List-Backup.json");}
+function exportCSV(){const cols=["case_number","parties","title","court","next_hearing_date","status","pdf_url","details"],esc=v=>'"'+String(v??"").replace(/"/g,'""')+'"',csv=[cols.join(","),...cases.map(c=>cols.map(k=>esc(c[k])).join(","))].join("\r\n"),blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Ali-Law-Chamber-Cases.csv";a.click();URL.revokeObjectURL(url);}
+(async function init(){const {data,error}=await db.auth.getSession();if(error){message("اکاؤنٹ چیک کرنے میں مسئلہ: "+error.message,true);return;}if(data.session){currentUser=data.session.user;showApp();}})();
+db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_IN"&&session){currentUser=session.user;showApp();}if(event==="SIGNED_OUT"){currentUser=null;cases=[];app.classList.add("hidden");loginBox.classList.remove("hidden");}});
 </script>
 </body>
 </html>
